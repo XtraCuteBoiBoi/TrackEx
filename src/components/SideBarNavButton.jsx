@@ -1,3 +1,5 @@
+import './SideBarNavButton.css'
+
 const SideBarNavButton = ({ title }) => {
     let svg = '';
 

@@ -1,0 +1,14 @@
+/* individual sidebar nav buttons */
+.sidebar-nav-btn-container {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  background-color: wheat;
+  border: 1px solid black;
+}
+
+.sidebar-nav-btn-container:hover {
+  background-color: greenyellow;
+}

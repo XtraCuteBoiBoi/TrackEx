@@ -1,0 +1,30 @@
+/* main content container */
+.main-content-container {
+  display: flex;
+  flex-direction: column;
+  background-color: yellow;
+  width: 80vw;
+  padding: 0 0.8rem;
+  gap: 16px;
+}
+
+/* main content heading container */
+.main-content-header-container {
+  display: flex;
+  align-items: center;
+  max-height: 40px;
+  padding: 6px;
+  justify-content: space-between;
+  background-color: pink;
+}
+
+.side-header-container {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.side-header-container > span:hover {
+  color: rgba(0, 0, 0, 0.521);
+  cursor: pointer;
+}

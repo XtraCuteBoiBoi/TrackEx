@@ -1,5 +1,6 @@
 import SideBarNavButton from "./SideBarNavButton";
 import image from "../assets/images.png"
+import './SideBar.css'
 
 const SideBar = () => {
     return(

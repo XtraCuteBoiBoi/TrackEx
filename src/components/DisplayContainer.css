@@ -1,0 +1,16 @@
+.displayValueContainerWrapper {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.displayValueContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 14px;
+    background-color: aqua;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    overflow-wrap: break-word;
+}
