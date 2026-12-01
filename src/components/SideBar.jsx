@@ -10,8 +10,8 @@ const SideBar = () => {
             </div>
             <div className="nav-container">
                 <SideBarNavButton title={'hello1'} />
-                <SideBarNavButton title={'hello1'} />
-                <SideBarNavButton title={'hello1'} />
+                <SideBarNavButton title={'hello2'} />
+                <SideBarNavButton title={'hello3'} />
                 <SideBarNavButton title={'hello1'} />
             </div>
             
