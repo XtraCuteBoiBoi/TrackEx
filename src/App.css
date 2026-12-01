@@ -25,6 +25,15 @@ button {
   border: 1px solid black;
 }
 
+a {
+  text-decoration: none;
+}
+
+a.active {
+  color: blue;
+  font-weight: 700;
+}
+
 .page-content {
   display: flex;
   color: black;

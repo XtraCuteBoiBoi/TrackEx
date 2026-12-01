@@ -1,6 +1,7 @@
 import SideBarNavButton from "./SideBarNavButton";
 import image from "../assets/images.png"
 import './SideBar.css'
+import { NavLink } from "react-router";
 
 const SideBar = () => {
     return(
@@ -11,10 +12,22 @@ const SideBar = () => {
             </div>
             {/* sidebar nav buttons */}
             <div className="nav-container">
-                <SideBarNavButton title={'Dashboard'} />
-                <SideBarNavButton title={'My Expenses'} />
-                <SideBarNavButton title={'Saved Templates'} />
-                <SideBarNavButton title={'Badges'} />
+                {/* dashboard page */}
+                <NavLink to='/'>
+                    <SideBarNavButton title={'Dashboard'} />
+                </NavLink>
+                {/* my expense page */}
+                <NavLink to='/myExpenses'>
+                    <SideBarNavButton title={'My Expenses'} />
+                </NavLink>
+                {/* saved template page */}
+                <NavLink to='/savedTemplates'>
+                    <SideBarNavButton title={'Saved Templates'} />
+                </NavLink>
+                {/* badges page */}
+                <NavLink to='/badges'>
+                    <SideBarNavButton title={'Badges'} />
+                </NavLink>
             </div>
         </nav>
     );

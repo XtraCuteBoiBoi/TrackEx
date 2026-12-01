@@ -4,5 +4,6 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/react-repo/'
+  // enable this if want to run github pages
+  // base: '/TrackEx/' 
 })

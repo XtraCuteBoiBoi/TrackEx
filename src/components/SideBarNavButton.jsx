@@ -4,7 +4,7 @@ const SideBarNavButton = ({ title }) => {
     let svg = '';
 
     if(title === 'Dashboard') {
-        svg = <svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 495.398 495.398"><g><g><g>
+        svg = <svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 495.398 495.398"><g><g><g>
             <path d="M487.083,225.514l-75.08-75.08V63.704c0-15.682-12.708-28.391-28.413-28.391c-15.669,0-28.377,12.709-28.377,28.391
                 v29.941L299.31,37.74c-27.639-27.624-75.694-27.575-103.27,0.05L8.312,225.514c-11.082,11.104-11.082,29.071,0,40.158
                 c11.087,11.101,29.089,11.101,40.172,0l187.71-187.729c6.115-6.083,16.893-6.083,22.976-0.018l187.742,187.747
@@ -14,8 +14,8 @@ const SideBarNavButton = ({ title }) => {
                 c0-3.713-1.465-7.271-4.085-9.877L257.561,131.836z"/></g></g></g>
         </svg>
     } else if (title === 'My Expenses') {
-        svg = <svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
-            viewBox="0 0 512 512" xml:space="preserve"><g><g>
+        svg = <svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" 
+            viewBox="0 0 512 512" xmlSpace="preserve"><g><g>
                 <path d="M439.646,414.689V283.835c0-80.865-52.543-149.686-125.275-174.131c15.477-15.161,25.105-36.272,25.105-59.599v-33.39
                     c0-12.377-13.06-20.485-24.162-14.934c-37.129,18.57-81.475,18.575-118.626,0c-11.142-5.559-24.162,2.591-24.162,14.934v33.39
                     c0,23.327,9.627,44.438,25.105,59.599C124.897,134.149,72.355,202.97,72.355,283.835v130.853
@@ -30,12 +30,12 @@ const SideBarNavButton = ({ title }) => {
                     C227.501,272.505,245.609,282.08,263.13,291.341z"/></g></g>
         </svg>
     } else if (title === 'Saved Templates') {
-        svg = <svg viewBox="-4 0 30 30" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
-            <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage">
-                <g id="Icon-Set-Filled" sketch:type="MSLayerGroup" transform="translate(-419.000000, -153.000000)">
+        svg = <svg viewBox="-4 0 30 30" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" xmlnssketch="http://www.bohemiancoding.com/sketch/ns">
+            <g id="Page-1" stroke="none" strokeWidth="1" fill="none" fillRule="evenodd" sketchtype="MSPage">
+                <g id="Icon-Set-Filled" sketchtype="MSLayerGroup" transform="translate(-419.000000, -153.000000)">
                     <path d="M437,153 L423,153 C420.791,153 419,154.791 419,157 L419,179 C419,181.209 420.791,183 423,183 
                     L430,176 L437,183 C439.209,183 441,181.209 441,179 L441,157 C441,154.791 439.209,153 437,153" 
-                    id="bookmark" sketch:type="MSShapeGroup">
+                    id="bookmark" sketchtype="MSShapeGroup">
                     </path>
                 </g>
             </g>
