@@ -1,5 +1,6 @@
 import './App.css'
-import SideBar from './components/sideBar'
+import SideBar from './components/SideBar'
+import MainContent from './components/MainContent'
 
 function App() {
 
@@ -8,9 +9,8 @@ function App() {
     <div className='page-content'>
       {/* <SideBar /> */}
       <SideBar />
-      <div className='main-content-container'>
-        <h2>Hi</h2>
-      </div>
+      {/* main content */}
+      <MainContent />
     </div>
 
     </>
