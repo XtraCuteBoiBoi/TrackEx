@@ -4,16 +4,32 @@ body, #root {
   width: 100%;
 }
 
+svg {
+  fill: white;
+  width: 25px;
+  height: 25px;
+}
+
+g {
+  fill: white;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+button {
+  background-color: aqua;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid black;
+}
+
 .page-content {
   display: flex;
   color: black;
 }
 
-.main-content-container {
-  background-color: yellow;
-  width: 80vw;
-  padding: 1.2rem;
-}
 /* sidebar styling */
 .sidebar-container {
   background-color: palevioletred;
@@ -64,14 +80,31 @@ body, #root {
 .sidebar-nav-btn-container:hover {
   background-color: greenyellow;
 }
-
-svg {
-  fill: white;
-  width: 25px;
-  height: 25px;
+/* main content container */
+.main-content-container {
+  display: flex;
+  flex-direction: column;
+  background-color: yellow;
+  width: 80vw;
+  padding: 0 1.2rem;
 }
 
-g {
-  fill: white;
+/* main content heading container */
+.main-content-header-container {
+  display: flex;
+  align-items: center;
+  max-height: 40px;
+  padding: 4px 12px;
+  justify-content: space-between;
+  background-color: pink;
+}
+
+.side-header-container {
+  display: flex;
+  gap: 10px;
+}
+
+.side-header-container > span:hover {
+  color: rgba(0, 0, 0, 0.521);
 }
 
