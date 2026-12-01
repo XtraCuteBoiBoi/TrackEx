@@ -1,6 +1,7 @@
-import { NavLink } from "react-router";
 import SideBar from '../components/SideBar'
-import MainContent from '../components/MainContent'
+import './Dashboard.css'
+import PageHeading from '../components/PageHeading';
+import DisplayContainer from "../components/DisplayContainer"
 
 
 const Dashboard = () => {
@@ -9,7 +10,37 @@ const Dashboard = () => {
             {/* <SideBar /> */}
             <SideBar />
             {/* main content */}
-            <MainContent />
+            <main className='main-content-container'>
+                {/* heading container */}
+                <div className="main-content-header-container">
+                    {/* page heading */}
+                    <PageHeading heading='Dashboard' />
+                    <div className="side-header-container">
+                        {/* username */}
+                        <span style={{fontWeight: 600}}>Little Angel</span>
+                        {/* sign out */}
+                        <span>Sign Out</span>
+                    </div>
+                </div>
+
+                {/* display values */}
+                <div className="displayValueContainerWrapper">
+                    <DisplayContainer title={'Highest Spent Category'} value={'Food & Drinks'} />
+                    <DisplayContainer title={'Average Daily Spending'} value={'$100'} />
+                    <DisplayContainer title={'Remaining Budget'} value={'1003.70'} />
+                </div>
+
+                {/* charts, set limit, budget progress */}
+                <div>
+
+                </div>
+
+                {/* recent transactions */}
+                <div>
+
+                </div>
+
+            </main>
         </div>
     )
     

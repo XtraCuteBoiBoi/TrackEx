@@ -1,0 +1,7 @@
+.expense-table td, .expense-table th {
+    padding: 10px;
+}
+
+.expense-table td, .expense-table th {
+    text-align: left;
+}

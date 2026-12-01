@@ -1,4 +1,82 @@
-const Expenses = () => {
+import './Expenses.css'
+import PageHeading from '../components/PageHeading';
+import SideBar from '../components/SideBar';
 
+
+const Expenses = () => {
+    return(
+        <div className='page-content'>
+            {/* <SideBar /> */}
+            <SideBar />
+            <main className='main-content-container'>
+                {/* heading container */}
+                <div className="main-content-header-container">
+                    {/* page heading */}
+                    <PageHeading heading='My Expenses' />
+                    <div className="side-header-container">
+                        {/* username */}
+                        <span style={{fontWeight: 600}}>Little Angel</span>
+                        {/* sign out */}
+                        <span>Sign Out</span>
+                    </div>
+                </div>
+                {/* search bar */}
+                <div>
+                    <input style={{width: "80%", padding: "0.6rem", borderRadius: "10px"}} type="search" />
+                </div>
+                {/* total transactions and create expense */}
+                <div style={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
+                    {/* total trans text */}
+                    <div>
+                        <span>
+                            Total Transactions
+                        </span>
+                        <span>
+                            (5)
+                        </span>
+                    </div>
+                    {/* create expense button */}
+                    <div>
+                        <button>Create Expense</button>
+                    </div>
+                </div>
+                {/* table content */}
+                <table border={1} className='expense-table'>
+                    <tr>
+                        <th style={{width: "13%"}}>Date</th>
+                        <th>Name</th>
+                        <th style={{width: "18%"}}>Category</th>
+                        <th style={{width: "15%"}}>Amount ($)</th>
+                        <th style={{width: "20%", textAlign: "center"}}>Actions</th>
+                    </tr>
+                    <tr>
+                        <td>30 Nov 2026</td>
+                        <td>Tori Q</td>
+                        <td>Food & Drinks</td>
+                        <td>8.90</td>
+                        <td>
+                            <div>
+                                <button>E</button>
+                                <button>D</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5 Nov 2026</td>
+                    </tr>
+                    <tr>
+                        <td>5 Nov 2026</td>
+                    </tr>
+                    <tr>
+                        <td>5 Nov 2026</td>
+                    </tr>
+                    <tr>
+                        <td>5 Nov 2026</td>
+                    </tr>
+                </table>
+
+            </main>
+        </div>
+    )
 };
 export default Expenses;

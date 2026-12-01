@@ -23,6 +23,7 @@ function App() {
       <Route path="/edit-expense" element={<EditExpense/>} />
       <Route path="/save-templates" element={<SavedTemplates/>} />
       <Route path="/edit-save-template" element={<UpdateSavedTemplate/>} />
+      {/* <Route path="/badges" element={<Badges/>} /> */}
     </Routes>
     </>
   )

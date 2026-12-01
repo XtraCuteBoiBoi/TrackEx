@@ -17,11 +17,11 @@ const SideBar = () => {
                     <SideBarNavButton title={'Dashboard'} />
                 </NavLink>
                 {/* my expense page */}
-                <NavLink to='/myExpenses'>
+                <NavLink to='/Expenses'>
                     <SideBarNavButton title={'My Expenses'} />
                 </NavLink>
                 {/* saved template page */}
-                <NavLink to='/savedTemplates'>
+                <NavLink to='/saved-templates'>
                     <SideBarNavButton title={'Saved Templates'} />
                 </NavLink>
                 {/* badges page */}
