@@ -1,0 +1,46 @@
+body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.page-content {
+  display: flex;
+}
+
+.main-content-container {
+  background-color: yellow;
+  width: 80vw
+}
+
+.sidebar-container {
+  background-color: palevioletred;
+  width: 20vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.nav-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav-btn-container {
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem;
+  border-radius: 10px;
+  background-color: wheat;
+  border: 1px solid black;
+}
+
+.logo-container {
+  
+  width: 30%;
+  height: 20%;
+  background-color: aqua;
+  margin-top: 1rem;
+}
