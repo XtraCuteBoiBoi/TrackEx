@@ -1,6 +1,9 @@
 import './Expenses.css'
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
+import CreateButton from '../components/CreateButton';
+import EditButton from '../components/EditButton';
+import DeleteButton from '../components/DeleteButton';
 
 
 const Expenses = () => {
@@ -27,9 +30,9 @@ const Expenses = () => {
                 {/* total transactions and create expense */}
                 <div style={{display: "flex", alignItems: "center", justifyContent: "space-between"}}>
                     {/* total trans text */}
-                    <div>
+                    <div style={{display: "flex", gap: "5px"}}>
                         <span>
-                            Total Transactions
+                            Transaction(s):
                         </span>
                         <span>
                             (5)
@@ -37,42 +40,48 @@ const Expenses = () => {
                     </div>
                     {/* create expense button */}
                     <div>
-                        <button>Create Expense</button>
+                        <CreateButton />
                     </div>
                 </div>
                 {/* table content */}
                 <table border={1} className='expense-table'>
-                    <tr>
-                        <th style={{width: "13%"}}>Date</th>
-                        <th>Name</th>
-                        <th style={{width: "18%"}}>Category</th>
-                        <th style={{width: "15%"}}>Amount ($)</th>
-                        <th style={{width: "20%", textAlign: "center"}}>Actions</th>
-                    </tr>
-                    <tr>
-                        <td>30 Nov 2026</td>
-                        <td>Tori Q</td>
-                        <td>Food & Drinks</td>
-                        <td>8.90</td>
-                        <td>
-                            <div>
-                                <button>E</button>
-                                <button>D</button>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>5 Nov 2026</td>
-                    </tr>
-                    <tr>
-                        <td>5 Nov 2026</td>
-                    </tr>
-                    <tr>
-                        <td>5 Nov 2026</td>
-                    </tr>
-                    <tr>
-                        <td>5 Nov 2026</td>
-                    </tr>
+                    <thead>
+                         <tr>
+                            <th style={{width: "13%"}}>Date</th>
+                            <th>Name</th>
+                            <th style={{width: "18%"}}>Category</th>
+                            <th style={{width: "13%"}}>Amount ($)</th>
+                            <th style={{width: "15%", textAlign: "center"}}>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>30 Nov 2026</td>
+                            <td>Tori Q</td>
+                            <td>Food & Drinks</td>
+                            <td>8.90</td>
+                            <td>
+                                <div className='actions-container'>
+                                    <EditButton />
+                                    <DeleteButton />
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5 Nov 2026</td>
+                        </tr>
+                        <tr>
+                            <td>5 Nov 2026</td>
+                        </tr>
+                        <tr>
+                            <td>5 Nov 2026</td>
+                        </tr>
+                        <tr>
+                            <td>5 Nov 2026</td>
+                        </tr>
+                    </tbody>
+                   
+                    
                 </table>
 
             </main>

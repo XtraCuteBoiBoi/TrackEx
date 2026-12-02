@@ -1,5 +1,5 @@
 import SideBarNavButton from "./SideBarNavButton";
-import image from "../assets/images.png"
+import image from "../assets/logo.png"
 import './SideBar.css'
 import { NavLink } from "react-router";
 

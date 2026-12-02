@@ -23,6 +23,7 @@ button {
   padding: 0.6rem;
   border-radius: 10px;
   border: 1px solid black;
+  cursor: pointer;
 }
 
 a {
@@ -37,4 +38,17 @@ a.active {
 .page-content {
   display: flex;
   color: black;
+}
+
+.actions-btn {
+    display: flex;
+    align-items: center;
+}
+
+input {
+  border: 1px solid black;
+}
+
+input:focus {
+  outline: none;
 }

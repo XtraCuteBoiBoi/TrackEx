@@ -5,3 +5,11 @@
 .expense-table td, .expense-table th {
     text-align: left;
 }
+
+/* actions column styling */
+.actions-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
