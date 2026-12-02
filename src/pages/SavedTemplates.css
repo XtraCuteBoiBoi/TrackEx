@@ -1,0 +1,29 @@
+.saved-template-heading {
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.saved-template-container {
+    display: flex;
+    flex-direction: column;
+    background-color: red;
+    width: 20rem;
+    border-radius: 10px;
+    padding: 0.4rem 0.8rem;
+    gap: 8px;
+}
+
+.saved-template-heading span {
+    display: flex;
+    justify-content: left;
+}
+
+.saved-template-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.saved-template-footer>div {
+    font-size: 14px;
+}

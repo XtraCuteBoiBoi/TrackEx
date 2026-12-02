@@ -1,6 +1,6 @@
 import './App.css'
 
-import {Routes, Route} from "react-router"
+import { Routes, Route } from "react-router"
 import Dashboard from './pages/Dashboard'
 import Expenses from './pages/Expenses'
 import AddExpense from './pages/AddExpense'
@@ -15,16 +15,16 @@ function App() {
 
   return (
     <>
-    {/* Define Routes */}
-    <Routes>
-      <Route path="/" element={<Dashboard/>} />
-      <Route path="/expenses" element={<Expenses/>} />
-      <Route path="/add-expense" element={<AddExpense/>} />
-      <Route path="/edit-expense" element={<EditExpense/>} />
-      <Route path="/save-templates" element={<SavedTemplates/>} />
-      <Route path="/edit-save-template" element={<UpdateSavedTemplate/>} />
-      {/* <Route path="/badges" element={<Badges/>} /> */}
-    </Routes>
+      {/* Define Routes */}
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/expenses" element={<Expenses />} />
+        <Route path="/add-expense" element={<AddExpense />} />
+        <Route path="/edit-expense" element={<EditExpense />} />
+        <Route path="/saved-templates" element={<SavedTemplates />} />
+        <Route path="/edit-save-template" element={<UpdateSavedTemplate />} />
+        {/* <Route path="/badges" element={<Badges/>} /> */}
+      </Routes>
     </>
   )
 }
