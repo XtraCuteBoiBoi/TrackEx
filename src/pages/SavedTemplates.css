@@ -1,16 +1,21 @@
-.saved-template-heading {
-    font-size: 1.1rem;
-    font-weight: 650;
+.saved-template-content-container {
+    display: flex;
+    gap: 1.3rem;
 }
 
 .saved-template-container {
     display: flex;
     flex-direction: column;
     background-color: red;
-    width: 20rem;
+    width: 16rem;
     border-radius: 10px;
     padding: 0.4rem 0.8rem;
     gap: 8px;
+}
+
+.saved-template-heading {
+    font-size: 1.1rem;
+    font-weight: 650;
 }
 
 .saved-template-heading span {
@@ -22,6 +27,27 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+}
+
+.saved-template-footer button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.8rem;
+    width: 2.5rem;
+}
+
+.saved-template-footer svg {
+    width: 16px;
+    height: 16px;
+}
+
+.saved-template-date {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding-left: 5px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .saved-template-footer>div {
