@@ -60,11 +60,11 @@ const Expenses = () => {
     // store all tr elements in a list
     let trList = [];
     let formattedDate = '';
+    let totalSpent = 0;
 
     for (let i = 0; i < expenses.length; i++) {
-        console.log(expenses[i])
+        // console.log(expenses[i])
         formattedDate = < FormattedDate inputDate={expenses[i].purchasedDate} />;
-        console.log('date', formattedDate)
 
         trList.push(
             <tr key={expenses[i].expenseId}>
@@ -79,9 +79,12 @@ const Expenses = () => {
                     </div>
                 </td>
             </tr>)
+
+        totalSpent += Number(expenses[i].paidAmount);
     }
 
     // console.log('list', trList)
+
 
 
     return (
@@ -127,7 +130,7 @@ const Expenses = () => {
                     {/* heading */}
                     <thead>
                         <tr>
-                            <th style={{ width: "13%" }}>Date</th>
+                            <th style={{ width: "10%" }}>Date</th>
                             <th>Name</th>
                             <th style={{ width: "18%" }}>Category</th>
                             <th style={{ width: "13%" }}>Amount ($)</th>
@@ -181,7 +184,7 @@ const Expenses = () => {
                     <tfoot>
                         <tr>
                             <td colSpan={3} style={{ textAlign: "right" }}>Total Amount Spent ($)</td>
-                            <td colSpan={2} style={{ fontSize: "26px", fontWeight: "700" }}>200.00</td>
+                            <td colSpan={2} style={{ fontSize: "26px", fontWeight: "700" }}>{totalSpent.toFixed(2)}</td>
                         </tr>
                     </tfoot>
 
