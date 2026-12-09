@@ -4,11 +4,11 @@ import './SideBar.css'
 import { NavLink } from "react-router";
 
 const SideBar = () => {
-    return(
-        <nav className='sidebar-container'>
+    return (
+        <aside className='sidebar-container'>
             {/* logo */}
             <div className="logo-container">
-                <img src={image} alt="images"/>
+                <img src={image} alt="images" />
             </div>
             {/* sidebar nav buttons */}
             <div className="nav-container">
@@ -29,7 +29,7 @@ const SideBar = () => {
                     <SideBarNavButton title={'Badges'} />
                 </NavLink>
             </div>
-        </nav>
+        </aside>
     );
 };
 

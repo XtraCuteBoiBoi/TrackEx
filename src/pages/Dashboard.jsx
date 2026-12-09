@@ -5,7 +5,7 @@ import DisplayContainer from "../components/DisplayContainer"
 
 
 const Dashboard = () => {
-    return(
+    return (
         <div className='page-content'>
             {/* <SideBar /> */}
             <SideBar />
@@ -15,9 +15,9 @@ const Dashboard = () => {
                 <div className="main-content-header-container">
                     {/* page heading */}
                     <PageHeading heading='Dashboard' />
-                    <div className="side-header-container">
+                    <div className="header-container">
                         {/* username */}
-                        <span style={{fontWeight: 600}}>Little Angel</span>
+                        <span style={{ fontWeight: 600 }}>Little Angel</span>
                         {/* sign out */}
                         <span>Sign Out</span>
                     </div>
@@ -43,6 +43,6 @@ const Dashboard = () => {
             </main>
         </div>
     )
-    
+
 };
 export default Dashboard;

@@ -97,7 +97,7 @@ const Expenses = () => {
                 <div className="main-content-header-container">
                     {/* page heading */}
                     <PageHeading heading='My Expenses' />
-                    <div className="side-header-container">
+                    <div className="header-container">
                         {/* username */}
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
                         {/* sign out */}
@@ -141,53 +141,15 @@ const Expenses = () => {
                     {/* body content */}
                     <tbody>
                         {trList}
-                        {/* row record container
-                        <tr>
-                            <td>30 Nov 2026</td>
-                            <td>Tori Q</td>
-                            <td>Food & Drinks</td>
-                            <td>8.90</td>
-                            <td>
-                                <div className='actions-container'>
-                                    <EditButton />
-                                    <DeleteButton />
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>30 Nov 2026</td>
-                            <td>Tori Q</td>
-                            <td>Food & Drinks</td>
-                            <td>8.90</td>
-                            <td>
-                                <div className='actions-container'>
-                                    <EditButton />
-                                    <DeleteButton />
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>30 Nov 2026</td>
-                            <td>Tori Q</td>
-                            <td>Food & Drinks</td>
-                            <td>8.90</td>
-                            <td>
-                                <div className='actions-container'>
-                                    <EditButton />
-                                    <DeleteButton />
-                                </div>
-                            </td>
-                        </tr> */}
                     </tbody>
+                    <br />
                     {/* total amt spent */}
                     <tfoot>
                         <tr>
-                            <td colSpan={3} style={{ textAlign: "right" }}>Total Amount Spent ($)</td>
+                            <td colSpan={3} style={{ textAlign: "right" }}>Total Spent ($)</td>
                             <td colSpan={2} style={{ fontSize: "26px", fontWeight: "700" }}>{totalSpent.toFixed(2)}</td>
                         </tr>
                     </tfoot>
-
 
                 </table>
 

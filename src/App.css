@@ -1,3 +1,13 @@
+:root {
+  --primary: #3643f5;
+  /* --primary: #3a45d9; */
+  --primary-hover: #1725c6;
+  /* --primary-hover: #1d29ac; */
+  --background: #f7f8fc;
+  --dark-blue: #1b2452;
+  --white: #ffffff;
+}
+
 body,
 #root {
   margin: 0;
@@ -6,13 +16,15 @@ body,
 }
 
 svg {
-  fill: white;
-  width: 23px;
-  height: 23px;
+  /* fill: white; */
+  width: 22px;
+  height: 22px;
+  /* stroke: var(--white) */
+  color: black;
 }
 
 g {
-  fill: white;
+  /* fill: white; */
 }
 
 h1 {
@@ -20,12 +32,17 @@ h1 {
 }
 
 button {
-  background-color: aqua;
+  background-color: var(--primary);
   padding: 0.6rem;
   border-radius: 10px;
   border: 1px solid black;
   cursor: pointer;
   font-size: 0.8rem;
+  color: var(--white);
+}
+
+button:hover {
+  background-color: var(--primary-hover);
 }
 
 a {
@@ -54,4 +71,35 @@ input {
 
 input:focus {
   outline: none;
+}
+
+/* dashboard + username + sign out */
+.header-container {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.header-container>span:hover {
+  color: rgba(0, 0, 0, 0.521);
+  cursor: pointer;
+}
+
+/* main content container */
+.main-content-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  width: 80vw;
+  padding: 0 0.8rem;
+  gap: 16px;
+}
+
+/* main content heading container */
+.main-content-header-container {
+  display: flex;
+  align-items: center;
+  max-height: 40px;
+  padding: 6px;
+  justify-content: space-between;
 }
