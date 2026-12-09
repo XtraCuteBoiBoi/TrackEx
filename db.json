@@ -1,0 +1,245 @@
+{
+    "users": [
+        {
+            "userId": "1",
+            "userName": "Little Angel",
+            "password": "123"
+        },
+        {
+            "userId": "2",
+            "userName": "Little Jorell",
+            "password": "123"
+        }
+    ],
+    "budget": [
+        {
+            "budgetId": "1",
+            "budgetLimit": "1200.00",
+            "budgetMonth": "11",
+            "budgetYear": "2026",
+            "userId": "1"
+        }
+    ],
+    "expenses": [
+        {
+            "expenseId": "1",
+            "expenseName": "Buy Gifts",
+            "categoryID": "8",
+            "paidAmount": "22.10",
+            "purchasedDate": "2026-11-03T00:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-03T00:00:00Z",
+            "lastModified": "2026-11-03T00:00:00Z"
+        },
+        {
+            "expenseId": "2",
+            "expenseName": "Buy Chicken Breast NTUC",
+            "categoryID": "6",
+            "paidAmount": "8.10",
+            "purchasedDate": "2026-11-03T00:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-03T00:00:00Z",
+            "lastModified": "2026-11-03T00:00:00Z"
+        },
+        {
+            "expenseId": "3",
+            "expenseName": "Genki",
+            "categoryID": "1",
+            "paidAmount": "52.30",
+            "purchasedDate": "2026-11-04T10:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-04T10:00:00Z",
+            "lastModified": "2026-11-04T10:00:00Z"
+        },
+        {
+            "expenseId": "4",
+            "expenseName": "Uniqlo",
+            "categoryID": "4",
+            "paidAmount": "49.90",
+            "purchasedDate": "2026-11-04T10:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-04T10:00:00Z",
+            "lastModified": "2026-11-04T10:00:00Z"
+        },
+        {
+            "expenseId": "5",
+            "expenseName": "Grab",
+            "categoryID": "2",
+            "paidAmount": "55.00",
+            "purchasedDate": "2026-11-04T10:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-04T10:00:00Z",
+            "lastModified": "2026-11-04T10:00:00Z"
+        },
+        {
+            "expenseId": "6",
+            "expenseName": "Tori Q",
+            "categoryID": "1",
+            "paidAmount": "8.90",
+            "purchasedDate": "2026-11-05T10:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-05T10:00:00Z",
+            "lastModified": "2026-11-05T10:00:00Z"
+        },
+        {
+            "expenseId": "7",
+            "expenseName": "Pottery",
+            "categoryID": "9",
+            "paidAmount": "23.20",
+            "purchasedDate": "2026-11-06T10:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-06T10:00:00Z",
+            "lastModified": "2026-11-06T10:00:00Z"
+        },
+        {
+            "expenseId": "8",
+            "expenseName": "GTA 6",
+            "categoryID": "10",
+            "paidAmount": "109.00",
+            "purchasedDate": "2026-11-19T10:00:00Z",
+            "userId": "1",
+            "createdAt": "2026-11-19T10:00:00Z",
+            "lastModified": "2026-11-19T10:00:00Z"
+        }
+    ],
+    "expenseCategory": [
+        {
+            "expenseCategoryId": "1",
+            "categoryName": "Food & Drinks",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "2",
+            "categoryName": "Transport",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "3",
+            "categoryName": "Education",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "4",
+            "categoryName": "Shopping",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "5",
+            "categoryName": "Entertainment",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "6",
+            "categoryName": "Groceries",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "7",
+            "categoryName": "Medical",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "8",
+            "categoryName": "Gifts",
+            "isPredefined": true,
+            "userId": null
+        },
+        {
+            "expenseCategoryId": "9",
+            "categoryName": "Dating",
+            "isPredefined": false,
+            "userId": "1"
+        },
+        {
+            "expenseCategoryId": "10",
+            "categoryName": "Gaming",
+            "isPredefined": false,
+            "userId": "1"
+        }
+    ],
+    "savedTemplates": [
+        {
+            "savedTemplateId": "1",
+            "templateName": "Buy Chicken Breast NTUC",
+            "defaultAmount": "8.10",
+            "categoryID": "6",
+            "userId": "1",
+            "createdAt": "2026-11-03T00:00:00Z",
+            "lastModified": "2026-11-03T00:00:00Z"
+        },
+        {
+            "savedTemplateId": "2",
+            "templateName": "Grab",
+            "defaultAmount": "55.00",
+            "categoryID": "2",
+            "userId": "1",
+            "createdAt": "2026-11-04T10:00:00Z",
+            "lastModified": "2026-11-04T10:00:00Z"
+        },
+        {
+            "savedTemplateId": "3",
+            "templateName": "Tori Q",
+            "defaultAmount": "8.90",
+            "categoryID": "1",
+            "userId": "1",
+            "createdAt": "2026-11-05T10:00:00Z",
+            "lastModified": "2026-11-05T10:00:00Z"
+        },
+        {
+            "savedTemplateId": "4",
+            "templateName": "Watch Movie",
+            "defaultAmount": "16.00",
+            "categoryID": "5",
+            "userId": "1",
+            "createdAt": "2026-11-05T10:00:00Z",
+            "lastModified": "2026-11-05T10:00:00Z"
+        }
+    ],
+    "badge": [
+        {
+            "badgeId": "1",
+            "title": "First Recorder",
+            "description": "Record your first expense!"
+        },
+        {
+            "badgeId": "2",
+            "title": "Lazy Human",
+            "description": "Saved an expense as Quick Add Template."
+        },
+        {
+            "badgeId": "3",
+            "title": "Fast Hand",
+            "description": "Quick Add a template."
+        },
+        {
+            "badgeId": "4",
+            "title": "Achievement Collector",
+            "description": "Unlocked 3 achievements."
+        },
+        {
+            "badgeId": "5",
+            "title": "Trying My Best",
+            "description": "Spend without exceeding budget limit."
+        },
+        {
+            "badgeId": "6",
+            "title": "Expert Expense",
+            "description": "Record 100 expenses."
+        }
+    ],
+    "userBadge": [
+        {
+            "userBadgeId": "1",
+            "badgeId": "1",
+            "userId": "1",
+            "earnedAt": "2026-11-03T00:00:00Z"
+        }
+    ]
+}
