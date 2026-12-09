@@ -24,7 +24,7 @@
         {
             "expenseId": "1",
             "expenseName": "Buy Gifts",
-            "categoryID": "8",
+            "categoryId": "8",
             "paidAmount": "22.10",
             "purchasedDate": "2026-11-03T00:00:00Z",
             "userId": "1",
@@ -34,7 +34,7 @@
         {
             "expenseId": "2",
             "expenseName": "Buy Chicken Breast NTUC",
-            "categoryID": "6",
+            "categoryId": "6",
             "paidAmount": "8.10",
             "purchasedDate": "2026-11-03T00:00:00Z",
             "userId": "1",
@@ -44,7 +44,7 @@
         {
             "expenseId": "3",
             "expenseName": "Genki",
-            "categoryID": "1",
+            "categoryId": "1",
             "paidAmount": "52.30",
             "purchasedDate": "2026-11-04T10:00:00Z",
             "userId": "1",
@@ -54,7 +54,7 @@
         {
             "expenseId": "4",
             "expenseName": "Uniqlo",
-            "categoryID": "4",
+            "categoryId": "4",
             "paidAmount": "49.90",
             "purchasedDate": "2026-11-04T10:00:00Z",
             "userId": "1",
@@ -64,7 +64,7 @@
         {
             "expenseId": "5",
             "expenseName": "Grab",
-            "categoryID": "2",
+            "categoryId": "2",
             "paidAmount": "55.00",
             "purchasedDate": "2026-11-04T10:00:00Z",
             "userId": "1",
@@ -74,7 +74,7 @@
         {
             "expenseId": "6",
             "expenseName": "Tori Q",
-            "categoryID": "1",
+            "categoryId": "1",
             "paidAmount": "8.90",
             "purchasedDate": "2026-11-05T10:00:00Z",
             "userId": "1",
@@ -84,7 +84,7 @@
         {
             "expenseId": "7",
             "expenseName": "Pottery",
-            "categoryID": "9",
+            "categoryId": "9",
             "paidAmount": "23.20",
             "purchasedDate": "2026-11-06T10:00:00Z",
             "userId": "1",
@@ -94,7 +94,7 @@
         {
             "expenseId": "8",
             "expenseName": "GTA 6",
-            "categoryID": "10",
+            "categoryId": "10",
             "paidAmount": "109.00",
             "purchasedDate": "2026-11-19T10:00:00Z",
             "userId": "1",
@@ -169,7 +169,7 @@
             "savedTemplateId": "1",
             "templateName": "Buy Chicken Breast NTUC",
             "defaultAmount": "8.10",
-            "categoryID": "6",
+            "categoryId": "6",
             "userId": "1",
             "createdAt": "2026-11-03T00:00:00Z",
             "lastModified": "2026-11-03T00:00:00Z"
@@ -178,7 +178,7 @@
             "savedTemplateId": "2",
             "templateName": "Grab",
             "defaultAmount": "55.00",
-            "categoryID": "2",
+            "categoryId": "2",
             "userId": "1",
             "createdAt": "2026-11-04T10:00:00Z",
             "lastModified": "2026-11-04T10:00:00Z"
@@ -187,7 +187,7 @@
             "savedTemplateId": "3",
             "templateName": "Tori Q",
             "defaultAmount": "8.90",
-            "categoryID": "1",
+            "categoryId": "1",
             "userId": "1",
             "createdAt": "2026-11-05T10:00:00Z",
             "lastModified": "2026-11-05T10:00:00Z"
@@ -196,7 +196,7 @@
             "savedTemplateId": "4",
             "templateName": "Watch Movie",
             "defaultAmount": "16.00",
-            "categoryID": "5",
+            "categoryId": "5",
             "userId": "1",
             "createdAt": "2026-11-05T10:00:00Z",
             "lastModified": "2026-11-05T10:00:00Z"
