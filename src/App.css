@@ -6,6 +6,7 @@
   --background: #f7f8fc;
   --dark-blue: #1b2452;
   --white: #ffffff;
+  --container-border: #d1d5db;
 }
 
 body,
@@ -43,8 +44,6 @@ a {
   text-decoration: none;
 }
 
-
-
 .page-content {
   display: flex;
   color: black;
@@ -56,11 +55,17 @@ a {
   padding: 0.4rem;
 }
 
-input {
+input,
+select {
   border: 1px solid black;
+  font-size: 0.85rem;
+  padding: 0.6rem;
+  border-radius: 10px;
+  box-sizing: border-box;
 }
 
-input:focus {
+input:focus,
+select:focus {
   outline: none;
 }
 
