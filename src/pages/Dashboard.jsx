@@ -7,7 +7,7 @@ import DisplayContainer from "../components/DisplayContainer"
 const Dashboard = () => {
     return (
         <div className='page-content'>
-            {/* <SideBar /> */}
+            {/* sidebar */}
             <SideBar />
             {/* main content */}
             <main className='main-content-container'>

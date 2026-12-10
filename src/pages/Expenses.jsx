@@ -89,7 +89,7 @@ const Expenses = () => {
 
     return (
         <div className='page-content'>
-            {/* <SideBar /> */}
+            {/* sidebar */}
             <SideBar />
             {/* main content */}
             <main className='main-content-container'>
@@ -113,7 +113,7 @@ const Expenses = () => {
                     {/* total trans text */}
                     <div style={{ display: "flex", gap: "5px" }}>
                         <span>
-                            Transaction(s):
+                            Transactions:
                         </span>
                         <span>
                             ({expenses.length})
@@ -121,7 +121,7 @@ const Expenses = () => {
                     </div>
                     {/* create expense button */}
                     <div>
-                        <CreateButton />
+                        <CreateButton onClick={() => navigate('/add-expense')} />
                     </div>
                 </div>
 
@@ -141,8 +141,8 @@ const Expenses = () => {
                     {/* body content */}
                     <tbody>
                         {trList}
+                        <tr className="add-space-row"><td colSpan={5}></td></tr>
                     </tbody>
-                    <br />
                     {/* total amt spent */}
                     <tfoot>
                         <tr>

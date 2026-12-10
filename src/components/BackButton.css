@@ -1,0 +1,12 @@
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3rem;
+    height: 2rem;
+    background-color: white;
+}
+
+.back-button:hover {
+    background-color: rgb(234, 234, 234);
+}

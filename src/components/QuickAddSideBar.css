@@ -1,0 +1,23 @@
+/* quick add sidebar styling */
+.quick-add-sidebar-container {
+    background-color: var(--dark-blue);
+    width: 20vw;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    gap: 2rem;
+    padding: 1.2rem;
+    box-sizing: border-box
+}
+
+.quick-add-heading-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: pink;
+
+    span {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+}

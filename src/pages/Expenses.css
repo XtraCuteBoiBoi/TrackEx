@@ -40,3 +40,15 @@
     }
 
 }
+
+/* add row space */
+.add-space-row td {
+    height: 25px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+
+    &:hover {
+        background-color: var(--white);
+    }
+}
