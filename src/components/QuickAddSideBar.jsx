@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import './QuickAddSideBar.css'
 
-const QuickAddSideBar = ({ quickAddTemplate }) => {
+const QuickAddSideBar = ({ quickAddTemplate, hasClicked }) => {
     const [templates, setTemplates] = useState([]);
+    const navigate = useNavigate();
 
     // fetch data
     useEffect(() => {
         const loadSavedTemplates = async () => {
             try {
-                const res = await fetch('./db.json');
+                const res = await fetch('http://localhost:5050/savedTemplates');
                 if (!res.ok) throw new Error('Failed to fetch saved templates');
                 const data = await res.json();
-                setTemplates(data.savedTemplates)
+                setTemplates(data)
             } catch (e) {
                 console.error('Error fetching saved templates')
             }
@@ -38,12 +40,20 @@ const QuickAddSideBar = ({ quickAddTemplate }) => {
     const handleQuickAdd = (id) => {
         // find if the id is 
         const selectedTemplate = templates.find((template) => (
-            template.savedTemplateId === id
+            template.id === id
         ));
         console.log('selected', selectedTemplate)
 
         if (!selectedTemplate) return alert("Invalid template ID");
         quickAddTemplate(selectedTemplate)
+    }
+
+    const alertBeforeExiting = () => {
+        if (hasClicked) {
+            const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
+            if (!confirmExit) return;
+            navigate('/expenses')
+        }
     }
 
     return (
@@ -57,7 +67,7 @@ const QuickAddSideBar = ({ quickAddTemplate }) => {
                     </span>
                 </div>
                 <div>
-                    <button>
+                    <button onClick={alertBeforeExiting}>
                         Manage
                     </button>
                 </div>
@@ -65,9 +75,9 @@ const QuickAddSideBar = ({ quickAddTemplate }) => {
 
             {/* quick add templates content */}
             <div className='quick-add-content-container'>
-                {templates.map((template) => (
 
-                    <div className='quick-add-individual-container' key={template.savedTemplateId}>
+                {templates.map((template) => (
+                    <div className='quick-add-individual-container' key={template.id}>
                         {/* template name */}
                         <div className='quick-add-template-name-container'>
                             <span>
@@ -85,7 +95,7 @@ const QuickAddSideBar = ({ quickAddTemplate }) => {
                             <span>
                                 ${template.defaultAmount}
                             </span>
-                            <button onClick={() => handleQuickAdd(template.savedTemplateId)}>
+                            <button onClick={() => handleQuickAdd(template.id)}>
                                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <g id="Complete"><g data-name="add" id="add-2"><g>
                                         <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="12" x2="12" y1="19" y2="5" />

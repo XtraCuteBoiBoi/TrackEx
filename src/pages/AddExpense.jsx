@@ -7,6 +7,7 @@ import BackButton from '../components/BackButton';
 
 const AddExpense = () => {
     const [isChecked, setIsChecked] = useState(false);
+    const [hasData, setHasData] = useState(false)
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -17,6 +18,7 @@ const AddExpense = () => {
 
     const navigate = useNavigate();
 
+
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
     const handleCheckBoxChange = (e) => {
@@ -25,6 +27,7 @@ const AddExpense = () => {
 
     // update the form state whenever an input changes
     const handleChange = (e) => {
+        setHasData(true)
         // e.target refers to the input element that triggered the event (e.g. name="expenseName", value ="Buy Gift")
         const { name, value } = e.target;
 
@@ -62,14 +65,15 @@ const AddExpense = () => {
 
         console.log('payload;', payload)
 
-        const res = await fetch('/db.json', {
+        const res = await fetch('http://localhost:5050/expenses', {
             method: 'POST',
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
         });
 
-        // if (!res.ok) return alert("Could not complete the submission")
-        if (res.ok) navigate("/expenses")
+        if (!res.ok) return alert("Submission Failed! Could not complete the submission.")
+        alert('Submission Successful!')
+        navigate("/expenses")
     }
 
     // reset all inputs after clicking reset button
@@ -85,6 +89,8 @@ const AddExpense = () => {
         setExpense(resetExpense);
         // change checkbox to false = unticked
         setIsChecked(false);
+        // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
+        setHasData(false)
     }
 
     // populate data after clicking from saved template sidebar
@@ -96,21 +102,24 @@ const AddExpense = () => {
             categoryId: template.categoryId,
             paidAmount: template.defaultAmount
         }));
+
+        setHasData(true)
     }
 
     const asterickElement = <span>*</span>
+    console.log('hasdata', hasData)
 
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} />
+            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasClicked={hasData} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* heading container */}
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton />
+                        <BackButton hasExpenseData={hasData} />
                         <PageHeading heading='Add Expense' />
                     </div>
                     {/* username + sign out */}

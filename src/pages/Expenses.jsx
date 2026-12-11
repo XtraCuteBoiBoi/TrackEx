@@ -18,11 +18,11 @@ const Expenses = () => {
     useEffect(() => {
         const loadExpenses = async () => {
             try {
-                const res = await fetch('/db.json');
+                const res = await fetch('http://localhost:5050/expenses');
 
                 if (!res.ok) throw new Error('Failed to fetch expenses');
                 const data = await res.json();
-                setExpenses(data.expenses.reverse());
+                setExpenses(data.reverse());
 
             } catch (e) {
                 console.error('Error fetching expenses:', e);
@@ -34,7 +34,7 @@ const Expenses = () => {
     // delete function
     const handleDelete = async (id) => {
         try {
-            const res = await fetch('../db.json');
+            const res = await fetch('http://localhost:5050/expenses');
             if (!res.ok) throw new Error('Failed to delete expense');
             // keep expenses that does not meet the given ID using filter
             setExpenses((prev) => prev.filter((s) => s.id !== id));
@@ -67,7 +67,7 @@ const Expenses = () => {
         formattedDate = < FormattedDate inputDate={expenses[i].purchasedDate} />;
 
         trList.push(
-            <tr key={expenses[i].expenseId}>
+            <tr key={expenses[i].id}>
                 <td>{formattedDate}</td>
                 <td>{expenses[i].expenseName}</td>
                 <td>{categoryName[expenses[i].categoryId]}</td>
@@ -82,10 +82,6 @@ const Expenses = () => {
 
         totalSpent += Number(expenses[i].paidAmount);
     }
-
-    // console.log('list', trList)
-
-
 
     return (
         <div className='page-content'>
