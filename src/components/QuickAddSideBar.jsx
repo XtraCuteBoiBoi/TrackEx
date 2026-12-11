@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './QuickAddSideBar.css'
 
-const QuickAddSideBar = ({ quickAddTemplate, hasClicked }) => {
+const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData }) => {
     const [templates, setTemplates] = useState([]);
     const navigate = useNavigate();
 
@@ -48,12 +48,14 @@ const QuickAddSideBar = ({ quickAddTemplate, hasClicked }) => {
         quickAddTemplate(selectedTemplate)
     }
 
+    // show alert before exiting if there is data in the inputs
     const alertBeforeExiting = () => {
-        if (hasClicked) {
-            const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
-            if (!confirmExit) return;
-            navigate('/expenses')
-        }
+        if (!hasExpenseData) return navigate('/saved-templates')
+
+        const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
+        if (!confirmExit) return;
+        navigate('/expenses')
+
     }
 
     return (

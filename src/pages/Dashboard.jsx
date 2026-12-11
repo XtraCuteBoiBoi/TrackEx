@@ -11,14 +11,11 @@ const Dashboard = () => {
             <SideBar />
             {/* main content */}
             <main className='main-content-container'>
-                {/* heading container */}
+                {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    {/* page heading */}
                     <PageHeading heading='Dashboard' />
                     <div className="header-container">
-                        {/* username */}
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
-                        {/* sign out */}
                         <span>Sign Out</span>
                     </div>
                 </div>

@@ -89,17 +89,15 @@ const Expenses = () => {
             <SideBar />
             {/* main content */}
             <main className='main-content-container'>
-                {/* heading container */}
+                {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    {/* page heading */}
-                    <PageHeading heading='My Expenses' />
+                    <PageHeading heading='Dashboard' />
                     <div className="header-container">
-                        {/* username */}
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
-                        {/* sign out */}
                         <span>Sign Out</span>
                     </div>
                 </div>
+
                 {/* search bar */}
                 <div>
                     <input style={{ width: "80%", padding: "0.6rem", borderRadius: "10px" }} type="search" placeholder='Search expense name' />

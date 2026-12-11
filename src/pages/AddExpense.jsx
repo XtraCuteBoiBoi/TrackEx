@@ -13,6 +13,7 @@ const AddExpense = () => {
         categoryId: "",
         paidAmount: 0,
         purchasedDate: "",
+
         userId: "1"
     })
 
@@ -57,10 +58,14 @@ const AddExpense = () => {
         if (paidAmount < 1) return alert("Please enter paid amount at least $1 and above")
         if (paidAmount > 1000000) return alert("Please enter a value below 1M, unless you are very rich.")
 
+        const timeStamp = new Date().toISOString()
+
         // convert to string
         const payload = {
             ...expense,
-            paidAmount: String(paidAmount)
+            paidAmount: String(paidAmount),
+            createdAt: timeStamp,
+            lastModified: timeStamp
         };
 
         console.log('payload;', payload)
@@ -112,17 +117,12 @@ const AddExpense = () => {
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasClicked={hasData} />
+            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasExpenseData={hasData} />
             {/* main content */}
             <main className='main-content-container'>
-                {/* heading container */}
+                {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    {/* back button + page heading */}
-                    <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} />
-                        <PageHeading heading='Add Expense' />
-                    </div>
-                    {/* username + sign out */}
+                    <PageHeading heading='Dashboard' />
                     <div className="header-container">
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
                         <span>Sign Out</span>

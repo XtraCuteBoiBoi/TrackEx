@@ -216,6 +216,78 @@
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJik"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi9"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi8"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi7"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi6"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi5"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi2"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi3"
+    },
+    {
+      "templateName": "Watch Movie",
+      "defaultAmount": "16.00",
+      "categoryId": "5",
+      "userId": "1",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "lastModified": "2026-11-05T10:00:00Z",
+      "id": "DKPV4g3MJi4"
     }
   ],
   "badges": [

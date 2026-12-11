@@ -2,9 +2,9 @@
 .quick-add-sidebar-container {
     background-color: var(--dark-blue);
     width: 20vw;
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    height: 100vh;
     gap: 1rem;
     padding: 1.2rem;
     box-sizing: border-box;
