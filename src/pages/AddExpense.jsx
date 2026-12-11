@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from "react-router";
 import './AddExpense.css'
 import PageHeading from '../components/PageHeading';
@@ -9,7 +9,7 @@ const AddExpense = () => {
     const [isChecked, setIsChecked] = useState(false);
     const [expense, setExpense] = useState({
         expenseName: "",
-        categoryId: "0",
+        categoryId: "",
         paidAmount: 0,
         purchasedDate: "",
         userId: "1"
@@ -52,13 +52,15 @@ const AddExpense = () => {
 
         console.log(paidAmount)
         if (paidAmount < 1) return alert("Please enter paid amount at least $1 and above")
-        if (paidAmount < 1000000) return alert("Please enter a value below 1M, unless you are very rich.")
+        if (paidAmount > 1000000) return alert("Please enter a value below 1M, unless you are very rich.")
 
         // convert to string
         const payload = {
             ...expense,
             paidAmount: String(paidAmount)
         };
+
+        console.log('payload;', payload)
 
         const res = await fetch('/db.json', {
             method: 'POST',
@@ -70,11 +72,38 @@ const AddExpense = () => {
         if (res.ok) navigate("/expenses")
     }
 
+    // reset all inputs after clicking reset button
+    const handleReset = () => {
+        const resetExpense = {
+            expenseName: "",
+            categoryId: "",
+            paidAmount: 0,
+            purchasedDate: "",
+            userId: "1"
+        }
+        // update expense state variable with the resetExpense variable
+        setExpense(resetExpense);
+        // change checkbox to false = unticked
+        setIsChecked(false);
+    }
+
+    // populate data after clicking from saved template sidebar
+    function populateDataFromSavedTemplate(template) {
+        console.log('template', template)
+        setExpense((prev) => ({
+            ...prev,
+            expenseName: template.templateName,
+            categoryId: template.categoryId,
+            paidAmount: template.defaultAmount
+        }));
+    }
+
+    const asterickElement = <span>*</span>
 
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar />
+            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* heading container */}
@@ -99,14 +128,28 @@ const AddExpense = () => {
                             {/* name + date */}
                             <div className='row-container'>
                                 <div className='individual-label-input-container'>
-                                    <label htmlFor="expenseName">Name</label>
+                                    <label htmlFor="expenseName">
+                                        <div className='input-label-container'>
+                                            <span>
+                                                Name
+                                            </span>
+                                            {asterickElement}
+                                        </div>
+                                    </label>
                                     <input id='expenseName' name='expenseName' value={expense.expenseName} onChange={handleChange} placeholder='Expense Name' required />
                                 </div>
                             </div>
                             {/* category + purchased date */}
                             <div className='row-container'>
                                 <div className='individual-label-input-container'>
-                                    <label htmlFor="categoryId">Category</label>
+                                    <label htmlFor="categoryId">
+                                        <div className='input-label-container'>
+                                            <span>
+                                                Category
+                                            </span>
+                                            {asterickElement}
+                                        </div>
+                                    </label>
                                     <select name="categoryId" id="categoryId" value={expense.categoryId} onChange={handleChange} required>
                                         <option value="">Select Category</option>
                                         <option value="1">Food & Drinks</option>
@@ -123,14 +166,28 @@ const AddExpense = () => {
                                     </select>
                                 </div>
                                 <div className='individual-label-input-container'>
-                                    <label htmlFor="purchasedDate">Purchased Date</label>
+                                    <label htmlFor="purchasedDate">
+                                        <div className='input-label-container'>
+                                            <span>
+                                                Purchased Date
+                                            </span>
+                                            {asterickElement}
+                                        </div>
+                                    </label>
                                     <input id='purchasedDate' type="date" name='purchasedDate' max="2028-12-31" value={expense.purchasedDate} onChange={handleChange} required />
                                 </div>
                             </div>
                             {/* price */}
                             <div className='row-container'>
                                 <div className='individual-label-input-container'>
-                                    <label htmlFor="paidAmount">Paid Amount ($)</label>
+                                    <label htmlFor="paidAmount">
+                                        <div className='input-label-container'>
+                                            <span>
+                                                Paid Amount ($)
+                                            </span>
+                                            {asterickElement}
+                                        </div>
+                                    </label>
                                     <input type="number" id="paidAmount" name='paidAmount' value={expense.paidAmount} onChange={handleChange} step="0.01" placeholder="1.00" required />
                                 </div>
                             </div>
@@ -144,7 +201,7 @@ const AddExpense = () => {
                         <input type="text" value={expense.userId} hidden readOnly />
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
-                            <button className='reset-btn'>Reset</button>
+                            <button className='reset-btn' onClick={() => handleReset()}>Reset</button>
                             <button className='add-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 

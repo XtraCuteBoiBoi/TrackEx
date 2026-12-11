@@ -23,6 +23,11 @@
     gap: 0.4rem;
 }
 
+.input-label-container span:last-child {
+    color: red;
+    margin-left: 5px;
+}
+
 /*  input checkbox + label text */
 .checkbox-save-template {
     display: flex;

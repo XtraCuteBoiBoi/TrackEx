@@ -1,7 +1,51 @@
+import { useState, useEffect } from 'react';
 import './QuickAddSideBar.css'
-import { NavLink } from "react-router";
 
-const QuickAddSideBar = () => {
+const QuickAddSideBar = ({ quickAddTemplate }) => {
+    const [templates, setTemplates] = useState([]);
+
+    // fetch data
+    useEffect(() => {
+        const loadSavedTemplates = async () => {
+            try {
+                const res = await fetch('./db.json');
+                if (!res.ok) throw new Error('Failed to fetch saved templates');
+                const data = await res.json();
+                setTemplates(data.savedTemplates)
+            } catch (e) {
+                console.error('Error fetching saved templates')
+            }
+        }
+        loadSavedTemplates();
+    }, [])
+
+    // map categoryId to value
+    let categories = {
+        "1": "Food & Drinks",
+        "2": "Transport",
+        "3": "Education",
+        "4": "Shopping",
+        "5": "Entertainment",
+        "6": "Groceries",
+        "7": "Medical",
+        "8": "Gifts",
+        "9": "Dating",
+        "10": "Gaming"
+    }
+
+    // child (QuickAddSideBar) to parent (AddExpense)
+    // guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
+    const handleQuickAdd = (id) => {
+        // find if the id is 
+        const selectedTemplate = templates.find((template) => (
+            template.savedTemplateId === id
+        ));
+        console.log('selected', selectedTemplate)
+
+        if (!selectedTemplate) return alert("Invalid template ID");
+        quickAddTemplate(selectedTemplate)
+    }
+
     return (
         // sidebar
         <aside className='quick-add-sidebar-container'>
@@ -18,77 +62,41 @@ const QuickAddSideBar = () => {
                     </button>
                 </div>
             </div>
+
             {/* quick add templates content */}
             <div className='quick-add-content-container'>
-                <div className='quick-add-individual-container'>
-                    {/* template name */}
-                    <div className='quick-add-template-name-container'>
-                        <span>
-                            Buy Chicken Breast NTUC
-                        </span>
+                {templates.map((template) => (
+
+                    <div className='quick-add-individual-container' key={template.savedTemplateId}>
+                        {/* template name */}
+                        <div className='quick-add-template-name-container'>
+                            <span>
+                                {template.templateName}
+                            </span>
+                        </div>
+                        {/* category */}
+                        <div>
+                            <span className='quick-add-category-container'>
+                                {categories[template.categoryId]}
+                            </span>
+                        </div>
+                        {/* price + quick add button */}
+                        <div className='price-quick-add-button-container'>
+                            <span>
+                                ${template.defaultAmount}
+                            </span>
+                            <button onClick={() => handleQuickAdd(template.savedTemplateId)}>
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="Complete"><g data-name="add" id="add-2"><g>
+                                        <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="12" x2="12" y1="19" y2="5" />
+                                        <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="5" x2="19" y1="12" y2="12" />
+                                    </g></g></g>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    {/* category */}
-                    <div>
-                        <span className='quick-add-category-container'>
-                            Food & Drinks
-                        </span>
-                    </div>
-                    {/* price + quick add button */}
-                    <div className='price-quick-add-button-container'>
-                        <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>
-                            $55.00
-                        </span>
-                        <button>
-                            Quick Add
-                        </button>
-                    </div>
-                </div>
-                <div className='quick-add-individual-container'>
-                    {/* template name */}
-                    <div className='quick-add-template-name-container'>
-                        <span>
-                            Buy Chicken Breast NTUC
-                        </span>
-                    </div>
-                    {/* category */}
-                    <div>
-                        <span className='quick-add-category-container'>
-                            Food & Drinks
-                        </span>
-                    </div>
-                    {/* price + quick add button */}
-                    <div className='price-quick-add-button-container'>
-                        <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>
-                            $55.00
-                        </span>
-                        <button>
-                            Quick Add
-                        </button>
-                    </div>
-                </div>
-                <div className='quick-add-individual-container'>
-                    {/* template name */}
-                    <div className='quick-add-template-name-container'>
-                        <span>
-                            Buy Chicken Breast NTUC
-                        </span>
-                    </div>
-                    {/* category */}
-                    <div>
-                        <span className='quick-add-category-container'>
-                            Food & Drinks
-                        </span>
-                    </div>
-                    {/* price + quick add button */}
-                    <div className='price-quick-add-button-container'>
-                        <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>
-                            $55.00
-                        </span>
-                        <button>
-                            Quick Add
-                        </button>
-                    </div>
-                </div>
+                ))};
+
             </div>
         </aside>
     );
