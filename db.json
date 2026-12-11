@@ -100,22 +100,6 @@
       "createdAt": "2026-11-19T10:00:00Z",
       "lastModified": "2026-11-19T10:00:00Z",
       "id": "0QklIrAK9NY"
-    },
-    {
-      "expenseName": "test",
-      "categoryId": "1",
-      "paidAmount": "8.90",
-      "purchasedDate": "2026-12-02",
-      "userId": "1",
-      "id": "zOzqG1iTfE0"
-    },
-    {
-      "expenseName": "Buy Chicken Breast NTUC",
-      "categoryId": "6",
-      "paidAmount": "8.10",
-      "purchasedDate": "2026-12-03",
-      "userId": "1",
-      "id": "jcXxFQdjQvw"
     }
   ],
   "expenseCategories": [
@@ -245,7 +229,7 @@
       "id": "DKPV4g3MJi7"
     },
     {
-      "templateName": "Watch Movie",
+      "templateName": "Watch Moviedddddddddddddddddddddddddddd",
       "defaultAmount": "16.00",
       "categoryId": "5",
       "userId": "1",

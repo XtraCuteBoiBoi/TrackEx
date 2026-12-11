@@ -13,7 +13,6 @@ const AddExpense = () => {
         categoryId: "",
         paidAmount: 0,
         purchasedDate: "",
-
         userId: "1"
     })
 
@@ -122,7 +121,11 @@ const AddExpense = () => {
             <main className='main-content-container'>
                 {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    <PageHeading heading='Dashboard' />
+                    {/* back button + page heading */}
+                    <div className='main-content-header-backbtn'>
+                        <BackButton hasExpenseData={hasData} />
+                        <PageHeading heading='Add Expense' />
+                    </div>
                     <div className="header-container">
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
                         <span>Sign Out</span>

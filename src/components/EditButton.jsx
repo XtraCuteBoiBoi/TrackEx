@@ -1,5 +1,5 @@
-function EditButton() {
-    return <button onClick={onClickedMode} className="actions-btn">
+function EditButton({ onClick }) {
+    return <button onClick={onClick} className="actions-btn">
         <svg width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <g id="Complete"><g id="edit"><g>
                 <path d="M20,16v4a2,2,0,0,1-2,2H4a2,2,0,0,1-2-2V6A2,2,0,0,1,4,4H8" fill="none" stroke="#ffffff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
@@ -7,13 +7,6 @@ function EditButton() {
             </g></g></g>
         </svg>
     </button>
-}
-
-function onClickedMode() {
-    alert("test")
-}
-
-
-
+};
 
 export default EditButton;

@@ -24,28 +24,50 @@ const SavedTemplates = () => {
     }, [])
     console.log('saved', savedTemplates)
 
+    // map category from number to text
+    let categoryName = {
+        '1': 'Food & Drinks',
+        '2': 'Transport',
+        '3': 'Education',
+        '4': 'Shopping',
+        '5': 'Entertainment',
+        '6': 'Groceries',
+        '7': 'Medical',
+        '8': 'Gifts',
+        '9': 'Dating',
+        '10': 'Gaming',
+    };
+
     let divContainer = [];
     let rowContainer = [];
 
     for (let i = 0; i < savedTemplates.length; i++) {
         let template = savedTemplates[i];
+        const date = new Date(template.createdAt);
+
+        const formattedDate = date.toLocaleDateString("en-SG", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+
 
         rowContainer.push(
             <div className="saved-template-container" key={template.id}>
                 {/* template name */}
                 <div className="saved-template-heading">
                     <span>
-                        Buy Chicken Breast NTUC
+                        {template.templateName}
                     </span>
                 </div>
                 {/* button and price */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div>
-                        <button style={{ padding: "0.3rem" }}>Groceries</button>
+                        <button style={{ padding: "0.3rem" }}>{categoryName[template.categoryId]}</button>
                     </div>
                     <div>
                         <span className="saved-template-heading">
-                            $8.10
+                            ${template.defaultAmount}
                         </span>
                     </div>
                 </div>
@@ -54,7 +76,7 @@ const SavedTemplates = () => {
                 <div className="saved-template-footer">
                     <div>
                         <span>Created on</span>
-                        <span className="saved-template-date">3 Nov 2026</span>
+                        <span className="saved-template-date">{formattedDate}</span>
                     </div>
                     {/* action buttons */}
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -92,14 +114,11 @@ const SavedTemplates = () => {
             <SideBar />
             {/* main content */}
             <main className='main-content-container'>
-                {/* heading container */}
+                {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    {/* page heading */}
                     <PageHeading heading='Dashboard' />
-                    <div className="side-header-container">
-                        {/* username */}
+                    <div className="header-container">
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
-                        {/* sign out */}
                         <span>Sign Out</span>
                     </div>
                 </div>
@@ -107,11 +126,7 @@ const SavedTemplates = () => {
                 {/* saved template content */}
                 <div className="saved-templates-wrapper">
                     {divContainer}
-
-
                 </div>
-
-
 
             </main>
         </div>

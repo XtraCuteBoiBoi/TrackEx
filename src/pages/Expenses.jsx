@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from "react-router";
+import { useNavigate, NavLink } from "react-router";
 import './Expenses.css'
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
@@ -34,7 +34,9 @@ const Expenses = () => {
     // delete function
     const handleDelete = async (id) => {
         try {
-            const res = await fetch('http://localhost:5050/expenses');
+            const res = await fetch(`http://localhost:5050/expenses/${id}`, {
+                method: "DELETE"
+            });
             if (!res.ok) throw new Error('Failed to delete expense');
             // keep expenses that does not meet the given ID using filter
             setExpenses((prev) => prev.filter((s) => s.id !== id));
@@ -63,7 +65,6 @@ const Expenses = () => {
     let totalSpent = 0;
 
     for (let i = 0; i < expenses.length; i++) {
-        // console.log(expenses[i])
         formattedDate = < FormattedDate inputDate={expenses[i].purchasedDate} />;
 
         trList.push(
@@ -74,8 +75,9 @@ const Expenses = () => {
                 <td>{expenses[i].paidAmount}</td>
                 <td>
                     <div className='actions-container'>
-                        <EditButton />
-                        <DeleteButton />
+                        <EditButton onClick={() => navigate(`/edit-expense/${expenses[i].id}`)} />
+
+                        <DeleteButton onClick={() => handleDelete(expenses[i].id)} />
                     </div>
                 </td>
             </tr>)
