@@ -73,6 +73,10 @@ select:focus {
   font-size: 14px;
 }
 
+.header-container span:first-of-type {
+  font-weight: 600;
+}
+
 .header-container>span:hover {
   color: rgba(0, 0, 0, 0.521);
   cursor: pointer;
@@ -110,4 +114,69 @@ select:focus {
   display: flex;
   align-items: center;
   padding: 0.4rem;
+}
+
+/* add/edit expense */
+.content-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--white);
+  border: 1px solid var(--container-border);
+  padding: 1.2rem 1rem;
+  border-radius: 10px;
+}
+
+.row-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.individual-label-input-container {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  gap: 0.4rem;
+}
+
+.input-label-container span:last-child {
+  color: red;
+  margin-left: 5px;
+}
+
+/*  input checkbox + label text */
+.checkbox-save-template {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* input checkbox type */
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* reset + add expense button */
+.call-to-action-button-container {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.reset-btn {
+  width: 15%;
+  background-color: #f54336;
+
+  &:hover {
+    background-color: #c61717;
+  }
+}
+
+.call-to-action-btn {
+  width: 85%;
 }

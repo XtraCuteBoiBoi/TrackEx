@@ -93,9 +93,9 @@ const Expenses = () => {
             <main className='main-content-container'>
                 {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    <PageHeading heading='Dashboard' />
+                    <PageHeading heading='My Expenses' />
                     <div className="header-container">
-                        <span style={{ fontWeight: 600 }}>Little Angel</span>
+                        <span>Little Angel</span>
                         <span>Sign Out</span>
                     </div>
                 </div>

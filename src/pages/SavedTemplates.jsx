@@ -4,11 +4,13 @@ import SideBar from '../components/SideBar';
 import EditButton from '../components/EditButton'
 import DeleteButton from '../components/DeleteButton'
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 
 const SavedTemplates = () => {
     const [originalSavedTemplates, setOriginalSavedTemplates] = useState([]) // save original state of the list
     const [savedTemplates, setSavedTemplates] = useState([]); // store sorted list
     const [hasSorted, setHasSorted] = useState(false)
+    const navigate = useNavigate();
 
     useEffect(() => {
         const loadSavedTemplates = async () => {
@@ -82,7 +84,7 @@ const SavedTemplates = () => {
                     </div>
                     {/* action buttons */}
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                        <EditButton />
+                        <EditButton onClick={() => navigate(`/edit-save-template/${template.id}`)} />
                         <DeleteButton />
                     </div>
                 </div>
@@ -137,6 +139,8 @@ const SavedTemplates = () => {
         setHasSorted(!hasSorted)
     }
 
+    let totalTemplates = `(${savedTemplates.length})`
+
 
     return (
         <div className='page-content'>
@@ -146,23 +150,30 @@ const SavedTemplates = () => {
             <main className='main-content-container'>
                 {/* page heading + heading container */}
                 <div className="main-content-header-container">
-                    <PageHeading heading='Dashboard' />
+                    <PageHeading heading='Saved Templates' />
                     <div className="header-container">
-                        <span style={{ fontWeight: 600 }}>Little Angel</span>
+                        <span>Little Angel</span>
                         <span>Sign Out</span>
                     </div>
                 </div>
                 {/* sorting */}
-                <div className="sort-btn-container">
-                    <label htmlFor="sorting">Sort By:</label>
-                    <select name="sorting" id="sorting" onChange={(e) => handleSort(e)}>
-                        <option value="">Select Sort</option>
-                        <option value="name-asc">Name: A-Z</option>
-                        <option value="name-desc">Name: Z-A</option>
-                        <option value="price-asc">Price: Low to High</option>
-                        <option value="price-desc">Price: High to Low</option>
-                        <option value="reset">Reset Sorting</option>
-                    </select>
+                <div className="sub-heading-container">
+                    <div>
+                        <span>Total Templates</span>
+                        <span style={{ marginLeft: "5px" }}>{totalTemplates}</span>
+                    </div>
+                    <div className="sort-btn">
+                        <label htmlFor="sorting">Sort By:</label>
+                        <select name="sorting" id="sorting" onChange={(e) => handleSort(e)}>
+                            <option value="">Select Sort</option>
+                            <option value="name-asc">Name: A-Z</option>
+                            <option value="name-desc">Name: Z-A</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="reset">Reset Sorting</option>
+                        </select>
+                    </div>
+
                 </div>
 
                 {/* saved template content */}

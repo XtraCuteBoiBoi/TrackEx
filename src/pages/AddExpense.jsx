@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useNavigate } from "react-router";
-import './AddExpense.css'
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
@@ -127,20 +126,20 @@ const AddExpense = () => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} />
+                        <BackButton hasExpenseData={hasData} navPage={'expenses'} />
                         <PageHeading heading='Add Expense' />
                     </div>
                     <div className="header-container">
-                        <span style={{ fontWeight: 600 }}>Little Angel</span>
+                        <span>Little Angel</span>
                         <span>Sign Out</span>
                     </div>
                 </div>
 
                 {/* content */}
-                <div className='add-expense-content-container'>
+                <div>
                     <form>
                         {/* label and inputs */}
-                        <div className='add-expense-input-container'>
+                        <div className='content-input-container'>
                             {/* name + date */}
                             <div className='row-container'>
                                 <div className='individual-label-input-container'>
@@ -219,7 +218,7 @@ const AddExpense = () => {
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
                             <button className='reset-btn' onClick={() => handleReset()}>Reset</button>
-                            <button className='add-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
+                            <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 
                     </form>

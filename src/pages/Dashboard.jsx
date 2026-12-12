@@ -15,7 +15,7 @@ const Dashboard = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='Dashboard' />
                     <div className="header-container">
-                        <span style={{ fontWeight: 600 }}>Little Angel</span>
+                        <span>Little Angel</span>
                         <span>Sign Out</span>
                     </div>
                 </div>

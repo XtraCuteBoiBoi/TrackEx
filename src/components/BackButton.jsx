@@ -1,7 +1,7 @@
 import './BackButton.css'
 import { useNavigate } from 'react-router';
 
-function BackButton({ hasExpenseData }) {
+function BackButton({ hasExpenseData, navPage }) {
     const navigate = useNavigate()
 
     const handleBack = () => {
@@ -9,7 +9,7 @@ function BackButton({ hasExpenseData }) {
         if (!hasExpenseData) return navigate('/expenses')
         const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
         if (!confirmExit) return;
-        navigate('/expenses')
+        navigate(`/${navPage}`)
     }
 
     return <button onClick={handleBack} className="back-button">

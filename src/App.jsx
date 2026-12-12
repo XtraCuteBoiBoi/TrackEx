@@ -6,7 +6,7 @@ import Expenses from './pages/Expenses'
 import AddExpense from './pages/AddExpense'
 import UpdateExpense from "./pages/UpdateExpense"
 import SavedTemplates from "./pages/SavedTemplates"
-import UpdateSavedTemplate from "./pages/UpdateSavedTemplates"
+import UpdateSavedTemplate from "./pages/UpdateSavedTemplate"
 import Badges from "./pages/Badges"
 
 

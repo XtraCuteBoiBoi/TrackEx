@@ -54,7 +54,7 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData }) => {
 
         const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
         if (!confirmExit) return;
-        navigate('/expenses')
+        navigate('/saved-templates')
 
     }
 

@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from "react-router";
-import './UpdateExpense.css'
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
@@ -58,7 +57,6 @@ const UpdateExpense = () => {
 
         let { expenseName, categoryId, purchasedDate, paidAmount } = expense;
 
-
         if (!expenseName ||
             !categoryId ||
             !purchasedDate ||
@@ -96,7 +94,7 @@ const UpdateExpense = () => {
         }
 
     }
-    console.log('exp', expense)
+
     // reset all inputs after clicking reset button
     const handleReset = () => {
         const resetExpense = {
@@ -125,9 +123,10 @@ const UpdateExpense = () => {
 
         setHasData(true)
     }
-
+    // create variable to store asterick
     const asterickElement = <span>*</span>
-    console.log('hasdata', hasData)
+    // formatted purchased date
+    const formattedPurchasedDate = () => expense.purchasedDate.split('T')[0]
 
     return (
         <div className='page-content'>
@@ -139,20 +138,20 @@ const UpdateExpense = () => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} />
+                        <BackButton hasExpenseData={hasData} navPage={'expenses'} />
                         <PageHeading heading='Update Expense' />
                     </div>
                     <div className="header-container">
-                        <span style={{ fontWeight: 600 }}>Little Angel</span>
+                        <span>Little Angel</span>
                         <span>Sign Out</span>
                     </div>
                 </div>
 
                 {/* content */}
-                <div className='add-expense-content-container'>
+                <div>
                     <form>
-                        {/* label and inputs */}
-                        <div className='add-expense-input-container'>
+                        {/* labels and inputs */}
+                        <div className='content-input-container'>
                             {/* name + date */}
                             <div className='row-container'>
                                 <div className='individual-label-input-container'>
@@ -202,7 +201,7 @@ const UpdateExpense = () => {
                                             {asterickElement}
                                         </div>
                                     </label>
-                                    <input id='purchasedDate' type="date" name='purchasedDate' max="2028-12-31" value={expense.purchasedDate} onChange={handleChange} required />
+                                    <input id='purchasedDate' type="date" name='purchasedDate' max="2028-12-31" value={formattedPurchasedDate()} onChange={handleChange} required />
                                 </div>
                             </div>
                             {/* price */}
@@ -230,7 +229,7 @@ const UpdateExpense = () => {
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
                             <button className='reset-btn' onClick={() => handleReset()}>Reset</button>
-                            <button className='add-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
+                            <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 
                     </form>

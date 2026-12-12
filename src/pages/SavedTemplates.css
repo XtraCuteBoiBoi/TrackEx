@@ -1,12 +1,18 @@
-.sort-btn-container {
+.sub-heading-container {
     display: flex;
     align-items: center;
-    justify-content: right;
+    justify-content: space-between;
     gap: 1rem;
 
     select {
         padding: 0.4rem;
     }
+}
+
+.sort-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .saved-templates-wrapper {

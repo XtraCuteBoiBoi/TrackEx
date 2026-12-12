@@ -1,0 +1,37 @@
+.badges-counter-container {
+    display: flex;
+    align-items: baseline;
+    background-color: var(--white);
+    padding: 0.6rem;
+    border: 1px solid var(--container-border);
+    border-radius: 10px;
+    margin-left: auto;
+
+    span:first-of-type {
+        font-size: 1.6rem;
+        font-weight: 700;
+        border-bottom: 2px solid black;
+        padding-bottom: 3px;
+    }
+}
+
+.individual-badge-container {
+    display: flex;
+    flex-direction: column;
+    background-color: pink;
+
+
+    div:first-of-type {
+        display: flex;
+        width: 100%;
+
+
+    }
+
+    img {
+        width: 8%;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+}
