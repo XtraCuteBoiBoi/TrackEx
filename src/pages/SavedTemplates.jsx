@@ -6,7 +6,9 @@ import DeleteButton from '../components/DeleteButton'
 import { useState, useEffect } from "react";
 
 const SavedTemplates = () => {
-    const [savedTemplates, setSavedTemplates] = useState([]);
+    const [originalSavedTemplates, setOriginalSavedTemplates] = useState([]) // save original state of the list
+    const [savedTemplates, setSavedTemplates] = useState([]); // store sorted list
+    const [hasSorted, setHasSorted] = useState(false)
 
     useEffect(() => {
         const loadSavedTemplates = async () => {
@@ -14,15 +16,14 @@ const SavedTemplates = () => {
                 const res = await fetch('http://localhost:5050/savedTemplates');
                 if (!res.ok) throw new Error('Failed to fetch saved templates');
                 const data = await res.json();
+                setOriginalSavedTemplates(data)
                 setSavedTemplates(data)
-                console.log(data)
             } catch (e) {
                 console.error('Error fetching saved templates')
             }
         };
         loadSavedTemplates();
     }, [])
-    console.log('saved', savedTemplates)
 
     // map category from number to text
     let categoryName = {
@@ -45,13 +46,14 @@ const SavedTemplates = () => {
         let template = savedTemplates[i];
         const date = new Date(template.createdAt);
 
+        // display formatted date
         const formattedDate = date.toLocaleDateString("en-SG", {
             day: "numeric",
             month: "short",
             year: "numeric"
         });
 
-
+        // add individual template to a container (max 3 containers per row)
         rowContainer.push(
             <div className="saved-template-container" key={template.id}>
                 {/* template name */}
@@ -99,12 +101,40 @@ const SavedTemplates = () => {
         }
     }
 
-    if (rowContainer.length > 0) {
-        divContainer.push(
-            <div className="saved-template-content-container" key="last-row">
-                {rowContainer}
-            </div>
-        )
+    // sorting
+    const handleSort = (e) => {
+        // get option element's value
+        let sortedOrder = e.target.value;
+        let sortedSavedTemplates = [...savedTemplates]
+        console.log(sortedSavedTemplates)
+
+        switch (sortedOrder) {
+            // A-Z
+            case 'name-asc':
+                sortedSavedTemplates.sort((a, b) => a.templateName.localeCompare(b.templateName))
+                break
+            // Z-A
+            case 'name-desc':
+                sortedSavedTemplates.sort((a, b) => b.templateName.localeCompare(a.templateName))
+                break
+            case 'price-asc':
+                sortedSavedTemplates.sort((a, b) => a.defaultAmount - b.defaultAmount)
+                break
+            case 'price-desc':
+                sortedSavedTemplates.sort((a, b) => b.defaultAmount - a.defaultAmount)
+                break
+            case 'reset':
+                sortedSavedTemplates = [...originalSavedTemplates]
+                break
+
+            default:
+                sortedSavedTemplates = [...originalSavedTemplates]
+        }
+
+        // update the list with sortedList
+        setSavedTemplates(sortedSavedTemplates)
+        // update boolean value 
+        setHasSorted(!hasSorted)
     }
 
 
@@ -121,6 +151,18 @@ const SavedTemplates = () => {
                         <span style={{ fontWeight: 600 }}>Little Angel</span>
                         <span>Sign Out</span>
                     </div>
+                </div>
+                {/* sorting */}
+                <div className="sort-btn-container">
+                    <label htmlFor="sorting">Sort By:</label>
+                    <select name="sorting" id="sorting" onChange={(e) => handleSort(e)}>
+                        <option value="">Select Sort</option>
+                        <option value="name-asc">Name: A-Z</option>
+                        <option value="name-desc">Name: Z-A</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="reset">Reset Sorting</option>
+                    </select>
                 </div>
 
                 {/* saved template content */}

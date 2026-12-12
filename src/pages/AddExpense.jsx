@@ -97,6 +97,10 @@ const AddExpense = () => {
         setHasData(false)
     }
 
+    // const createNewCategory = () => {
+
+    // }
+
     // populate data after clicking from saved template sidebar
     function populateDataFromSavedTemplate(template) {
         console.log('template', template)
@@ -172,6 +176,7 @@ const AddExpense = () => {
                                         <option value="6">Groceries</option>
                                         <option value="7">Medical</option>
                                         <option value="8">Gifts</option>
+                                        {/* <option onClick={createNewCategory}>Create New Category</option> */}
                                         {/* dynamically Add value and dropdown menu option */}
                                         <option value="9">Dating</option>
                                         <option value="10">Gaming</option>

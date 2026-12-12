@@ -7,6 +7,7 @@ import AddExpense from './pages/AddExpense'
 import UpdateExpense from "./pages/UpdateExpense"
 import SavedTemplates from "./pages/SavedTemplates"
 import UpdateSavedTemplate from "./pages/UpdateSavedTemplates"
+import Badges from "./pages/Badges"
 
 
 
@@ -23,7 +24,7 @@ function App() {
         <Route path="/edit-expense/:id" element={<UpdateExpense />} />
         <Route path="/saved-templates" element={<SavedTemplates />} />
         <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate />} />
-        {/* <Route path="/badges" element={<Badges/>} /> */}
+        <Route path="/badges" element={<Badges />} />
       </Routes>
     </>
   )

@@ -202,7 +202,7 @@
       "id": "DKPV4g3MJik"
     },
     {
-      "templateName": "Watch Movie",
+      "templateName": "Aatch Movie",
       "defaultAmount": "16.00",
       "categoryId": "5",
       "userId": "1",
@@ -211,7 +211,7 @@
       "id": "DKPV4g3MJi9"
     },
     {
-      "templateName": "Watch Movie",
+      "templateName": "Batch Movie",
       "defaultAmount": "16.00",
       "categoryId": "5",
       "userId": "1",
@@ -229,8 +229,8 @@
       "id": "DKPV4g3MJi7"
     },
     {
-      "templateName": "Watch Moviedddddddddddddddddddddddddddd",
-      "defaultAmount": "16.00",
+      "templateName": "Oatch Moviedddddddddddddddddddddddddddd",
+      "defaultAmount": "12.00",
       "categoryId": "5",
       "userId": "1",
       "createdAt": "2026-11-05T10:00:00Z",
@@ -239,7 +239,7 @@
     },
     {
       "templateName": "Watch Movie",
-      "defaultAmount": "16.00",
+      "defaultAmount": "30.00",
       "categoryId": "5",
       "userId": "1",
       "createdAt": "2026-11-05T10:00:00Z",
@@ -248,7 +248,7 @@
     },
     {
       "templateName": "Watch Movie",
-      "defaultAmount": "16.00",
+      "defaultAmount": "50.00",
       "categoryId": "5",
       "userId": "1",
       "createdAt": "2026-11-05T10:00:00Z",
@@ -256,8 +256,8 @@
       "id": "DKPV4g3MJi2"
     },
     {
-      "templateName": "Watch Movie",
-      "defaultAmount": "16.00",
+      "templateName": "Zatch Movie",
+      "defaultAmount": "1.00",
       "categoryId": "5",
       "userId": "1",
       "createdAt": "2026-11-05T10:00:00Z",
@@ -265,8 +265,8 @@
       "id": "DKPV4g3MJi3"
     },
     {
-      "templateName": "Watch Movie",
-      "defaultAmount": "16.00",
+      "templateName": "Match Movie",
+      "defaultAmount": "4.00",
       "categoryId": "5",
       "userId": "1",
       "createdAt": "2026-11-05T10:00:00Z",

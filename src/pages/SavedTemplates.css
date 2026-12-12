@@ -1,3 +1,14 @@
+.sort-btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    gap: 1rem;
+
+    select {
+        padding: 0.4rem;
+    }
+}
+
 .saved-templates-wrapper {
     display: flex;
     flex-direction: column;
