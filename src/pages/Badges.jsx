@@ -7,7 +7,9 @@ import { useState, useEffect } from 'react';
 
 const Badges = () => {
     const [badges, setBadges] = useState([]);
+    const [userBadges, setUserBadges] = useState([])
 
+    // get all pre-defined badges
     useEffect(() => {
         const loadBadges = async () => {
             try {
@@ -21,6 +23,29 @@ const Badges = () => {
         };
         loadBadges();
     }, [])
+    console.log('abdges', badges)
+
+    // get all user's owned badges
+    useEffect(() => {
+        const loadUserBadge = async () => {
+            try {
+                const res = await fetch('http://localhost:5050/userBadges');
+                if (!res.ok) throw new Error('Failed to fetch user badges');
+                const data = await res.json();
+                setUserBadges(data)
+            } catch (e) {
+                console.error('Error fetching user badges');
+            }
+        };
+        loadUserBadge();
+    }, []);
+
+    console.log('user', userBadges)
+
+    let ownedBadges = [];
+
+
+
 
     const completedDate = '05-11-2026'
 

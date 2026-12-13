@@ -91,7 +91,7 @@ select:focus {
   min-height: 100vh;
   box-sizing: border-box;
   padding: 0.5rem 2rem;
-  gap: 16px;
+  gap: 10px;
 }
 
 /* main content heading container */
