@@ -1,9 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './QuickAddSideBar.css'
+import toast from 'react-hot-toast';
+import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 
-const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData }) => {
+
+const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, expenseList }) => {
     const [templates, setTemplates] = useState([]);
+    const [badges, setBadges] = useState([])
     const navigate = useNavigate();
 
     // fetch data
@@ -37,15 +41,38 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData }) => {
 
     // child (QuickAddSideBar) to parent (AddExpense)
     // guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
-    const handleQuickAdd = (id) => {
+    const handleQuickAdd = async (id) => {
         // find if the id is 
         const selectedTemplate = templates.find((template) => (
             template.id === id
         ));
         console.log('selected', selectedTemplate)
 
-        if (!selectedTemplate) return alert("Invalid template ID");
+        if (!selectedTemplate) return toast.error('Invalid template ID')
         quickAddTemplate(selectedTemplate)
+
+        BadgeUnlockedToast('Achievement Unlocked!', 'Fast Hand')
+
+        let foundBadge = badges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
+        if (!foundBadge) {
+            const badgeJSONData = {
+                badgeId: "2sTL2IjQH3E",
+                userId: expense.userId,
+                earnedAt: timeStamp,
+                id: "9lUqqujct2b"
+            };
+
+            const badgeRes = await fetch('http://localhost:5050/userBadges', {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(badgeJSONData)
+            });
+            if (!badgeRes.ok) {
+                return toast.error('Failed to add badge!')
+            };
+            BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
+        }
+        navigate("/expenses")
     }
 
     // show alert before exiting if there is data in the inputs

@@ -174,17 +174,17 @@ const UpdateSavedTemplate = () => {
                                     </label>
                                     <select name="categoryId" id="categoryId" value={savedTemplate.categoryId} onChange={handleChange} required>
                                         <option value="">Select Category</option>
-                                        <option value="1">Food & Drinks</option>
-                                        <option value="2">Transport</option>
-                                        <option value="3">Education</option>
-                                        <option value="4">Shopping</option>
-                                        <option value="5">Entertainment</option>
-                                        <option value="6">Groceries</option>
-                                        <option value="7">Medical</option>
-                                        <option value="8">Gifts</option>
+                                        <option value="WdsZGXF95Ik">Food & Drinks</option>
+                                        <option value="qFj3F7Q9jZU2">Transport</option>
+                                        <option value="Vv8g2kzJ2pE">Education</option>
+                                        <option value="oJzt0HCM">Shopping</option>
+                                        <option value="qp1OqH79I58">Entertainment</option>
+                                        <option value="zovhu_x7Vmk">Groceries</option>
+                                        <option value="sAQ0SSbPhO0">Medical</option>
+                                        <option value="jjZ-7gl2QsE">Gifts</option>
                                         {/* dynamically Add value and dropdown menu option */}
-                                        <option value="9">Dating</option>
-                                        <option value="10">Gaming</option>
+                                        <option value="MTW1u4nhgiw">Dating</option>
+                                        <option value="tlLG8-mNjKk">Gaming</option>
                                     </select>
                                 </div>
                                 <div className='individual-label-input-container'>

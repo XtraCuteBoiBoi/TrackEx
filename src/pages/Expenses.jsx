@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, NavLink } from "react-router";
 import './Expenses.css'
+import toast, { Toaster } from 'react-hot-toast';
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
 import CreateButton from '../components/CreateButton';
 import EditButton from '../components/EditButton';
 import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
+
 
 
 const Expenses = () => {
@@ -101,9 +103,7 @@ const Expenses = () => {
                 </div>
 
                 {/* badge toast notification */}
-                <div className='badge-toast-notification'>
-                    hello
-                </div>
+
 
                 {/* search bar */}
                 <div>

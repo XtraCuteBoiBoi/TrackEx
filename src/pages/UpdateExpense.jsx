@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
+import ResetButton from "../components/ResetButton"
 
 const UpdateExpense = () => {
     const { id } = useParams();
@@ -31,7 +32,7 @@ const UpdateExpense = () => {
         };
         loadExpenseById();
     }, [id])
-    console.log('nice', expense)
+    // console.log('nice', expense)
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
@@ -110,7 +111,8 @@ const UpdateExpense = () => {
         // change checkbox to false = unticked
         setIsChecked(false);
         // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
-        setHasData(false)
+        setHasData(false);
+        toast('Expense has been reset successfully.', { icon: '🔄' })
     }
 
     // populate data after clicking from saved template sidebar
@@ -181,7 +183,7 @@ const UpdateExpense = () => {
                                     <select name="categoryId" id="categoryId" value={expense.categoryId} onChange={handleChange} required>
                                         <option value="">Select Category</option>
                                         <option value="WdsZGXF95Ik">Food & Drinks</option>
-                                        <option value="qFj3F7Q9jZU2">Transport</option>
+                                        <option value="qFj3F7Q9jZU">Transport</option>
                                         <option value="Vv8g2kzJ2pE">Education</option>
                                         <option value="oJzt0HCM">Shopping</option>
                                         <option value="qp1OqH79I58">Entertainment</option>
@@ -229,7 +231,7 @@ const UpdateExpense = () => {
                         <input type="text" value={expense.userId} hidden readOnly />
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
-                            <button className='reset-btn' onClick={() => handleReset()}>Reset</button>
+                            <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} />
                             <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 

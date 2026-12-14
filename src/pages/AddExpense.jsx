@@ -3,12 +3,13 @@ import { useNavigate } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
+import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
+import toast from 'react-hot-toast';
 
-const AddExpense = () => {
+const AddExpense = ({ userBadges }) => {
     const navigate = useNavigate();
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(false)
-    const [badges, setBadges] = useState([])
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -16,22 +17,6 @@ const AddExpense = () => {
         purchasedDate: "",
         userId: "1"
     });
-
-    // get all user badges
-    useEffect(() => {
-        const loadUserBadges = async () => {
-            try {
-                const res = await fetch('http://localhost:5050/userBadges');
-                if (!res.ok) throw new Error('Failed to retrieve all user badges');
-                const badgesData = await res.json();
-                setBadges(badgesData);
-
-            } catch (e) {
-                console.error('Error fetching user badges')
-            }
-        };
-        loadUserBadges()
-    }, [])
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
@@ -50,25 +35,26 @@ const AddExpense = () => {
             ...prev,
             [name]: value
         }));
-    };
+    }
 
     // save and add expense after pressing "Add Expense" button
     const handleFormSubmit = async (e) => {
         e.preventDefault();
 
         let { expenseName, categoryId, purchasedDate, paidAmount } = expense;
+        const amountPaid = Number(paidAmount)
 
-        if (!expenseName ||
+        if (!expenseName.trim() ||
             !categoryId ||
             !purchasedDate ||
             !paidAmount
-        ) return alert("Please fill in all fields!");
+        ) return toast.error('Please fill in all fields!')
 
         if (expenseName.length > 50) return alert("Too many characters for a template name. Please shorten it.")
 
         console.log(paidAmount)
-        if (paidAmount < 1) return alert("Please enter paid amount at least $1 and above")
-        if (paidAmount > 1000000) return alert("Please enter a value below 1M, unless you are very rich.")
+        if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
+        if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
 
         const timeStamp = new Date().toISOString()
 
@@ -81,36 +67,48 @@ const AddExpense = () => {
         };
 
         console.log('payload;', payload)
-
-        const res = await fetch('http://localhost:5050/expenses', {
-            method: 'POST',
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) return alert("Submission Failed! Could not complete the submission.");
-
-        let foundBadge = badges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
-        if (!foundBadge) {
-            const badgeJSONData = {
-                badgeId: "DA4gEvdhS1g",
-                userId: expense.userId,
-                earnedAt: timeStamp,
-                id: "9lUqqujct2a"
-            };
-
-            const badgeRes = await fetch('http://localhost:5050/userBadges', {
+        // add expense
+        try {
+            const res = await fetch('http://localhost:5050/expenses', {
                 method: 'POST',
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(badgeJSONData)
+                body: JSON.stringify(payload)
             });
-            if (!badgeRes.ok) {
-                return alert("Failed to add badge!");
-            };
-            alert("You have achieved 'First Recorder'.")
-        }
 
-        alert('Submission Successful!')
+            if (!res.ok) return alert("Submission Failed! Could not complete the submission.");
+        } catch (e) {
+            console.error('Error adding an expense.');
+            toast.error("Unable to connect to the server. Please try again.");
+        }
+        // check if user's badges is matched with the pre-defined badge id
+        let foundBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
+        const badgeJSONData = {
+            badgeId: "DA4gEvdhS1g",
+            userId: expense.userId,
+            earnedAt: timeStamp,
+        };
+
+        // badge not unlocked yet
+        if (!foundBadge) {
+            try {
+                const badgeRes = await fetch('http://localhost:5050/userBadges', {
+                    method: 'POST',
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(badgeJSONData)
+                });
+                if (!badgeRes.ok) {
+                    toast.error('Failed to add badge!')
+                } else {
+                    BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
+                }
+
+            } catch (e) {
+                console.error("Badge creation error:", e);
+                toast.error("Expense added, but achievement could not be unlocked.");
+            }
+        }
+        toast.success('Added expense successfully!')
+        // alert('Submission Successful!')
         navigate("/expenses")
     }
 
@@ -129,6 +127,7 @@ const AddExpense = () => {
         setIsChecked(false);
         // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
         setHasData(false)
+        toast('Expense has been reset successfully.', { icon: '🔄' })
     }
 
 
@@ -151,7 +150,7 @@ const AddExpense = () => {
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasExpenseData={hasData} />
+            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasExpenseData={hasData} expenseList={expense} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}
@@ -199,18 +198,17 @@ const AddExpense = () => {
                                     </label>
                                     <select name="categoryId" id="categoryId" value={expense.categoryId} onChange={handleChange} required>
                                         <option value="">Select Category</option>
-                                        <option value="1">Food & Drinks</option>
-                                        <option value="2">Transport</option>
-                                        <option value="3">Education</option>
-                                        <option value="4">Shopping</option>
-                                        <option value="5">Entertainment</option>
-                                        <option value="6">Groceries</option>
-                                        <option value="7">Medical</option>
-                                        <option value="8">Gifts</option>
-                                        {/* <option onClick={createNewCategory}>Create New Category</option> */}
+                                        <option value="WdsZGXF95Ik">Food & Drinks</option>
+                                        <option value="qFj3F7Q9jZU">Transport</option>
+                                        <option value="Vv8g2kzJ2pE">Education</option>
+                                        <option value="oJzt0HCM">Shopping</option>
+                                        <option value="qp1OqH79I58">Entertainment</option>
+                                        <option value="zovhu_x7Vmk">Groceries</option>
+                                        <option value="sAQ0SSbPhO0">Medical</option>
+                                        <option value="jjZ-7gl2QsE">Gifts</option>
                                         {/* dynamically Add value and dropdown menu option */}
-                                        <option value="9">Dating</option>
-                                        <option value="10">Gaming</option>
+                                        <option value="MTW1u4nhgiw">Dating</option>
+                                        <option value="tlLG8-mNjKk">Gaming</option>
                                     </select>
                                 </div>
                                 <div className='individual-label-input-container'>

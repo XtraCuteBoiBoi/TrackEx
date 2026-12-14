@@ -182,9 +182,42 @@ input[type="checkbox"] {
 }
 
 /* display badge notification when achieved  */
-.badge-toast-notification {
-  position: fixed;
-  margin-left: auto;
-  width: 10%;
-  background-color: pink;
+.toast-badge-unlocked-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #1b2452;
+  color: white;
+  padding: 0.35rem 0.6rem 0.35rem 0.6rem;
+  border-radius: 10px;
+  gap: 0.8rem;
+  margin: 0;
+  width: fit-content;
+  box-sizing: border-box;
+}
+
+/* icon container */
+.toast-badge-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.toast-badge-title-description-container {
+  text-align: center;
+
+  div:first-of-type {
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  div:last-of-type {
+    font-size: 0.8rem;
+  }
 }

@@ -100,26 +100,6 @@
       "createdAt": "2026-11-19T10:00:00Z",
       "lastModified": "2026-11-19T10:00:00Z",
       "id": "0QklIrAK9NY"
-    },
-    {
-      "expenseName": "try",
-      "categoryId": "3",
-      "paidAmount": "02",
-      "purchasedDate": "2026-12-11",
-      "userId": "1",
-      "createdAt": "2026-12-14T13:33:14.650Z",
-      "lastModified": "2026-12-14T13:33:14.650Z",
-      "id": "1Za0S9FvfIw"
-    },
-    {
-      "expenseName": "try2",
-      "categoryId": "1",
-      "paidAmount": "0222",
-      "purchasedDate": "2026-12-03",
-      "userId": "1",
-      "createdAt": "2026-12-14T13:38:31.456Z",
-      "lastModified": "2026-12-14T13:38:31.456Z",
-      "id": "zqEZbe27Uww"
     }
   ],
   "expenseCategories": [
@@ -342,8 +322,8 @@
     {
       "badgeId": "DA4gEvdhS1g",
       "userId": "1",
-      "earnedAt": "2026-12-14T13:38:31.456Z",
-      "id": "duolcsCSKjQ"
+      "earnedAt": "2026-12-14T16:41:36.863Z",
+      "id": "pHNDFfquU_I"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
