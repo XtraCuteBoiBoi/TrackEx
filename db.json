@@ -16,90 +16,110 @@
       "budgetLimit": "1200.00",
       "budgetMonth": "11",
       "budgetYear": "2026",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "id": "aYXGvGl9QgI"
     }
   ],
   "expenses": [
     {
       "expenseName": "Buy Gifts",
-      "categoryId": "8",
+      "categoryId": "jjZ-7gl2QsE",
       "paidAmount": "22.10",
       "purchasedDate": "2026-11-03T00:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-03T00:00:00Z",
       "lastModified": "2026-11-03T00:00:00Z",
       "id": "8w9h47UcHKY"
     },
     {
       "expenseName": "Buy Chicken Breast NTUC",
-      "categoryId": "6",
+      "categoryId": "zovhu_x7Vmk",
       "paidAmount": "8.10",
       "purchasedDate": "2026-11-03T00:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-03T00:00:00Z",
       "lastModified": "2026-11-03T00:00:00Z",
       "id": "vx1GQz7v5Ug"
     },
     {
       "expenseName": "Genki",
-      "categoryId": "1",
+      "categoryId": "WdsZGXF95Ik",
       "paidAmount": "52.30",
       "purchasedDate": "2026-11-04T10:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-04T10:00:00Z",
       "lastModified": "2026-11-04T10:00:00Z",
       "id": "2h0voi1KA3Y"
     },
     {
       "expenseName": "Uniqlo",
-      "categoryId": "4",
+      "categoryId": "oJzt0HCM-tc",
       "paidAmount": "49.90",
       "purchasedDate": "2026-11-04T10:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-04T10:00:00Z",
       "lastModified": "2026-11-04T10:00:00Z",
       "id": "AbJDClfwjhI"
     },
     {
       "expenseName": "Grab",
-      "categoryId": "2",
+      "categoryId": "qFj3F7Q9jZU",
       "paidAmount": "55.00",
       "purchasedDate": "2026-11-04T10:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-04T10:00:00Z",
       "lastModified": "2026-11-04T10:00:00Z",
       "id": "kMGQhqZx18E"
     },
     {
       "expenseName": "Tori Q",
-      "categoryId": "1",
+      "categoryId": "WdsZGXF95Ik",
       "paidAmount": "8.90",
       "purchasedDate": "2026-11-05T10:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "AWDZxRQtIB0"
     },
     {
       "expenseName": "Pottery",
-      "categoryId": "9",
+      "categoryId": "MTW1u4nhgiw",
       "paidAmount": "23.20",
       "purchasedDate": "2026-11-06T10:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-06T10:00:00Z",
       "lastModified": "2026-11-06T10:00:00Z",
       "id": "3t5Ac2xH89g"
     },
     {
       "expenseName": "GTA 6",
-      "categoryId": "10",
+      "categoryId": "tlLG8-mNjKk",
       "paidAmount": "109.00",
       "purchasedDate": "2026-11-19T10:00:00Z",
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-19T10:00:00Z",
       "lastModified": "2026-11-19T10:00:00Z",
       "id": "0QklIrAK9NY"
+    },
+    {
+      "expenseName": "try",
+      "categoryId": "3",
+      "paidAmount": "02",
+      "purchasedDate": "2026-12-11",
+      "userId": "1",
+      "createdAt": "2026-12-14T13:33:14.650Z",
+      "lastModified": "2026-12-14T13:33:14.650Z",
+      "id": "1Za0S9FvfIw"
+    },
+    {
+      "expenseName": "try2",
+      "categoryId": "1",
+      "paidAmount": "0222",
+      "purchasedDate": "2026-12-03",
+      "userId": "1",
+      "createdAt": "2026-12-14T13:38:31.456Z",
+      "lastModified": "2026-12-14T13:38:31.456Z",
+      "id": "zqEZbe27Uww"
     }
   ],
   "expenseCategories": [
@@ -154,13 +174,13 @@
     {
       "categoryName": "Dating",
       "isPredefined": false,
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "id": "MTW1u4nhgiw"
     },
     {
       "categoryName": "Gaming",
       "isPredefined": false,
-      "userId": "1",
+      "userId": "40H5LOCVJI0",
       "id": "tlLG8-mNjKk"
     }
   ],
@@ -168,8 +188,8 @@
     {
       "templateName": "Buy Chicken Breast NTUC",
       "defaultAmount": "8.10",
-      "categoryId": "6",
-      "userId": "1",
+      "categoryId": "zovhu_x7Vmk",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-03T00:00:00Z",
       "lastModified": "2026-11-03T00:00:00Z",
       "id": "u65v2LgW380"
@@ -177,8 +197,8 @@
     {
       "templateName": "Grab",
       "defaultAmount": "55.00",
-      "categoryId": "2",
-      "userId": "1",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-04T10:00:00Z",
       "lastModified": "2026-11-04T10:00:00Z",
       "id": "iDNncZGa9-c"
@@ -186,8 +206,8 @@
     {
       "templateName": "Tori Q",
       "defaultAmount": "8.90",
-      "categoryId": "1",
-      "userId": "1",
+      "categoryId": "WdsZGXF95Ik",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "_vfSX7ulq00"
@@ -195,8 +215,8 @@
     {
       "templateName": "Watch Movie",
       "defaultAmount": "16.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJik"
@@ -204,8 +224,8 @@
     {
       "templateName": "Aatch Movie",
       "defaultAmount": "16.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi9"
@@ -213,8 +233,8 @@
     {
       "templateName": "Batch Movie",
       "defaultAmount": "16.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi8"
@@ -222,8 +242,8 @@
     {
       "templateName": "Watch Movie",
       "defaultAmount": "16.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi7"
@@ -231,8 +251,8 @@
     {
       "templateName": "Oatch Moviedddddddddddddddddddddddddddd",
       "defaultAmount": "12.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi6"
@@ -240,8 +260,8 @@
     {
       "templateName": "Watch Movie",
       "defaultAmount": "30.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi5"
@@ -249,17 +269,17 @@
     {
       "templateName": "Watch Movie",
       "defaultAmount": "50.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi2"
     },
     {
       "templateName": "Zatch Movie",
-      "defaultAmount": "1.00",
-      "categoryId": "5",
-      "userId": "1",
+      "defaultAmount": "10.00",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi3"
@@ -267,8 +287,8 @@
     {
       "templateName": "Match Movie",
       "defaultAmount": "4.00",
-      "categoryId": "5",
-      "userId": "1",
+      "categoryId": "qp1OqH79I58",
+      "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
       "lastModified": "2026-11-05T10:00:00Z",
       "id": "DKPV4g3MJi4"
@@ -282,36 +302,48 @@
     },
     {
       "title": "Lazy Human",
-      "description": "Saved an expense as Quick Add Template.",
+      "description": "Saved an expense as Quick Add Template",
       "id": "3b9Ws2fKg8E"
     },
     {
       "title": "Fast Hand",
-      "description": "Quick Add a template.",
+      "description": "Quick Add a template",
       "id": "2sTL2IjQH3E"
     },
     {
       "title": "Achievement Collector",
-      "description": "Unlocked 3 achievements.",
+      "description": "Unlocked 3 achievements",
       "id": "sq06s6fEJPg"
     },
     {
       "title": "Trying My Best",
-      "description": "Spend without exceeding budget limit.",
+      "description": "Spend without exceeding budget limit",
       "id": "zyt0S2xjqxE"
     },
     {
       "title": "Expert Expense",
-      "description": "Record 100 expenses.",
-      "id": "m-RyMhJr0Jc"
+      "description": "Record 100 expenses",
+      "id": "mRyMhJr0Jc"
     }
   ],
   "userBadges": [
     {
-      "badgeId": "1",
+      "badgeId": "3b9Ws2fKg8E",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-13T00:00:00Z",
+      "id": "8lUqqujct2z"
+    },
+    {
+      "badgeId": "mRyMhJr0Jc",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-13T00:00:00Z",
+      "id": "8lUqqujct2z"
+    },
+    {
+      "badgeId": "DA4gEvdhS1g",
       "userId": "1",
-      "earnedAt": "2026-11-03T00:00:00Z",
-      "id": "9lUqqujct2g"
+      "earnedAt": "2026-12-14T13:38:31.456Z",
+      "id": "duolcsCSKjQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

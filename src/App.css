@@ -180,3 +180,11 @@ input[type="checkbox"] {
 .call-to-action-btn {
   width: 85%;
 }
+
+/* display badge notification when achieved  */
+.badge-toast-notification {
+  position: fixed;
+  margin-left: auto;
+  width: 10%;
+  background-color: pink;
+}

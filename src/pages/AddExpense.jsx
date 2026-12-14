@@ -1,22 +1,37 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 
 const AddExpense = () => {
+    const navigate = useNavigate();
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(false)
+    const [badges, setBadges] = useState([])
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
         paidAmount: 0,
         purchasedDate: "",
         userId: "1"
-    })
+    });
 
-    const navigate = useNavigate();
+    // get all user badges
+    useEffect(() => {
+        const loadUserBadges = async () => {
+            try {
+                const res = await fetch('http://localhost:5050/userBadges');
+                if (!res.ok) throw new Error('Failed to retrieve all user badges');
+                const badgesData = await res.json();
+                setBadges(badgesData);
 
+            } catch (e) {
+                console.error('Error fetching user badges')
+            }
+        };
+        loadUserBadges()
+    }, [])
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
@@ -42,7 +57,6 @@ const AddExpense = () => {
         e.preventDefault();
 
         let { expenseName, categoryId, purchasedDate, paidAmount } = expense;
-
 
         if (!expenseName ||
             !categoryId ||
@@ -74,7 +88,28 @@ const AddExpense = () => {
             body: JSON.stringify(payload)
         });
 
-        if (!res.ok) return alert("Submission Failed! Could not complete the submission.")
+        if (!res.ok) return alert("Submission Failed! Could not complete the submission.");
+
+        let foundBadge = badges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
+        if (!foundBadge) {
+            const badgeJSONData = {
+                badgeId: "DA4gEvdhS1g",
+                userId: expense.userId,
+                earnedAt: timeStamp,
+                id: "9lUqqujct2a"
+            };
+
+            const badgeRes = await fetch('http://localhost:5050/userBadges', {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(badgeJSONData)
+            });
+            if (!badgeRes.ok) {
+                return alert("Failed to add badge!");
+            };
+            alert("You have achieved 'First Recorder'.")
+        }
+
         alert('Submission Successful!')
         navigate("/expenses")
     }
@@ -96,9 +131,6 @@ const AddExpense = () => {
         setHasData(false)
     }
 
-    // const createNewCategory = () => {
-
-    // }
 
     // populate data after clicking from saved template sidebar
     function populateDataFromSavedTemplate(template) {

@@ -21,19 +21,19 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData }) => {
         loadSavedTemplates();
     }, [])
 
-    // map categoryId to value
-    let categories = {
-        "1": "Food & Drinks",
-        "2": "Transport",
-        "3": "Education",
-        "4": "Shopping",
-        "5": "Entertainment",
-        "6": "Groceries",
-        "7": "Medical",
-        "8": "Gifts",
-        "9": "Dating",
-        "10": "Gaming"
-    }
+    // map category from id to value
+    let categoryName = {
+        'WdsZGXF95Ik': 'Food & Drinks',
+        'qFj3F7Q9jZU': 'Transport',
+        'Vv8g2kzJ2pE': 'Education',
+        'oJzt0HCM-tc': 'Shopping',
+        'qp1OqH79I58': 'Entertainment',
+        'zovhu_x7Vmk': 'Groceries',
+        'sAQ0SSbPhO0': 'Medical',
+        'jjZ-7gl2QsE': 'Gifts',
+        'MTW1u4nhgiw': 'Dating',
+        'tlLG8-mNjKk': 'Gaming',
+    };
 
     // child (QuickAddSideBar) to parent (AddExpense)
     // guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
@@ -89,7 +89,7 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData }) => {
                         {/* category */}
                         <div>
                             <span className='quick-add-category-container'>
-                                {categories[template.categoryId]}
+                                {categoryName[template.categoryId]}
                             </span>
                         </div>
                         {/* price + quick add button */}

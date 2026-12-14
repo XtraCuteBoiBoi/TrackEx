@@ -2,12 +2,12 @@ import './Badges.css';
 import SideBar from "../components/SideBar";
 import PageHeading from "../components/PageHeading"
 import BadgeImage from "../assets/logo.png"
-import BadgeContainer from '../components/BadgeContainer';
 import { useState, useEffect } from 'react';
 
 const Badges = () => {
     const [badges, setBadges] = useState([]);
     const [userBadges, setUserBadges] = useState([])
+    const [bgColour, setBgColour] = useState('#3643f5')
 
     // get all pre-defined badges
     useEffect(() => {
@@ -23,7 +23,6 @@ const Badges = () => {
         };
         loadBadges();
     }, [])
-    console.log('abdges', badges)
 
     // get all user's owned badges
     useEffect(() => {
@@ -45,23 +44,33 @@ const Badges = () => {
     let ownedBadges = [];
 
 
-
-
-    const completedDate = '05-11-2026'
-
     let divContainer = [];
     let rowContainer = [];
     let badge = '';
+    let isUnlocked = false;
+    let formattedDate = '';
 
     for (let i = 0; i < badges.length; i++) {
         badge = badges[i]
+
+        // check user's badge match with badge id
+        for (let j = 0; j < userBadges.length; j++) {
+            if (userBadges[j].badgeId === badge.id) {
+                isUnlocked = true;
+                formattedDate = userBadges[j].earnedAt.split('T')[0].split('-').reverse()
+                formattedDate = `${formattedDate[0]}-${formattedDate[1]}-${formattedDate[2]}`;
+                break
+            }
+            isUnlocked = false;
+        }
+
 
         // add individual container to the list
         divContainer.push(
             <div className='individual-badge-container' key={badge.id}>
                 {/* img */}
-                <div>
-                    <img src={BadgeImage} alt="badge image" />
+                <div className='badge-image-container'>
+                    {isUnlocked ? <img src={BadgeImage} alt="badge image" /> : <span>Complete to unlock the badge</span>}
                 </div>
                 {/* name + description */}
                 <div className='name-description-container'>
@@ -69,8 +78,8 @@ const Badges = () => {
                     <span>{badge.description}</span>
                 </div>
                 {/* date */}
-                <div>
-                    <span>05-12-2026</span>
+                <div style={{ backgroundColor: isUnlocked ? bgColour : '#1b2452' }}>
+                    <span>{isUnlocked ? formattedDate : 'Locked'}</span>
                 </div>
             </div>
         )
