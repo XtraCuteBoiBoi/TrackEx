@@ -1,6 +1,6 @@
 import toast from "react-hot-toast";
 
-const ResetButton = ({ expense, isChecked, hasData }) => {
+const ResetButton = ({ expense, isChecked, hasData, userId }) => {
     // reset all inputs after clicking reset button
     const handleReset = () => {
         const resetExpense = {
@@ -8,7 +8,7 @@ const ResetButton = ({ expense, isChecked, hasData }) => {
             categoryId: "",
             paidAmount: 0,
             purchasedDate: "",
-            userId: "1"
+            userId: userId
         }
         // update expense state variable with the resetExpense variable
         expense(resetExpense);
@@ -16,7 +16,7 @@ const ResetButton = ({ expense, isChecked, hasData }) => {
         isChecked(false);
         // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
         hasData(false);
-        toast('Expense has been reset successfully.', { icon: '🔄' })
+        toast('Expense reset successfully.', { icon: '🔄' })
     }
 
     return (

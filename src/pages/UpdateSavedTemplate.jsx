@@ -4,7 +4,7 @@ import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 
-const UpdateSavedTemplate = () => {
+const UpdateSavedTemplate = ({ userId }) => {
     const { id } = useParams();
     const navigate = useNavigate();
 
@@ -14,7 +14,7 @@ const UpdateSavedTemplate = () => {
         templateName: "",
         categoryId: "",
         defaultAmount: 0,
-        userId: "1"
+        userId: userId
     })
 
     useEffect(() => {
@@ -99,7 +99,7 @@ const UpdateSavedTemplate = () => {
             templateName: "",
             categoryId: "",
             defaultAmount: 0,
-            userId: "1"
+            userId: userId
         }
         // update savedTemplate state variable with the resetExpense variable
         setSavedTemplate(resetExpense);

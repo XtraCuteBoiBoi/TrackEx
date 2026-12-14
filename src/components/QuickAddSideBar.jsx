@@ -5,9 +5,8 @@ import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 
 
-const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, expenseList }) => {
+const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId }) => {
     const [templates, setTemplates] = useState([]);
-    const [badges, setBadges] = useState([])
     const navigate = useNavigate();
 
     // fetch data
@@ -51,26 +50,30 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, expenseList }) => {
         if (!selectedTemplate) return toast.error('Invalid template ID')
         quickAddTemplate(selectedTemplate)
 
-        BadgeUnlockedToast('Achievement Unlocked!', 'Fast Hand')
+        const timeStamp = new Date().toISOString()
+        let foundBadge = userBadges.find(badge => badge.badgeId === '2sTL2IjQH3E')
+        const badgeJSONData = {
+            badgeId: "2sTL2IjQH3E",
+            userId: userId,
+            earnedAt: timeStamp,
+        };
 
-        let foundBadge = badges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
         if (!foundBadge) {
-            const badgeJSONData = {
-                badgeId: "2sTL2IjQH3E",
-                userId: expense.userId,
-                earnedAt: timeStamp,
-                id: "9lUqqujct2b"
-            };
-
-            const badgeRes = await fetch('http://localhost:5050/userBadges', {
-                method: 'POST',
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(badgeJSONData)
-            });
-            if (!badgeRes.ok) {
-                return toast.error('Failed to add badge!')
-            };
-            BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
+            try {
+                const badgeRes = await fetch('http://localhost:5050/userBadges', {
+                    method: 'POST',
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(badgeJSONData)
+                });
+                if (!badgeRes.ok) {
+                    toast.error('Failed to add badge!')
+                } else {
+                    BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
+                }
+            } catch (e) {
+                console.error("Quick Add Template error:", e);
+                toast.error("Quick Add error");
+            }
         }
         navigate("/expenses")
     }

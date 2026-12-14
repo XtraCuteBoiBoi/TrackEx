@@ -97,8 +97,8 @@
       "paidAmount": "109.00",
       "purchasedDate": "2026-11-19T10:00:00Z",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-11-19T10:00:00Z",
-      "lastModified": "2026-11-19T10:00:00Z",
+      "createdAt": "2026-12-14T17:20:25.611Z",
+      "lastModified": "2026-12-14T17:20:25.611Z",
       "id": "0QklIrAK9NY"
     }
   ],
@@ -318,12 +318,6 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-13T00:00:00Z",
       "id": "8lUqqujct2z"
-    },
-    {
-      "badgeId": "DA4gEvdhS1g",
-      "userId": "1",
-      "earnedAt": "2026-12-14T16:41:36.863Z",
-      "id": "pHNDFfquU_I"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

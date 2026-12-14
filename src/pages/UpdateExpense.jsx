@@ -4,8 +4,9 @@ import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 import ResetButton from "../components/ResetButton"
+import toast from 'react-hot-toast';
 
-const UpdateExpense = () => {
+const UpdateExpense = ({ userId }) => {
     const { id } = useParams();
     const navigate = useNavigate();
 
@@ -16,7 +17,7 @@ const UpdateExpense = () => {
         categoryId: "",
         paidAmount: 0,
         purchasedDate: "",
-        userId: "1"
+        userId: userId
     })
 
     useEffect(() => {
@@ -58,18 +59,19 @@ const UpdateExpense = () => {
         e.preventDefault();
 
         let { expenseName, categoryId, purchasedDate, paidAmount } = expense;
+        let amountPaid = Number(paidAmount)
 
         if (!expenseName ||
             !categoryId ||
             !purchasedDate ||
             !paidAmount
-        ) return alert("Please fill in all fields!");
+        ) return toast.error('Please fill in all fields!')
 
         if (expenseName.length > 50) return alert("Too many characters for a template name. Please shorten it.")
 
         console.log(paidAmount)
-        if (paidAmount < 1) return alert("Please enter paid amount at least $1 and above")
-        if (paidAmount > 1000000) return alert("Please enter a value below 1M, unless you are very rich.")
+        if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
+        if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
 
         const timeStamp = new Date().toISOString()
 
@@ -88,31 +90,13 @@ const UpdateExpense = () => {
                 body: JSON.stringify(payload)
             });
 
-            if (!res.ok) return alert("Submission Failed! Could not complete the submission.")
-            alert('Submission Successful!')
+            if (!res.ok) return toast.error('Failed to update expense!')
+            toast.success('Updated expense successfully!')
             navigate("/expenses")
         } catch (e) {
             console.error('Error updating expense:', e)
         }
 
-    }
-
-    // reset all inputs after clicking reset button
-    const handleReset = () => {
-        const resetExpense = {
-            expenseName: "",
-            categoryId: "",
-            paidAmount: 0,
-            purchasedDate: "",
-            userId: "1"
-        }
-        // update expense state variable with the resetExpense variable
-        setExpense(resetExpense);
-        // change checkbox to false = unticked
-        setIsChecked(false);
-        // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
-        setHasData(false);
-        toast('Expense has been reset successfully.', { icon: '🔄' })
     }
 
     // populate data after clicking from saved template sidebar
@@ -228,10 +212,10 @@ const UpdateExpense = () => {
                             </div>
                         </div>
                         {/* userid */}
-                        <input type="text" value={expense.userId} hidden readOnly />
+                        <input type="text" value={userId} hidden readOnly />
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
-                            <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} />
+                            <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} userId={userId} />
                             <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 

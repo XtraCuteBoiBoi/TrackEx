@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, NavLink } from "react-router";
+import { useNavigate } from "react-router";
 import './Expenses.css'
-import toast, { Toaster } from 'react-hot-toast';
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
 import CreateButton from '../components/CreateButton';
@@ -10,8 +9,7 @@ import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
 
 
-
-const Expenses = () => {
+const Expenses = ({ userId }) => {
     const [expenses, setExpenses] = useState([]);
     const navigate = useNavigate();
 
@@ -23,6 +21,7 @@ const Expenses = () => {
                 const res = await fetch('http://localhost:5050/expenses');
 
                 if (!res.ok) throw new Error('Failed to fetch expenses');
+
                 const data = await res.json();
                 setExpenses(data.reverse());
 
@@ -32,20 +31,6 @@ const Expenses = () => {
         };
         loadExpenses();
     }, []);
-
-    // delete function
-    const handleDelete = async (id) => {
-        try {
-            const res = await fetch(`http://localhost:5050/expenses/${id}`, {
-                method: "DELETE"
-            });
-            if (!res.ok) throw new Error('Failed to delete expense');
-            // keep expenses that does not meet the given ID using filter
-            setExpenses((prev) => prev.filter((s) => s.id !== id));
-        } catch (e) {
-            console.error('Error deleting expenses:', e)
-        }
-    }
 
     // map category from id to value
     let categoryName = {
@@ -78,8 +63,7 @@ const Expenses = () => {
                 <td>
                     <div className='actions-container'>
                         <EditButton onClick={() => navigate(`/edit-expense/${expenses[i].id}`)} />
-
-                        <DeleteButton onClick={() => handleDelete(expenses[i].id)} />
+                        <DeleteButton setExpenses={setExpenses} expenseId={expenses[i].id} />
                     </div>
                 </td>
             </tr>)
@@ -101,9 +85,6 @@ const Expenses = () => {
                         <span>Sign Out</span>
                     </div>
                 </div>
-
-                {/* badge toast notification */}
-
 
                 {/* search bar */}
                 <div>

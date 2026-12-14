@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
+import ResetButton from "../components/ResetButton"
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import toast from 'react-hot-toast';
 
-const AddExpense = ({ userBadges }) => {
+const AddExpense = ({ userBadges, userId }) => {
     const navigate = useNavigate();
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(false)
@@ -15,7 +16,7 @@ const AddExpense = ({ userBadges }) => {
         categoryId: "",
         paidAmount: 0,
         purchasedDate: "",
-        userId: "1"
+        userId: userId
     });
 
     // tip from w3schools to use check for checkbox input
@@ -42,7 +43,7 @@ const AddExpense = ({ userBadges }) => {
         e.preventDefault();
 
         let { expenseName, categoryId, purchasedDate, paidAmount } = expense;
-        const amountPaid = Number(paidAmount)
+        let amountPaid = Number(paidAmount)
 
         if (!expenseName.trim() ||
             !categoryId ||
@@ -75,7 +76,7 @@ const AddExpense = ({ userBadges }) => {
                 body: JSON.stringify(payload)
             });
 
-            if (!res.ok) return alert("Submission Failed! Could not complete the submission.");
+            if (!res.ok) return alert("Failed to add an expense!");
         } catch (e) {
             console.error('Error adding an expense.');
             toast.error("Unable to connect to the server. Please try again.");
@@ -84,7 +85,7 @@ const AddExpense = ({ userBadges }) => {
         let foundBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
         const badgeJSONData = {
             badgeId: "DA4gEvdhS1g",
-            userId: expense.userId,
+            userId: userId,
             earnedAt: timeStamp,
         };
 
@@ -112,25 +113,6 @@ const AddExpense = ({ userBadges }) => {
         navigate("/expenses")
     }
 
-    // reset all inputs after clicking reset button
-    const handleReset = () => {
-        const resetExpense = {
-            expenseName: "",
-            categoryId: "",
-            paidAmount: 0,
-            purchasedDate: "",
-            userId: "1"
-        }
-        // update expense state variable with the resetExpense variable
-        setExpense(resetExpense);
-        // change checkbox to false = unticked
-        setIsChecked(false);
-        // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
-        setHasData(false)
-        toast('Expense has been reset successfully.', { icon: '🔄' })
-    }
-
-
     // populate data after clicking from saved template sidebar
     function populateDataFromSavedTemplate(template) {
         console.log('template', template)
@@ -150,7 +132,12 @@ const AddExpense = ({ userBadges }) => {
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasExpenseData={hasData} expenseList={expense} />
+            <QuickAddSideBar
+                quickAddTemplate={populateDataFromSavedTemplate}
+                hasExpenseData={hasData}
+                expenseList={expense}
+                userBadges={userBadges}
+                userId={userId} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}
@@ -244,10 +231,10 @@ const AddExpense = ({ userBadges }) => {
                             </div>
                         </div>
                         {/* userid */}
-                        <input type="text" value={expense.userId} hidden readOnly />
+                        <input type="text" value={userId} hidden readOnly />
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
-                            <button className='reset-btn' onClick={() => handleReset()}>Reset</button>
+                            <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} userId={userId} />
                             <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 

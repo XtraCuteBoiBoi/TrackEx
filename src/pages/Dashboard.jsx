@@ -4,7 +4,7 @@ import PageHeading from '../components/PageHeading';
 import DisplayContainer from "../components/DisplayContainer"
 
 
-const Dashboard = () => {
+const Dashboard = ({ userId }) => {
     return (
         <div className='page-content'>
             {/* sidebar */}

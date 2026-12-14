@@ -14,17 +14,20 @@ import Badges from "./pages/Badges"
 
 
 function App() {
+  const userId = "40H5LOCVJI0";
   const [userBadges, setUserBadges] = useState([]);
+  const hostUrl = 'http://localhost:5050/'
 
+  // get userBadges
   useEffect(() => {
     const loadUserBadges = async () => {
       try {
-        const res = await fetch('http://localhost:5050/userBadges');
+        const res = await fetch(`${hostUrl}userBadges`);
         if (!res.ok) throw new Error('Failed to fetch badges');
         const data = await res.json();
         setUserBadges(data)
       } catch (e) {
-        console.error('Error fetching badges');
+        console.error('Error fetching badges', e);
       }
     };
     loadUserBadges()
@@ -36,11 +39,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/expenses" element={<Expenses />} />
-        <Route path="/add-expense" element={<AddExpense userBadges={userBadges} />} />
-        <Route path="/edit-expense/:id" element={<UpdateExpense />} />
+        <Route path="/add-expense" element={<AddExpense userBadges={userBadges} userId={userId} />} />
+        <Route path="/edit-expense/:id" element={<UpdateExpense userId={userId} />} />
         <Route path="/saved-templates" element={<SavedTemplates />} />
         <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate />} />
-        <Route path="/badges" element={<Badges />} />
+        <Route path="/badges" element={<Badges userId={userId} />} />
       </Routes>
     </>
   )

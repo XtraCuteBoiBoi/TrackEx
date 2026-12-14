@@ -1,5 +1,23 @@
-function DeleteButton({ onClick }) {
-    return <button onClick={onClick} className="actions-btn">
+import toast from "react-hot-toast";
+
+function DeleteButton({ setExpenses, expenseId }) {
+    // delete function
+    const handleDelete = async (id) => {
+        try {
+            const res = await fetch(`http://localhost:5050/expenses/${id}`, {
+                method: "DELETE"
+            });
+            if (!res.ok) throw new Error('Failed to delete expense');
+            // keep expenses that does not meet the given ID using filter
+            setExpenses((prev) => prev.filter((s) => s.id !== id));
+            toast.success('Deleted expense successfully!')
+        } catch (e) {
+            console.error('Error deleting expenses:', e)
+            toast.error("Unable to connect to the server. Please try again.");
+        }
+    }
+
+    return <button onClick={() => handleDelete(expenseId)} className="actions-btn">
         <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff">
             <path d="M4 7H20" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M6 10L7.70141 19.3578C7.87432 20.3088 8.70258 21 9.66915 21H14.3308C15.2974 21 16.1257 20.3087 16.2986 19.3578L18 10" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
