@@ -1,16 +1,28 @@
 .displayValueContainerWrapper {
     display: flex;
-    gap: 1.2rem;
+    gap: 1rem;
 }
 
 .displayValueContainer {
     display: flex;
     flex-direction: column;
     width: 100%;
-    gap: 14px;
-    background-color: aqua;
+    gap: 1rem;
+    background-color: var(--white);
+    border: 1px solid var(--container-border);
     border-radius: 10px;
-    padding: 0.8rem 1rem;
+    padding: 1rem;
     text-align: left;
     overflow-wrap: break-word;
+
+    >div:first-of-type {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    >div:last-of-type {
+        margin-top: auto;
+        font-size: 2rem;
+        font-weight: 700;
+    }
 }

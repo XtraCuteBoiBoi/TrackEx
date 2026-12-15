@@ -318,6 +318,12 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-13T00:00:00Z",
       "id": "8lUqqujct2z"
+    },
+    {
+      "badgeId": "2sTL2IjQH3E",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-14T18:39:03.171Z",
+      "id": "ONShK5_OEpk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -7,6 +7,7 @@ import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 
 const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId }) => {
     const [templates, setTemplates] = useState([]);
+    const [hasAchievedBadge, setHasAchievedBadge] = useState(false);
     const navigate = useNavigate();
 
     // fetch data
@@ -51,6 +52,8 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
         quickAddTemplate(selectedTemplate)
 
         const timeStamp = new Date().toISOString()
+
+        // check if the user has achieved the badge using badge ID
         let foundBadge = userBadges.find(badge => badge.badgeId === '2sTL2IjQH3E')
         const badgeJSONData = {
             badgeId: "2sTL2IjQH3E",
@@ -58,7 +61,7 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
             earnedAt: timeStamp,
         };
 
-        if (!foundBadge) {
+        if (!foundBadge && !hasAchievedBadge) {
             try {
                 const badgeRes = await fetch('http://localhost:5050/userBadges', {
                     method: 'POST',
@@ -69,13 +72,14 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
                     toast.error('Failed to add badge!')
                 } else {
                     BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
+                    setHasAchievedBadge(true)
                 }
+
             } catch (e) {
                 console.error("Quick Add Template error:", e);
                 toast.error("Quick Add error");
             }
         }
-        navigate("/expenses")
     }
 
     // show alert before exiting if there is data in the inputs

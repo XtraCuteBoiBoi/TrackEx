@@ -1,15 +1,26 @@
 import toast from "react-hot-toast";
 
-const ResetButton = ({ expense, isChecked, hasData, userId }) => {
+const ResetButton = ({ expense, isChecked, hasData, userId, isSavedTemplate }) => {
     // reset all inputs after clicking reset button
     const handleReset = () => {
-        const resetExpense = {
-            expenseName: "",
-            categoryId: "",
-            paidAmount: 0,
-            purchasedDate: "",
-            userId: userId
-        }
+        let resetList = {};
+        isSavedTemplate ?
+            resetList = {
+                templateName: "",
+                categoryId: "",
+                defaultAmount: 0,
+                userId: userId
+            }
+            :
+            resetList = {
+                expenseName: "",
+                categoryId: "",
+                paidAmount: 0,
+                purchasedDate: "",
+                userId: userId
+            }
+
+
         // update expense state variable with the resetExpense variable
         expense(resetExpense);
         // change checkbox to false = unticked
