@@ -5,7 +5,7 @@ import { Doughnut } from 'react-chartjs-2'
 Chart.register(ArcElement, Tooltip, Legend)
 
 const DonutChart = ({ data, firstRowText, secondRowText }) => {
-    // https://youtu.be/c2mzQKpd_DI
+
     const centerTextPlugin = {
         id: 'centerText',
         beforeDatasetsDraw(chart) {
@@ -13,6 +13,8 @@ const DonutChart = ({ data, firstRowText, secondRowText }) => {
             const xAxis = (left + right) / 2;
             const yAxis = (top + bottom) / 2;
 
+            // retrieve value from options({firstRowText, secondRowText}) in Doughnut component
+            const { firstRowText, secondRowText } = chart.options;
             // style text and save styling setting
             ctx.save();
             ctx.textAlign = 'center';
@@ -22,6 +24,7 @@ const DonutChart = ({ data, firstRowText, secondRowText }) => {
             ctx.font = 'bold 24px sans-serif';
             ctx.fillStyle = '#1f2937';
             // fillText(text, x, y)
+
             ctx.fillText(`$${firstRowText}`, xAxis, yAxis - 12);
 
             // Second row
@@ -29,6 +32,8 @@ const DonutChart = ({ data, firstRowText, secondRowText }) => {
             ctx.fillStyle = '#6b7280';
             // fillText(text, x, y)
             ctx.fillText(secondRowText, xAxis, yAxis + 16);
+
+            ctx.restore();
         }
     };
 
@@ -39,12 +44,8 @@ const DonutChart = ({ data, firstRowText, secondRowText }) => {
                 responsive: true,
                 maintainAspectRatio: false,
                 cutout: '70%',
-                layout: {
-                    padding: {
-                        left: 20,
-                        right: 100
-                    }
-                },
+                firstRowText,
+                secondRowText,
                 plugins: {
                     legend: {
                         display: true,
@@ -54,8 +55,10 @@ const DonutChart = ({ data, firstRowText, secondRowText }) => {
                             font: {
                                 size: 16,
                             },
-                            boxWidth: 12,
-                            padding: 15
+                            boxWidth: 10,
+                            boxHeight: 10,
+                            padding: 14,
+                            usePointStyle: true,
                         }
                     }
                 }

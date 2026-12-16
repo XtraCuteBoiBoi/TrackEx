@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import './Expenses.css'
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
@@ -9,16 +9,18 @@ import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
 
 
-const Expenses = ({ userId }) => {
+const Expenses = () => {
     const [expenses, setExpenses] = useState([]);
     const navigate = useNavigate();
-
+    const { userId } = useParams()
+    console.log('d,', userId)
 
     // fetch data
     useEffect(() => {
         const loadExpenses = async () => {
             try {
-                const res = await fetch('http://localhost:5050/expenses');
+                const res = await fetch(`http://localhost:5050/expenses`);
+                console.log(`http://localhost:5050/expenses`)
 
                 if (!res.ok) throw new Error('Failed to fetch expenses');
 
@@ -30,7 +32,7 @@ const Expenses = ({ userId }) => {
             }
         };
         loadExpenses();
-    }, []);
+    }, [userId]);
 
     // map category from id to value
     let categoryName = {
@@ -46,24 +48,27 @@ const Expenses = ({ userId }) => {
         'tlLG8-mNjKk': 'Gaming',
     };
 
+    const filteredExpense = [...expenses].sort((a, b) => b.purchasedDate.localeCompare(a.purchasedDate))
+
     // store all tr elements in a list
     let trList = [];
     let formattedDate = '';
     let totalSpent = 0;
 
     for (let i = 0; i < expenses.length; i++) {
-        formattedDate = < FormattedDate inputDate={expenses[i].purchasedDate} />;
+        let expense = filteredExpense[i]
+        formattedDate = < FormattedDate inputDate={expense.purchasedDate} />;
 
         trList.push(
-            <tr key={expenses[i].id}>
+            <tr key={expense.id}>
                 <td>{formattedDate}</td>
-                <td>{expenses[i].expenseName}</td>
-                <td>{categoryName[expenses[i].categoryId]}</td>
-                <td>{expenses[i].paidAmount}</td>
+                <td>{expense.expenseName}</td>
+                <td>{categoryName[expense.categoryId]}</td>
+                <td>{expense.paidAmount}</td>
                 <td>
                     <div className='actions-container'>
-                        <EditButton onClick={() => navigate(`/edit-expense/${expenses[i].id}`)} />
-                        <DeleteButton setExpenses={setExpenses} expenseId={expenses[i].id} />
+                        <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
+                        <DeleteButton setExpenses={setExpenses} expenseId={expense.id} />
                     </div>
                 </td>
             </tr>)
@@ -112,7 +117,7 @@ const Expenses = ({ userId }) => {
                     {/* heading */}
                     <thead>
                         <tr>
-                            <th style={{ width: "10%" }}>Date</th>
+                            <th style={{ width: "16%" }}>Purchased Date</th>
                             <th>Name</th>
                             <th style={{ width: "18%" }}>Category</th>
                             <th style={{ width: "13%" }}>Amount ($)</th>

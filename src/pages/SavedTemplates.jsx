@@ -9,7 +9,6 @@ import { useNavigate } from "react-router";
 const SavedTemplates = () => {
     const [originalSavedTemplates, setOriginalSavedTemplates] = useState([]) // save original state of the list
     const [savedTemplates, setSavedTemplates] = useState([]); // store sorted list
-    const [hasSorted, setHasSorted] = useState(false)
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -135,8 +134,6 @@ const SavedTemplates = () => {
 
         // update the list with sortedList
         setSavedTemplates(sortedSavedTemplates)
-        // update boolean value 
-        setHasSorted(!hasSorted)
     }
 
     let totalTemplates = `(${savedTemplates.length})`

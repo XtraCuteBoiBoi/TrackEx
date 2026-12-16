@@ -221,7 +221,7 @@ const AddExpense = ({ userBadges, userId }) => {
                                             {asterickElement}
                                         </div>
                                     </label>
-                                    <input type="number" id="paidAmount" name='paidAmount' value={expense.paidAmount} onChange={handleChange} step="0.01" placeholder="1.00" required />
+                                    <input type="number" id="paidAmount" name='paidAmount' value={expense.paidAmount} onChange={handleChange} step="0.01" placeholder="Enter in 2 decimal places (e.g. 1.00)" required />
                                 </div>
                             </div>
                             {/* checkbox */}

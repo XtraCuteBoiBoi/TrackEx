@@ -67,7 +67,7 @@ const UpdateExpense = ({ userId }) => {
             !paidAmount
         ) return toast.error('Please fill in all fields!')
 
-        if (expenseName.length > 50) return alert("Too many characters for a template name. Please shorten it.")
+        if (expenseName.length > 50) return alert("Too many characters for a template name. Please shorten to less than 51.")
 
         console.log(paidAmount)
         if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
@@ -125,7 +125,9 @@ const UpdateExpense = ({ userId }) => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} navPage={'expenses'} />
+                        {/* https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/ */}
+                        {/* "-1" to go previous page dynamic based web history */}
+                        <BackButton hasExpenseData={hasData} navPage={-1} />
                         <PageHeading heading='Update Expense' />
                     </div>
                     <div className="header-container">

@@ -9,7 +9,7 @@ function BackButton({ hasExpenseData, navPage }) {
         if (!hasExpenseData) return navigate('/expenses')
         const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
         if (!confirmExit) return;
-        navigate(`/${navPage}`)
+        navigate(navPage)
     }
 
     return <button onClick={handleBack} className="back-button">

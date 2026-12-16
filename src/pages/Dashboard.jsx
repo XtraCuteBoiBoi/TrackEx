@@ -3,16 +3,28 @@ import './Dashboard.css'
 import PageHeading from '../components/PageHeading';
 import DisplayContainer from "../components/DisplayContainer"
 import { useState, useEffect } from 'react';
+import { Navigate, useNavigate } from 'react-router';
 import ProgressBar from '../components/ProgressBar';
 import DonutChart from '../components/DonutChart';
 import toast from 'react-hot-toast';
+import EditButton from '../components/EditButton';
+import DeleteButton from '../components/DeleteButton';
+import FormattedDate from '../components/FormattedDate';
 
 
 const Dashboard = ({ userId }) => {
     const [expenses, setExpenses] = useState([])
     const [expenseCategories, setExpenseCategories] = useState([])
     const [budgets, setBudgets] = useState([])
+    const todayDate = String(new Date().getDate()).padStart(2, "0");
+    // const todayMonth = String(new Date().getMonth() + 1).padStart(2, "0");
+    const todayMonth = String(11);
+    const todayYear = String(new Date().getFullYear());
+    const [currentMonth, setCurrentMonth] = useState(todayMonth)
+    const [currentYear, setCurrentYear] = useState(todayYear)
+    // const [currentBudgetLimit, setCurrentBudgetLimit] = useState(0)
     const hostUrl = 'http://localhost:5050';
+    const navigate = useNavigate();
 
     // load expenses
     useEffect(() => {
@@ -62,12 +74,6 @@ const Dashboard = ({ userId }) => {
         loadBudgetLimit()
     }, []);
 
-    console.log('budget', budgets)
-
-    let budgetLimit = 0;
-    let budgetMonths = []
-    let dropDownMenuElement = '';
-
     const months = {
         1: 'January',
         2: 'February',
@@ -83,24 +89,40 @@ const Dashboard = ({ userId }) => {
         12: 'December'
     };
 
-    budgets.map((budget) => {
-        budgetLimit = budget.budgetLimit
-        budgetMonths.push(budget.budgetMonth)
-        dropDownMenuElement = <option value={budget.budgetMonth}>{months[budget.budgetMonth]}</option>
+    // sort months in desc (nov, oct, sept)
+    let sortedDescBudget = budgets.sort((a, b) => b.budgetMonth - a.budgetMonth)
+
+    // create a dynamic dropdown menu and display months using sortedDescBudget
+    let dropDownMenu = sortedDescBudget.map((budget) => {
+        return (<option key={budget.id} value={budget.budgetMonth}>{months[budget.budgetMonth]}</option>)
     })
 
-
+    // store as dictionary {id: category name}
     let categoryNames = {};
+    expenseCategories.forEach((category) => categoryNames[category.id] = category.categoryName)
 
-    expenseCategories.map((category) => {
-        categoryNames[category.id] = category.categoryName
-    })
-    console.log('list', categoryNames)
+    // filter expenses based on current month and current year
+    const filteredCurrentMonthExpense = expenses.filter((expense) => {
+        let filteredDate = new Date(expense.purchasedDate).toLocaleDateString("en-SG", {
+            month: "2-digit",
+            year: "numeric"
+        });
 
+        let [month, year] = filteredDate.split('/')
+        if (month === currentMonth.toString() && year === currentYear.toString()) {
+            return true
+        } else {
+            return false
+        }
+    });
+
+    // {category name : 1}
     let numOfCategoriesOccurance = {};
     let spendAmount = 0;
 
-    expenses.map((expense) => {
+
+    // store num of category occurances
+    filteredCurrentMonthExpense.forEach((expense) => {
         const categoryName = categoryNames[expense.categoryId]
         if (!(categoryName in numOfCategoriesOccurance)) {
             numOfCategoriesOccurance[categoryName] = 1
@@ -110,37 +132,52 @@ const Dashboard = ({ userId }) => {
         spendAmount += Number(expense.paidAmount)
     })
 
-    const amountCurrentSpendPercentage = spendAmount / budgetLimit * 100 || 0;
-    const amountSpentLeftPercentage = 100 - amountCurrentSpendPercentage || 0;
+    let highestSpentCategoryName = '';
+    let highestSpentCategoryValue = 0;
 
-    console.log('num', numOfCategoriesOccurance)
+    // check for highest category count
+    for (let [categoryName, count] of Object.entries(numOfCategoriesOccurance)) {
+        // if found highest count, assign value and category name to variables
+        if (highestSpentCategoryValue < count) {
+            highestSpentCategoryValue = count;
+            highestSpentCategoryName = categoryName
+        }
+    }
 
+    let averageDailySpending = 0;
+    filteredCurrentMonthExpense.forEach((expense) => {
+        let formattedDate = expense.purchasedDate.split('T')[0].split('-')
+        let [year, month, date] = formattedDate
+        // console.log('re', date, month, year)
+        // console.log(date === todayDate)
+        // console.log(expense)
+        // console.log('current', todayDate, todayMonth, todayYear)
+        if (date === todayDate && month === todayMonth && year === todayYear) {
+            averageDailySpending += Number(expense.paidAmount)
+        }
+    })
 
-    // https://www.paulirish.com/2009/random-hex-color-code-snippets/
+    let expenseLabels = [] // used for display text as chart legends
+    let hexColours = []; // used for displaying colours in the Donut chart
+    let expenseCategoriesPercentage = []; // used for displaying percentage beside category name in chart legends
+
+    // generate random hex colours to display categories in donut chart
     function getRandomHex() {
         const hex = Math.floor(Math.random() * 16777215).toString(16);
         return `#${hex.padStart(6, '0')}`;
     }
 
-
-    let expenseLabels = []
-    let hexColours = [];
-    let expenseCategoriesPercentage = [];
-
     Object.entries(numOfCategoriesOccurance).map(([key, value]) => {
-        expenseCategoriesPercentage.push(value / expenses.length * 100)
-        expenseLabels.push(`${key} (${(value / expenses.length * 100).toFixed(2)}%)`)
-        numOfCategoriesOccurance[key]
+        expenseCategoriesPercentage.push(value / filteredCurrentMonthExpense.length * 100)
+        expenseLabels.push(`${key} (${(value / filteredCurrentMonthExpense.length * 100).toFixed(2)}%)`)
         hexColours.push(getRandomHex())
     });
-
-
 
     const data = {
         labels: expenseLabels,
         datasets: [
             {
-                label: 'No.of expense',
+                label: 'Expense Percentage',
                 data: expenseCategoriesPercentage,
                 backgroundColor: hexColours,
                 borderColor: hexColours,
@@ -149,7 +186,42 @@ const Dashboard = ({ userId }) => {
         ]
     }
 
+    let budgetLimit = 1200
+    let remainingBudget = budgetLimit - spendAmount
 
+    // display percentage text (e.g. 20% left)
+    const amountCurrentSpendPercentage = spendAmount / budgetLimit * 100;
+    const amountSpentLeftPercentage = 100 - amountCurrentSpendPercentage;
+
+    console.log(amountCurrentSpendPercentage)
+
+    // store all tr elements in a list
+    let trList = [];
+    let formattedDate = '';
+
+    let i = 0;
+    // sort list from latest to oldest using purchased date
+    let sortedExpenses = [...expenses].sort((a, b) => b.purchasedDate.localeCompare(a.purchasedDate))
+
+    while (i < 5 && i < sortedExpenses.length) {
+        let expense = sortedExpenses[i]
+        formattedDate = < FormattedDate inputDate={expense.purchasedDate} />;
+
+        trList.push(
+            <tr key={expense.id}>
+                <td>{formattedDate}</td>
+                <td>{expense.expenseName}</td>
+                <td>{categoryNames[expense.categoryId]}</td>
+                <td>{expense.paidAmount}</td>
+                <td>
+                    <div className='actions-container'>
+                        <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
+                        <DeleteButton setExpenses={setExpenses} expenseId={expense.id} />
+                    </div>
+                </td>
+            </tr>)
+        i++;
+    }
 
 
     return (
@@ -169,9 +241,9 @@ const Dashboard = ({ userId }) => {
 
                 {/* display values */}
                 <div className="displayValueContainerWrapper">
-                    <DisplayContainer title={'Highest Spent Category'} value={'Food & Drinks'} />
-                    <DisplayContainer title={'Average Daily Spending'} value={'$100'} />
-                    <DisplayContainer title={'Remaining Budget'} value={'1003.70'} />
+                    <DisplayContainer title={'Highest Expense Category'} value={highestSpentCategoryName} />
+                    <DisplayContainer title={'Average Daily Spending'} value={`$${(averageDailySpending).toFixed(2)}`} />
+                    <DisplayContainer title={'Remaining Monthly Budget'} value={`$${(remainingBudget).toFixed(2)}`} />
                 </div>
 
                 {/* charts, set limit, budget progress */}
@@ -180,22 +252,23 @@ const Dashboard = ({ userId }) => {
                     <div className="chart-container">
                         <div className="chart-heading">
                             <span>Spending Breakdown</span>
-                            <select>
-                                <option value="month">This Month</option>
-                                {/* <option value="november">November</option> */}
-                                {dropDownMenuElement}
+                            <select value={currentMonth} onChange={(e) => setCurrentMonth(e.target.value)}>
+                                {dropDownMenu}
                             </select>
                         </div>
 
                         <div className="chart-wrapper">
-                            <DonutChart data={data} firstRowText={'1920.20'} secondRowText={'Total Spending'} />
+                            <DonutChart
+                                data={data}
+                                firstRowText={spendAmount.toFixed(2)}
+                                secondRowText={'Total Spending'} />
                         </div>
                     </div>
                     {/* set budget + budget progress */}
                     <div className='set-budget-budget-progress-container'>
                         <div className='set-budget-container'>
                             <span>
-                                Set Budget Limit
+                                Set Monthly Budget Limit
                             </span>
                             <span>
                                 <svg viewBox="-19.04 0 75.804 75.804" xmlns="http://www.w3.org/2000/svg" fill="#000000"
@@ -221,7 +294,7 @@ const Dashboard = ({ userId }) => {
                             </div>
                             <div>
                                 <span>
-                                    $196.30
+                                    ${spendAmount}
                                 </span>
                             </div>
                             <div className='progress-container'>
@@ -231,8 +304,7 @@ const Dashboard = ({ userId }) => {
                                     </span>
                                 </div>
                                 <div>
-                                    {/* <progress value={amountCurrentSpendPercentage} max={amountSpentLeftPercentage} /> */}
-                                    <ProgressBar amtSpent={amountCurrentSpendPercentage} budgetLimitAmt={amountSpentLeftPercentage} />
+                                    <ProgressBar value={spendAmount} max={budgetLimit} />
                                 </div>
                                 <div className='progress-percentage'>
                                     <span>
@@ -251,9 +323,35 @@ const Dashboard = ({ userId }) => {
 
 
                 {/* recent transactions */}
-                <div>
+                <div className="recent-transactions-wrapper">
+                    <div className="recent-transactions-container">
+                        <span>Recent Transactions</span>
+                        <button onClick={() => navigate('/expenses')}>View All</button>
+                    </div>
 
+                    {/* table content */}
+                    <table border={1} className='expense-table' style={{ borderTopLeftRadius: "0px", borderTopRightRadius: "0px" }}>
+                        {/* heading */}
+                        <thead>
+                            <tr>
+                                <th style={{ width: "10%" }}>Date</th>
+                                <th>Name</th>
+                                <th style={{ width: "18%" }}>Category</th>
+                                <th style={{ width: "13%" }}>Amount ($)</th>
+                                <th style={{ width: "12%", textAlign: "center" }}>Actions</th>
+                            </tr>
+                        </thead>
+
+                        {/* body content */}
+                        <tbody>
+                            {trList}
+                            <tr className="add-space-row"><td colSpan={5}></td></tr>
+                        </tbody>
+
+                    </table>
                 </div>
+
+
 
             </main>
         </div>

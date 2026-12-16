@@ -44,9 +44,19 @@ function App() {
         <Route path="/saved-templates" element={<SavedTemplates />} />
         <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate />} />
         <Route path="/badges" element={<Badges userId={userId} />} />
+        {/* <Route path="/*" element={<NotFound />} /> */}
       </Routes>
     </>
   )
 }
 
 export default App
+
+
+// toast tutorial: https://youtu.be/-ol2fideNwU
+// 2. Donut Plugins (Text): https://youtu.be/c2mzQKpd_DI
+//    Used at: Donut component plugins props (plugins) in DonutChart.jsx
+// guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
+// 4. Generate hex colours https://www.paulirish.com/2009/random-hex-color-code-snippets/
+//    Used at: getRandomHex() in Dashboard.jsx
+// navigate previous page using navigate(-1) https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/

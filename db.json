@@ -13,6 +13,13 @@
   ],
   "budget": [
     {
+      "budgetLimit": "1000.00",
+      "budgetMonth": "10",
+      "budgetYear": "2026",
+      "userId": "40H5LOCVJI0",
+      "id": "aYXGvGl9QgA"
+    },
+    {
       "budgetLimit": "1200.00",
       "budgetMonth": "11",
       "budgetYear": "2026",
@@ -21,6 +28,36 @@
     }
   ],
   "expenses": [
+    {
+      "expenseName": "Different User",
+      "categoryId": "jjZ-7gl2QsE",
+      "paidAmount": "22.10",
+      "purchasedDate": "2026-12-03T00:00:00Z",
+      "userId": "h_FjTaQOJvA",
+      "createdAt": "2026-12-03T00:00:00Z",
+      "lastModified": "2026-12-03T00:00:00Z",
+      "id": "8w9h47UcHKz"
+    },
+    {
+      "expenseName": "Dec Test",
+      "categoryId": "jjZ-7gl2QsE",
+      "paidAmount": "22.10",
+      "purchasedDate": "2026-12-03T00:00:00Z",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-03T00:00:00Z",
+      "lastModified": "2026-12-03T00:00:00Z",
+      "id": "8w9h47UcHKj"
+    },
+    {
+      "expenseName": "Oct Test",
+      "categoryId": "jjZ-7gl2QsE",
+      "paidAmount": "22.10",
+      "purchasedDate": "2026-10-03T00:00:00Z",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-10-03T00:00:00Z",
+      "lastModified": "2026-11-03T00:00:00Z",
+      "id": "8w9h47UcHKW"
+    },
     {
       "expenseName": "Buy Gifts",
       "categoryId": "jjZ-7gl2QsE",
@@ -100,6 +137,36 @@
       "createdAt": "2026-12-14T17:20:25.611Z",
       "lastModified": "2026-12-14T17:20:25.611Z",
       "id": "0QklIrAK9NY"
+    },
+    {
+      "expenseName": "10exp",
+      "categoryId": "WdsZGXF95Ik",
+      "paidAmount": "22",
+      "purchasedDate": "2026-11-10",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-16T15:13:24.957Z",
+      "lastModified": "2026-12-16T15:13:24.957Z",
+      "id": "nwDJ-bNeL5I"
+    },
+    {
+      "expenseName": "try",
+      "categoryId": "zovhu_x7Vmk",
+      "paidAmount": "502.30",
+      "purchasedDate": "2026-11-13",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-16T15:17:25.604Z",
+      "lastModified": "2026-12-16T15:17:25.604Z",
+      "id": "STuq6D3YE2w"
+    },
+    {
+      "expenseName": "try22222222222222222222222222222222222222222222222",
+      "categoryId": "zovhu_x7Vmk",
+      "paidAmount": "100",
+      "purchasedDate": "2026-11-13",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-16T15:34:16.839Z",
+      "lastModified": "2026-12-16T15:34:16.839Z",
+      "id": "vTwAmMhXNvU"
     }
   ],
   "expenseCategories": [
@@ -324,6 +391,12 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-14T18:39:03.171Z",
       "id": "ONShK5_OEpk"
+    },
+    {
+      "badgeId": "DA4gEvdhS1g",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-16T15:03:11.171Z",
+      "id": "F-TkuVBOynY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
