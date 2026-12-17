@@ -7,7 +7,6 @@ import BackButton from '../components/BackButton';
 const UpdateSavedTemplate = ({ userId }) => {
     const { id } = useParams();
     const navigate = useNavigate();
-
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(true)
     const [savedTemplate, setSavedTemplate] = useState({
@@ -17,6 +16,7 @@ const UpdateSavedTemplate = ({ userId }) => {
         userId: userId
     })
 
+    // load save template by id
     useEffect(() => {
         const loadSavedTemplateById = async () => {
             try {
@@ -133,7 +133,7 @@ const UpdateSavedTemplate = ({ userId }) => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} navPage={'saved-templates'} />
+                        <BackButton hasExpenseData={hasData} navPage={'/saved-templates'} />
                         <PageHeading heading='Update Saved Template' />
                     </div>
                     <div className="header-container">

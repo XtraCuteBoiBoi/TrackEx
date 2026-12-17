@@ -78,6 +78,7 @@
     background-color: var(--white);
     box-sizing: border-box;
     border: 1px solid var(--container-border);
+    cursor: pointer;
 
     span:last-of-type {
         display: flex;
@@ -92,7 +93,7 @@
     flex: 2;
     background-color: var(--white);
     width: 100%;
-    gap: 1.2rem;
+    gap: 1rem;
     padding: 1rem;
     border-radius: 10px;
     box-sizing: border-box;
@@ -113,7 +114,6 @@
 .progress-container {
     width: 100%;
     margin-top: auto;
-
     display: flex;
     flex-direction: column;
     gap: 0.1rem;
@@ -164,4 +164,9 @@
     button {
         padding: 0.5rem 0.8rem;
     }
+}
+
+/* confirmation prompt input */
+.set-budget-input {
+    width: 100%;
 }

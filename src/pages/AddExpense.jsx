@@ -53,35 +53,62 @@ const AddExpense = ({ userBadges, userId }) => {
 
         if (expenseName.length > 50) return alert("Too many characters for a template name. Please shorten it.")
 
-        console.log(paidAmount)
         if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
         if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
 
         const timeStamp = new Date().toISOString()
 
         // convert to string
-        const payload = {
+        const expensePayload = {
             ...expense,
             paidAmount: String(paidAmount),
             createdAt: timeStamp,
             lastModified: timeStamp
         };
 
-        console.log('payload;', payload)
+        const savedTemplatePayload = {
+            templateName: expenseName,
+            defaultAmount: paidAmount,
+            categoryId: categoryId,
+            userId: "40H5LOCVJI0",
+            createdAt: timeStamp,
+            lastModified: timeStamp,
+        };
+
+        const hostUrl = 'http://localhost:5050'
+
         // add expense
         try {
-            const res = await fetch('http://localhost:5050/expenses', {
+            const res = await fetch(`${hostUrl}/expenses`, {
                 method: 'POST',
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(expensePayload)
             });
 
             if (!res.ok) return alert("Failed to add an expense!");
+            toast.success('Added expense successfully!')
         } catch (e) {
-            console.error('Error adding an expense.');
-            toast.error("Unable to connect to the server. Please try again.");
+            console.error('Error adding an expense:', e);
+            toast.error("Unable to add an expense");
         }
-        // check if user's badges is matched with the pre-defined badge id
+
+        // if saved as template is checked, save expense details as saved tempaltes
+        if (isChecked) {
+            try {
+                const res = await fetch(`${hostUrl}/savedTemplates`, {
+                    method: 'POST',
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(savedTemplatePayload)
+                });
+                if (!res.ok) return toast.error("Failed to add a Saved Template!");
+                toast.success('Added expense as Saved Template!')
+            } catch (e) {
+                console.error('Error adding a Saved Template:', e)
+                toast.error('Unable to add a Saved Template')
+            }
+        }
+
+        // check if user's badges is matched with the pre-defined badge id (First Recorder)
         let foundBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
         const badgeJSONData = {
             badgeId: "DA4gEvdhS1g",
@@ -92,30 +119,23 @@ const AddExpense = ({ userBadges, userId }) => {
         // badge not unlocked yet
         if (!foundBadge) {
             try {
-                const badgeRes = await fetch('http://localhost:5050/userBadges', {
+                const badgeRes = await fetch(`${hostUrl}/userBadges`, {
                     method: 'POST',
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(badgeJSONData)
                 });
-                if (!badgeRes.ok) {
-                    toast.error('Failed to add badge!')
-                } else {
-                    BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
-                }
-
+                if (!badgeRes.ok) return toast.error('Failed to add badge!')
+                BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
             } catch (e) {
                 console.error("Badge creation error:", e);
                 toast.error("Expense added, but achievement could not be unlocked.");
             }
         }
-        toast.success('Added expense successfully!')
-        // alert('Submission Successful!')
         navigate("/expenses")
     }
 
     // populate data after clicking from saved template sidebar
     function populateDataFromSavedTemplate(template) {
-        console.log('template', template)
         setExpense((prev) => ({
             ...prev,
             expenseName: template.templateName,
@@ -127,7 +147,6 @@ const AddExpense = ({ userBadges, userId }) => {
     }
 
     const asterickElement = <span>*</span>
-    console.log('hasdata', hasData)
 
     return (
         <div className='page-content'>
@@ -144,7 +163,7 @@ const AddExpense = ({ userBadges, userId }) => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} navPage={'expenses'} />
+                        <BackButton hasExpenseData={hasData} navPage={'/expenses'} />
                         <PageHeading heading='Add Expense' />
                     </div>
                     <div className="header-container">

@@ -7,10 +7,11 @@ import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 
 const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId }) => {
     const [templates, setTemplates] = useState([]);
-    const [hasAchievedBadge, setHasAchievedBadge] = useState(false);
+    const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
     const navigate = useNavigate();
 
-    // fetch data
+
+    // load all save templates
     useEffect(() => {
         const loadSavedTemplates = async () => {
             try {
@@ -43,18 +44,30 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
     // guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
     const handleQuickAdd = async (id) => {
         // find if the id is 
-        const selectedTemplate = templates.find((template) => (
-            template.id === id
-        ));
-        console.log('selected', selectedTemplate)
+        const selectedTemplate = templates.find((template) => (template.id === id));
 
         if (!selectedTemplate) return toast.error('Invalid template ID')
         quickAddTemplate(selectedTemplate)
 
-        const timeStamp = new Date().toISOString()
+        const res = await fetch('http://localhost:5050/userBadges');
+        const badges = await res.json();
+
+        if (badges.some(badge =>
+            badge.badgeId === '2sTL2IjQH3E' && badge.userId === userId
+        )) {
+            setHasAchievedBadge(true);
+            return;
+        }
+        console.log('fast hand', badges)
+        console.log('has', hasAchievedBadge)
 
         // check if the user has achieved the badge using badge ID
-        let foundBadge = userBadges.find(badge => badge.badgeId === '2sTL2IjQH3E')
+        let foundBadge = badges.find((badge) => badge.badgeId === '2sTL2IjQH3E')
+        if (foundBadge) return;
+
+
+
+        const timeStamp = new Date().toISOString()
         const badgeJSONData = {
             badgeId: "2sTL2IjQH3E",
             userId: userId,
@@ -62,24 +75,23 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
         };
 
         if (!foundBadge && !hasAchievedBadge) {
+            console.log('triggered')
             try {
                 const badgeRes = await fetch('http://localhost:5050/userBadges', {
                     method: 'POST',
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(badgeJSONData)
                 });
-                if (!badgeRes.ok) {
-                    toast.error('Failed to add badge!')
-                } else {
-                    BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
-                    setHasAchievedBadge(true)
-                }
+                if (!badgeRes.ok) return toast.error('Failed to add badge!')
+                BadgeUnlockedToast('Achievement Unlocked!', "Fast Hand")
+                setHasAchievedBadge(true)
 
             } catch (e) {
                 console.error("Quick Add Template error:", e);
                 toast.error("Quick Add error");
             }
         }
+
     }
 
     // show alert before exiting if there is data in the inputs
@@ -89,7 +101,6 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
         const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
         if (!confirmExit) return;
         navigate('/saved-templates')
-
     }
 
     return (

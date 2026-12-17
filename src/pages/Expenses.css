@@ -1,3 +1,9 @@
+.search-expense-container input {
+    width: 80%;
+    padding: 0.6rem;
+    border-radius: 10px;
+}
+
 /* actions column styling */
 .actions-container {
     display: flex;

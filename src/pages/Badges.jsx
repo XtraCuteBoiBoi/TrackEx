@@ -39,8 +39,6 @@ const Badges = () => {
         loadUserBadge();
     }, []);
 
-    console.log('user', userBadges)
-
     let ownedBadges = [];
 
 

@@ -9,7 +9,6 @@ import toast from 'react-hot-toast';
 const UpdateExpense = ({ userId }) => {
     const { id } = useParams();
     const navigate = useNavigate();
-
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(true)
     const [expense, setExpense] = useState({
@@ -19,6 +18,7 @@ const UpdateExpense = ({ userId }) => {
         purchasedDate: "",
         userId: userId
     })
+
 
     useEffect(() => {
         const loadExpenseById = async () => {

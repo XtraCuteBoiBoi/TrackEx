@@ -1,5 +1,6 @@
+import toast from "react-hot-toast";
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from "react-router";
+import { useNavigate } from "react-router";
 import './Expenses.css'
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
@@ -7,21 +8,21 @@ import CreateButton from '../components/CreateButton';
 import EditButton from '../components/EditButton';
 import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
+import DialogPrompt from '../components/DialogPrompt';
 
 
 const Expenses = () => {
     const [expenses, setExpenses] = useState([]);
+    const [showDialog, setShowDialog] = useState(false)
+    const [selectedExpenseId, setSelectedExpenseId] = useState(null)
+    const [searchExpense, setSearchExpense] = useState('')
     const navigate = useNavigate();
-    const { userId } = useParams()
-    console.log('d,', userId)
 
     // fetch data
     useEffect(() => {
         const loadExpenses = async () => {
             try {
                 const res = await fetch(`http://localhost:5050/expenses`);
-                console.log(`http://localhost:5050/expenses`)
-
                 if (!res.ok) throw new Error('Failed to fetch expenses');
 
                 const data = await res.json();
@@ -32,7 +33,44 @@ const Expenses = () => {
             }
         };
         loadExpenses();
-    }, [userId]);
+    }, []);
+
+    // display confirmation prompt
+    const displayDialog = (expenseId) => {
+        setShowDialog(true);
+        setSelectedExpenseId(expenseId)
+    }
+
+    // cancel button in confirmation prompt
+    const handleCancel = () => {
+        setShowDialog(false)
+        setSelectedExpenseId(null)
+    };
+
+    // delete button in confirmaiton prompt
+    const handleConfirmDelete = () => {
+        handleDelete(selectedExpenseId)
+    }
+
+    // delete function
+    const handleDelete = async (id) => {
+        try {
+            const res = await fetch(`http://localhost:5050/expenses/${id}`, {
+                method: "DELETE"
+            });
+            if (!res.ok) throw new Error('Failed to delete expense');
+            // keep expenses that does not meet the given ID using filter
+            setExpenses((prev) => prev.filter((s) => s.id !== id));
+            toast.success('Deleted expense successfully!')
+            navigate('/expenses')
+
+            setShowDialog(false)
+            setSelectedExpenseId(null)
+        } catch (e) {
+            console.error('Error deleting expenses:', e)
+            toast.error("Unable to connect to the server. Please try again.");
+        }
+    }
 
     // map category from id to value
     let categoryName = {
@@ -48,33 +86,53 @@ const Expenses = () => {
         'tlLG8-mNjKk': 'Gaming',
     };
 
-    const filteredExpense = [...expenses].sort((a, b) => b.purchasedDate.localeCompare(a.purchasedDate))
+    let filteredExpenses = expenses.filter((expense) => {
+        return expense.expenseName.toLowerCase().includes(searchExpense.toLowerCase());
+    });
+
+    filteredExpenses = [...filteredExpenses].sort((a, b) => b.purchasedDate.localeCompare(a.purchasedDate))
 
     // store all tr elements in a list
     let trList = [];
     let formattedDate = '';
     let totalSpent = 0;
 
-    for (let i = 0; i < expenses.length; i++) {
-        let expense = filteredExpense[i]
-        formattedDate = < FormattedDate inputDate={expense.purchasedDate} />;
-
+    if (filteredExpenses.length === 0) {
         trList.push(
-            <tr key={expense.id}>
-                <td>{formattedDate}</td>
-                <td>{expense.expenseName}</td>
-                <td>{categoryName[expense.categoryId]}</td>
-                <td>{expense.paidAmount}</td>
-                <td>
-                    <div className='actions-container'>
-                        <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
-                        <DeleteButton setExpenses={setExpenses} expenseId={expense.id} />
-                    </div>
-                </td>
-            </tr>)
+            <tr key="no-expense">
+                <td colSpan={5} style={{ textAlign: "center" }}>No expense found</td>
+            </tr>
+        )
+    } else {
+        for (let i = 0; i < filteredExpenses.length; i++) {
+            let expense = filteredExpenses[i]
+            formattedDate = < FormattedDate inputDate={expense.purchasedDate} />;
 
-        totalSpent += Number(expenses[i].paidAmount);
+
+            trList.push(
+
+                filteredExpenses.length > 0 ?
+                    <tr key={expense.id}>
+                        <td>{formattedDate}</td>
+                        <td>{expense.expenseName}</td>
+                        <td>{categoryName[expense.categoryId]}</td>
+                        <td>{expense.paidAmount}</td>
+                        <td>
+                            <div className='actions-container'>
+                                <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
+                                {/* <DeleteButton onClick={displayDialog} setExpenses={setExpenses} expenseId={expense.id} hasConfirmedDelete={confirmedDelete} /> */}
+                                <DeleteButton onClick={() => displayDialog(expense.id)} />
+                            </div>
+                        </td>
+                    </tr>
+                    : noExpenseSearched
+            )
+
+            totalSpent += Number(expense.paidAmount);
+        }
     }
+
+
 
     return (
         <div className='page-content'>
@@ -92,8 +150,8 @@ const Expenses = () => {
                 </div>
 
                 {/* search bar */}
-                <div>
-                    <input style={{ width: "80%", padding: "0.6rem", borderRadius: "10px" }} type="search" placeholder='Search expense name' />
+                <div className="search-expense-container">
+                    <input type="search" onChange={(e) => setSearchExpense(e.target.value)} placeholder='Search expense name' />
                 </div>
                 {/* total transactions and create expense */}
                 <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
@@ -103,7 +161,7 @@ const Expenses = () => {
                             Transactions:
                         </span>
                         <span>
-                            ({expenses.length})
+                            ({filteredExpenses.length})
                         </span>
                     </div>
                     {/* create expense button */}
@@ -139,6 +197,24 @@ const Expenses = () => {
                     </tfoot>
 
                 </table>
+
+                {showDialog && (
+                    <DialogPrompt
+                        hasCancelled={handleCancel}
+                        hasConfirmed={handleConfirmDelete}
+                        title={'Delete Record'}
+                        content={
+                            <>
+                                <span>
+                                    Are you sure to delete this record?
+                                </span>
+                                <span>
+                                    This action cannot be undone.
+                                </span>
+                            </>
+                        }
+                        confirmedDeleteText={'Delete'} />
+                )}
 
             </main>
         </div>

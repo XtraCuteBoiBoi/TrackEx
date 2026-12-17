@@ -1,9 +1,10 @@
 import SideBarNavButton from "./SideBarNavButton";
 import image from "../assets/logo.png"
 import './SideBar.css'
-import { NavLink, useParams } from "react-router";
+import { NavLink } from "react-router";
 
 const SideBar = () => {
+
     return (
         <aside className='sidebar-container'>
             {/* logo */}
@@ -18,6 +19,7 @@ const SideBar = () => {
                 </NavLink>
                 {/* my expense page */}
                 <NavLink to={`/expenses`}>
+                    {/* <NavLink to={`/expenses`}> */}
                     <SideBarNavButton title={'My Expenses'} />
                 </NavLink>
                 {/* saved template page */}

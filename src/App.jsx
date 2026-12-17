@@ -42,7 +42,7 @@ function App() {
         <Route path="/add-expense" element={<AddExpense userBadges={userBadges} userId={userId} />} />
         <Route path="/edit-expense/:id" element={<UpdateExpense userId={userId} />} />
         <Route path="/saved-templates" element={<SavedTemplates />} />
-        <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate />} />
+        <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate userId={userId} />} />
         <Route path="/badges" element={<Badges userId={userId} />} />
         {/* <Route path="/*" element={<NotFound />} /> */}
       </Routes>
