@@ -37,9 +37,7 @@ const Badges = () => {
             }
         };
         loadUserBadge();
-    }, []);
-
-    let ownedBadges = [];
+    }, [userBadges]);
 
 
     let divContainer = [];

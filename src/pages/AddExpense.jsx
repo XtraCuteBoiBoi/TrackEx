@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
@@ -7,8 +7,9 @@ import ResetButton from "../components/ResetButton"
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import toast from 'react-hot-toast';
 
-const AddExpense = ({ userBadges, userId }) => {
+const AddExpense = ({ userId }) => {
     const navigate = useNavigate();
+    const [userBadges, setUserBadges] = useState([])
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(false)
     const [expense, setExpense] = useState({
@@ -18,6 +19,21 @@ const AddExpense = ({ userBadges, userId }) => {
         purchasedDate: "",
         userId: userId
     });
+
+    // load user badges
+    useEffect(() => {
+        const loadUserBadges = async () => {
+            try {
+                const res = await fetch('http://localhost:5050/userBadges');
+                if (!res.ok) throw new Error('Failed to fetch user badges');
+                const data = await res.json();
+                setUserBadges(data)
+            } catch (e) {
+                console.error('Error fetching user badges:', e)
+            }
+        };
+        loadUserBadges()
+    }, [])
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
@@ -36,6 +52,14 @@ const AddExpense = ({ userBadges, userId }) => {
             ...prev,
             [name]: value
         }));
+    }
+
+    async function insertUserBadges(apiUrl, payload) {
+        return fetch(apiUrl, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
     }
 
     // save and add expense after pressing "Add Expense" button
@@ -59,48 +83,80 @@ const AddExpense = ({ userBadges, userId }) => {
         const timeStamp = new Date().toISOString()
 
         // convert to string
-        const expensePayload = {
+        let payload = {
             ...expense,
-            paidAmount: String(paidAmount),
+            paidAmount: String(amountPaid),
             createdAt: timeStamp,
             lastModified: timeStamp
         };
 
-        const savedTemplatePayload = {
-            templateName: expenseName,
-            defaultAmount: paidAmount,
-            categoryId: categoryId,
-            userId: "40H5LOCVJI0",
-            createdAt: timeStamp,
-            lastModified: timeStamp,
-        };
-
         const hostUrl = 'http://localhost:5050'
+        const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
+        const userBadgesUrl = `${hostUrl}/userBadges`;
 
         // add expense
         try {
-            const res = await fetch(`${hostUrl}/expenses`, {
-                method: 'POST',
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(expensePayload)
-            });
-
-            if (!res.ok) return alert("Failed to add an expense!");
+            // const res = await fetch(`${hostUrl}/expenses`, {
+            //     method: 'POST',
+            //     headers: { "Content-Type": "application/json" },
+            //     body: JSON.stringify(payload)
+            // });
+            const res = await insertUserBadges(`${hostUrl}/expenses`, payload)
+            if (!res.ok) throw new Error("Failed to add an expense!");
             toast.success('Added expense successfully!')
         } catch (e) {
             console.error('Error adding an expense:', e);
             toast.error("Unable to add an expense");
         }
 
-        // if saved as template is checked, save expense details as saved tempaltes
+        // if saved as template is checked, save expense details as saved template
         if (isChecked) {
+
+            // check if user's badges is matched with the pre-defined badge id (Lazy Human, Saved an expense as Quick Add Template)
+            let foundLazyHumanBadge = userBadges.find(badge => badge.badgeId === '3b9Ws2fKg8E')
+            payload = {
+                badgeId: "3b9Ws2fKg8E",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
+
+            // Lazy Human badge not unlocked yet
+            if (!foundLazyHumanBadge) {
+                try {
+                    // const lazyHumanBadgeRes = await fetch(userBadgesUrl, {
+                    //     method: 'POST',
+                    //     headers: { "Content-Type": "application/json" },
+                    //     body: JSON.stringify(payload)
+                    // });
+                    const lazyHumanBadgeRes = await insertUserBadges(userBadgesUrl, payload)
+                    if (!lazyHumanBadgeRes.ok) throw new Error('Failed to add badge!')
+                    const updatedLazyHumanBadge = await lazyHumanBadgeRes.json();
+
+                    setUserBadges(currentBadges => [...currentBadges, updatedLazyHumanBadge])
+                    BadgeUnlockedToast('Achievement Unlocked!', "Lazy Human")
+                } catch (e) {
+                    console.error("Badge creation error:", e);
+                    toast.error("Expense added, but achievement could not be unlocked.");
+                }
+            }
+
+            payload = {
+                templateName: expenseName,
+                defaultAmount: (amountPaid).toFixed(2),
+                categoryId: categoryId,
+                userId: "40H5LOCVJI0",
+                createdAt: timeStamp,
+                lastModified: timeStamp,
+            };
+
             try {
-                const res = await fetch(`${hostUrl}/savedTemplates`, {
-                    method: 'POST',
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(savedTemplatePayload)
-                });
-                if (!res.ok) return toast.error("Failed to add a Saved Template!");
+                // const res = await fetch(savedTemplatesUrl, {
+                //     method: 'POST',
+                //     headers: { "Content-Type": "application/json" },
+                //     body: JSON.stringify(payload)
+                // });
+                const res = await insertUserBadges(savedTemplatesUrl, payload)
+                if (!res.ok) throw new Error("Failed to add a Saved Template!");
                 toast.success('Added expense as Saved Template!')
             } catch (e) {
                 console.error('Error adding a Saved Template:', e)
@@ -108,31 +164,59 @@ const AddExpense = ({ userBadges, userId }) => {
             }
         }
 
-        // check if user's badges is matched with the pre-defined badge id (First Recorder)
-        let foundBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
-        const badgeJSONData = {
-            badgeId: "DA4gEvdhS1g",
-            userId: userId,
-            earnedAt: timeStamp,
-        };
+        // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
+        let foundFirstRecorderBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
 
-        // badge not unlocked yet
-        if (!foundBadge) {
+        // First Recorder badge not unlocked yet
+        if (!foundFirstRecorderBadge) {
+            payload = {
+                badgeId: "DA4gEvdhS1g",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
             try {
-                const badgeRes = await fetch(`${hostUrl}/userBadges`, {
-                    method: 'POST',
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(badgeJSONData)
-                });
-                if (!badgeRes.ok) return toast.error('Failed to add badge!')
+                // const firstRecorderBadgeRes = await fetch(userBadgesUrl, {
+                //     method: 'POST',
+                //     headers: { "Content-Type": "application/json" },
+                //     body: JSON.stringify(payload)
+                // });
+                const firstRecorderBadgeRes = await insertUserBadges(userBadgesUrl, payload)
+                if (!firstRecorderBadgeRes.ok) throw new Error('Failed to add badge!')
+                const updatedFirstRecorderBadge = firstRecorderBadgeRes.json();
+
+                setUserBadges(currentBadges => [...currentBadges, updatedFirstRecorderBadge])
                 BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
             } catch (e) {
                 console.error("Badge creation error:", e);
                 toast.error("Expense added, but achievement could not be unlocked.");
             }
         }
+
+        // check if user badge has achieved "Achievement Collector, Unlocked 3 achievements"
+        let foundAchievementCollectorBadge = userBadges.find(badge => badge.badge === 'sq06s6fEJPg');
+
+        if (!foundAchievementCollectorBadge) {
+            payload = {
+                badgeId: "sq06s6fEJPg",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
+            try {
+                const achievementCollectorBadgeRes = await insertUserBadges(userBadges, payload)
+                if (!achievementCollectorBadgeRes.ok) throw new Error('Failed to add badge!')
+                const updatedAchievementCollectorBadge = await achievementCollectorBadgeRes.json();
+
+                setUserBadges(currentBadges => [...currentBadges, updatedAchievementCollectorBadge]);
+                BadgeUnlockedToast('Achievement Unlocked!', "Achievement Collector")
+            } catch (e) {
+
+            }
+        }
+
         navigate("/expenses")
     }
+
+
 
     // populate data after clicking from saved template sidebar
     function populateDataFromSavedTemplate(template) {
@@ -142,10 +226,8 @@ const AddExpense = ({ userBadges, userId }) => {
             categoryId: template.categoryId,
             paidAmount: template.defaultAmount
         }));
-
         setHasData(true)
     }
-
     const asterickElement = <span>*</span>
 
     return (

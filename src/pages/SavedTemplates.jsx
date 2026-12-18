@@ -102,12 +102,19 @@ const SavedTemplates = () => {
         }
     }
 
+    if (rowContainer.length > 0) {
+        divContainer.push(
+            <div className="saved-template-content-container" key="last-row">
+                {rowContainer}
+            </div>
+        );
+    }
+
     // sorting
     const handleSort = (e) => {
         // get option element's value
         let sortedOrder = e.target.value;
         let sortedSavedTemplates = [...savedTemplates]
-        console.log(sortedSavedTemplates)
 
         switch (sortedOrder) {
             // A-Z

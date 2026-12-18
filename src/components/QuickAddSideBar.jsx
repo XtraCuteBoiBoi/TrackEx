@@ -26,6 +26,7 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
         loadSavedTemplates();
     }, [])
 
+
     // map category from id to value
     let categoryName = {
         'WdsZGXF95Ik': 'Food & Drinks',
@@ -58,8 +59,6 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
             setHasAchievedBadge(true);
             return;
         }
-        console.log('fast hand', badges)
-        console.log('has', hasAchievedBadge)
 
         // check if the user has achieved the badge using badge ID
         let foundBadge = badges.find((badge) => badge.badgeId === '2sTL2IjQH3E')

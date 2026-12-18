@@ -166,14 +166,54 @@
       "id": "6T4pxYYSMnQ"
     },
     {
-      "expenseName": "trying out",
-      "categoryId": "zovhu_x7Vmk",
-      "paidAmount": "8.10",
+      "expenseName": "Grabtry",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
       "purchasedDate": "2026-12-18",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-17T17:37:58.303Z",
-      "lastModified": "2026-12-17T17:37:58.303Z",
-      "id": "GILTnfRL8aQ"
+      "createdAt": "2026-12-18T07:38:34.495Z",
+      "lastModified": "2026-12-18T07:38:34.495Z",
+      "id": "WHMOUDFsltI"
+    },
+    {
+      "expenseName": "wososaa",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:40:13.681Z",
+      "lastModified": "2026-12-18T07:40:13.681Z",
+      "id": "uNidfRypue0"
+    },
+    {
+      "expenseName": "Grab2222",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:40:31.387Z",
+      "lastModified": "2026-12-18T07:40:31.387Z",
+      "id": "0c2DBueSIJ8"
+    },
+    {
+      "expenseName": "Grabnice",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:40:46.589Z",
+      "lastModified": "2026-12-18T07:40:46.589Z",
+      "id": "sxa_fS3BRpA"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:41:36.909Z",
+      "lastModified": "2026-12-18T07:41:36.909Z",
+      "id": "jO-sVowXODM"
     }
   ],
   "expenseCategories": [
@@ -355,6 +395,150 @@
       "createdAt": "2026-12-17T17:37:58.303Z",
       "lastModified": "2026-12-17T17:37:58.303Z",
       "id": "Nx8O91K75vU"
+    },
+    {
+      "templateName": "wosboi",
+      "defaultAmount": "12",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:05:06.184Z",
+      "lastModified": "2026-12-18T06:05:06.184Z",
+      "id": "u1Moi1YR5mg"
+    },
+    {
+      "templateName": "adadada2",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:24:59.272Z",
+      "lastModified": "2026-12-18T06:24:59.272Z",
+      "id": "jDfK8ME6k2g"
+    },
+    {
+      "templateName": "try1moretime",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:28:47.161Z",
+      "lastModified": "2026-12-18T06:28:47.161Z",
+      "id": "e_4XddEuCDU"
+    },
+    {
+      "templateName": "awows",
+      "defaultAmount": "8.10",
+      "categoryId": "zovhu_x7Vmk",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:29:32.184Z",
+      "lastModified": "2026-12-18T06:29:32.184Z",
+      "id": "jIxQDVDzZZg"
+    },
+    {
+      "templateName": "22",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:35:18.362Z",
+      "lastModified": "2026-12-18T06:35:18.362Z",
+      "id": "05LKH8fahTo"
+    },
+    {
+      "templateName": "1211",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:45:36.208Z",
+      "lastModified": "2026-12-18T06:45:36.208Z",
+      "id": "2AWU_T24_FA"
+    },
+    {
+      "templateName": "Grab121331",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:46:01.304Z",
+      "lastModified": "2026-12-18T06:46:01.304Z",
+      "id": "n7FBo5_65uw"
+    },
+    {
+      "templateName": "Grab11ass22",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:47:41.379Z",
+      "lastModified": "2026-12-18T06:47:41.379Z",
+      "id": "7wj5NmijM8c"
+    },
+    {
+      "templateName": "Savedt emplate",
+      "defaultAmount": "8.90",
+      "categoryId": "WdsZGXF95Ik",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:58:42.400Z",
+      "lastModified": "2026-12-18T06:58:42.400Z",
+      "id": "vZTrXFNjOd8"
+    },
+    {
+      "templateName": "Grabasasas",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:58:55.134Z",
+      "lastModified": "2026-12-18T06:58:55.134Z",
+      "id": "NDFdbP4evp0"
+    },
+    {
+      "templateName": "Grab222",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T06:59:21.018Z",
+      "lastModified": "2026-12-18T06:59:21.018Z",
+      "id": "7VhWhVUCjFA"
+    },
+    {
+      "templateName": "Grab",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:01:09.547Z",
+      "lastModified": "2026-12-18T07:01:09.547Z",
+      "id": "7Cc5aQJmixg"
+    },
+    {
+      "templateName": "Grab",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:01:24.392Z",
+      "lastModified": "2026-12-18T07:01:24.392Z",
+      "id": "a_JTT7cfl30"
+    },
+    {
+      "templateName": "Grabtry",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:38:34.495Z",
+      "lastModified": "2026-12-18T07:38:34.495Z",
+      "id": "QixWiXnMWkw"
+    },
+    {
+      "templateName": "wososaa",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:40:13.681Z",
+      "lastModified": "2026-12-18T07:40:13.681Z",
+      "id": "icE_6Aa1odQ"
+    },
+    {
+      "templateName": "Grab2222",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:40:31.387Z",
+      "lastModified": "2026-12-18T07:40:31.387Z",
+      "id": "Vc50PDWVCxo"
     }
   ],
   "badges": [
@@ -391,22 +575,22 @@
   ],
   "userBadges": [
     {
-      "badgeId": "mRyMhJr0Jc",
+      "badgeId": "2sTL2IjQH3E",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-13T00:00:00Z",
-      "id": "8lUqqujct2z"
+      "earnedAt": "2026-12-18T07:32:27.159Z",
+      "id": "nAi2VhjBdgM"
     },
     {
       "badgeId": "DA4gEvdhS1g",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-17T17:37:58.303Z",
-      "id": "VkhHuacA5Jk"
+      "earnedAt": "2026-12-18T07:32:36.765Z",
+      "id": "Rjv3crPsXlM"
     },
     {
-      "badgeId": "2sTL2IjQH3E",
+      "badgeId": "3b9Ws2fKg8E",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-17T18:39:14.633Z",
-      "id": "UGgSOwq6To4"
+      "earnedAt": "2026-12-18T07:40:13.681Z",
+      "id": "UQ_k1Y7drMI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
