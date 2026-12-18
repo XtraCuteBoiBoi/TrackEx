@@ -41,7 +41,15 @@
     button {
         padding: 0.2rem 0.5rem;
         font-size: 0.7rem;
+        white-space: nowrap;
     }
+}
+
+.category-btn {
+    display: flex;
+    justify-content: left;
+    min-width: 100px;
+    background-color: pink;
 }
 
 .saved-template-heading {

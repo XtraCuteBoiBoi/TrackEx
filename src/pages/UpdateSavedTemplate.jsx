@@ -58,11 +58,11 @@ const UpdateSavedTemplate = ({ userId }) => {
             }
         };
         loadExpenseCategories()
-    }, [])
+    }, [expenseCategories])
 
     // create a dynamic dropdown menu and display months using sortedDescBudget
-    let dropDownMenu = expenseCategories.map((budget) => {
-        return (<option key={budget.id} value={budget.budgetMonth}>{months[budget.budgetMonth]}</option>)
+    let dropDownMenu = expenseCategories.map((category) => {
+        return (<option key={category.id} value={category.id}>{category.categoryName}</option>)
     })
 
     // display confirmation prompt
@@ -225,7 +225,10 @@ const UpdateSavedTemplate = ({ userId }) => {
                                     </label>
                                     <select name="categoryId" id="categoryId" value={savedTemplate.categoryId} onChange={handleChange} required>
                                         <option value="">Select Category</option>
-                                        <option value="WdsZGXF95Ik">Food & Drinks</option>
+                                        {dropDownMenu}
+                                        <option value="create-category">Create Category</option>
+
+                                        {/* <option value="WdsZGXF95Ik">Food & Drinks</option>
                                         <option value="qFj3F7Q9jZU">Transport</option>
                                         <option value="Vv8g2kzJ2pE">Education</option>
                                         <option value="oJzt0HCM-tc">Shopping</option>
@@ -233,10 +236,9 @@ const UpdateSavedTemplate = ({ userId }) => {
                                         <option value="zovhu_x7Vmk">Groceries</option>
                                         <option value="sAQ0SSbPhO0">Medical</option>
                                         <option value="jjZ-7gl2QsE">Gifts</option>
-                                        {/* dynamically Add value and dropdown menu option */}
                                         <option value="MTW1u4nhgiw">Dating</option>
-                                        <option value="tlLG8-mNjKk">Gaming</option>
-                                        <option value="create-category">Create Category</option>
+                                        <option value="tlLG8-mNjKk">Gaming</option> */}
+
                                     </select>
                                 </div>
                                 <div className='individual-label-input-container'>

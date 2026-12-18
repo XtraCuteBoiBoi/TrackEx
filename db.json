@@ -202,6 +202,24 @@
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
       "id": "YzcbY45gmOM"
+    },
+    {
+      "categoryName": "dadad",
+      "isPredefined": false,
+      "userId": "40H5LOCVJI0",
+      "id": "xujP9ObYdA4"
+    },
+    {
+      "categoryName": "lol",
+      "isPredefined": false,
+      "userId": "40H5LOCVJI0",
+      "id": "y3gR1I_2uUk"
+    },
+    {
+      "categoryName": "adad",
+      "isPredefined": false,
+      "userId": "40H5LOCVJI0",
+      "id": "cIVCAZLs3HM"
     }
   ],
   "savedTemplates": [
@@ -235,10 +253,10 @@
     {
       "templateName": "Standard Movie",
       "defaultAmount": "16.00",
-      "categoryId": "qp1OqH79I58",
+      "categoryId": "cIVCAZLs3HM",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
-      "lastModified": "2026-12-18T16:50:10.757Z",
+      "lastModified": "2026-12-18T18:51:26.559Z",
       "id": "DKPV4g3MJik"
     },
     {
