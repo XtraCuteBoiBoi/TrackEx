@@ -193,7 +193,7 @@ const AddExpense = ({ userId }) => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton navPage={'/expenses'} />
+                        <BackButton hasData={hasData} navPage={'/expenses'} />
                         <PageHeading heading='Add Expense' />
                     </div>
                     <div className="header-container">
@@ -283,7 +283,12 @@ const AddExpense = ({ userId }) => {
                         <input type="text" value={userId} hidden readOnly />
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
-                            <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} userId={userId} />
+                            <ResetButton
+                                expense={setExpense}
+                                isChecked={setIsChecked}
+                                hasData={setHasData}
+                                userId={userId}
+                                isSavedTemplate={false} />
                             <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
                         </div>
 

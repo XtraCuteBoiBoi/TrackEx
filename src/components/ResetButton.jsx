@@ -1,37 +1,42 @@
 import toast from "react-hot-toast";
 
-const ResetButton = ({ expense, isChecked, hasData, userId, isSavedTemplate }) => {
+const ResetButton = ({ expense, isChecked = null, hasData, userId, isSavedTemplate = false, originalData = null }) => {
     // reset all inputs after clicking reset button
     const handleReset = () => {
         let resetList = {};
-        isSavedTemplate ?
-            resetList = {
-                templateName: "",
-                categoryId: "",
-                defaultAmount: 0,
-                userId: userId
-            }
-            :
-            resetList = {
-                expenseName: "",
-                categoryId: "",
-                paidAmount: 0,
-                purchasedDate: "",
-                userId: userId
-            }
+        if (!originalData) {
+            isSavedTemplate ?
+                resetList = {
+                    templateName: "",
+                    categoryId: "",
+                    defaultAmount: 0,
+                    userId: userId
+                }
+                :
+                resetList = {
+                    expenseName: "",
+                    categoryId: "",
+                    paidAmount: 0,
+                    purchasedDate: "",
+                    userId: userId
+                }
+        } else {
+            resetList = { ...originalData }
+        }
 
-
-        // update expense state variable with the resetExpense variable
-        expense(resetExpense);
-        // change checkbox to false = unticked
-        isChecked(false);
+        // update state variable
+        expense(resetList);
+        // if isChecked is provided with function and not null, change checkbox to false = unticked
+        if (isChecked) {
+            isChecked(false);
+        }
         // reset hasData so that there is no prompt/alert prompting when there is no data in the inputs
         hasData(false);
         toast('Expense reset successfully.', { icon: '🔄' })
     }
 
     return (
-        <button className='reset-btn' onClick={() => handleReset()}>Reset</button>
+        <button className='reset-btn' onClick={handleReset} type="button">Reset</button>
     )
 }
 export default ResetButton;

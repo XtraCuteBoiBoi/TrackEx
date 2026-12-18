@@ -7,7 +7,7 @@ import ResetButton from "../components/ResetButton"
 import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
-import PopulateDataFromSavedTemplate from '../components/populateDataFromSavedTemplate';
+import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
 
 
 const UpdateExpense = ({ userId }) => {
@@ -16,6 +16,7 @@ const UpdateExpense = ({ userId }) => {
     const [userBadges, setUserBadges] = useState([])
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(true)
+    const [originalExpense, setOriginalExpense] = useState([])
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -36,6 +37,7 @@ const UpdateExpense = ({ userId }) => {
                 if (!res.ok) throw new Error('Failed to fetch expense');
                 const data = await res.json();
                 setExpense(data)
+                setOriginalExpense(data)
             } catch (e) {
                 console.error("Error fetching expense:", e);
             }
@@ -57,6 +59,13 @@ const UpdateExpense = ({ userId }) => {
         };
         loadUserBadges()
     }, [])
+
+
+
+    // create a dynamic dropdown menu and display months using sortedDescBudget
+    // let dropDownMenu = sortedDescBudget.map((budget) => {
+    //     return (<option key={budget.id} value={budget.budgetMonth}>{months[budget.budgetMonth]}</option>)
+    // })
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
@@ -92,7 +101,7 @@ const UpdateExpense = ({ userId }) => {
 
         if (!expenseName.trim() || !categoryId || !purchasedDate || !paidAmount) return toast.error('Please fill in all fields!')
 
-        if (expenseName.length > 50) return toast.error("Too many characters for a template name. Please shorten it.")
+        if (expenseName.length > 50) return toast.error("Too many characters for an expense name. Please shorten it.")
         if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
         if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
 
@@ -191,7 +200,7 @@ const UpdateExpense = ({ userId }) => {
                     <div className='main-content-header-backbtn'>
                         {/* https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/ */}
                         {/* "-1" to go previous page dynamic based web history */}
-                        <BackButton navPage={-1} />
+                        <BackButton hasData={hasData} navPage={-1} />
                         <PageHeading heading='Update Expense' />
                     </div>
                     <div className="header-container">
@@ -281,7 +290,12 @@ const UpdateExpense = ({ userId }) => {
                         <input type="text" value={userId} hidden readOnly />
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
-                            <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} userId={userId} />
+                            <ResetButton
+                                expense={setExpense}
+                                isChecked={setIsChecked}
+                                hasData={setHasData}
+                                userId={userId}
+                                originalData={originalExpense} />
                             <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Update Expense</button>
                         </div>
 

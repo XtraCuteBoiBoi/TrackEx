@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import './QuickAddSideBar.css'
 import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
+import DialogPrompt from './DialogPrompt';
 
 
 const QuickAddSideBar = ({
@@ -10,12 +11,13 @@ const QuickAddSideBar = ({
     hasExpenseData,
     userBadges = [],
     userId,
-    setUserBadges,
-    checkAchievementCollectorBadge,
+    setUserBadges = null,
+    checkAchievementCollectorBadge = null,
     enableAchievements = true
 }) => {
     const [templates, setTemplates] = useState([]);
     const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
+    const [showDialog, setShowDialog] = useState(false);
     const navigate = useNavigate();
 
 
@@ -49,7 +51,7 @@ const QuickAddSideBar = ({
         'tlLG8-mNjKk': 'Gaming',
     };
 
-    // child (QuickAddSideBar) to parent (AddExpense)
+    // E.g. child (QuickAddSideBar) to parent (AddExpense)
     // guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
     const handleQuickAdd = async (id) => {
         // find if the id is 
@@ -102,68 +104,95 @@ const QuickAddSideBar = ({
         }
     }
 
-    // show alert before exiting if there is data in the inputs
-    const alertBeforeExiting = () => {
+    // display confirmation prompt
+    const displayDialog = () => {
         if (!hasExpenseData) return navigate('/saved-templates')
+        setShowDialog(true);
+    }
 
-        const confirmExit = window.confirm("By clicking this button, all your current records will be gone. Are you sure to navigate to expenses page?")
-        if (!confirmExit) return;
-        navigate('/saved-templates')
+    // cancel button in confirmation prompt
+    const handleCancel = () => setShowDialog(false);
+
+    // confirm button in confirmation prompt
+    const handleConfirmGoBack = () => {
+        navigate('/saved-templates');
+        toast.success('There was no changes being made.')
     }
 
     return (
-        // sidebar
-        <aside className='quick-add-sidebar-container'>
-            {/* heading + manage button */}
-            <div className='quick-add-heading-container'>
-                <div>
-                    <span>
-                        Quick Add
-                    </span>
-                </div>
-                <div>
-                    <button onClick={alertBeforeExiting}>
-                        Manage
-                    </button>
-                </div>
-            </div>
-
-            {/* quick add templates content */}
-            <div className='quick-add-content-container'>
-
-                {templates.map((template) => (
-                    <div className='quick-add-individual-container' key={template.id}>
-                        {/* template name */}
-                        <div className='quick-add-template-name-container'>
-                            <span>
-                                {template.templateName}
-                            </span>
-                        </div>
-                        {/* category */}
-                        <div>
-                            <span className='quick-add-category-container'>
-                                {categoryName[template.categoryId]}
-                            </span>
-                        </div>
-                        {/* price + quick add button */}
-                        <div className='price-quick-add-button-container'>
-                            <span>
-                                ${template.defaultAmount}
-                            </span>
-                            <button onClick={() => handleQuickAdd(template.id)}>
-                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <g id="Complete"><g data-name="add" id="add-2"><g>
-                                        <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="12" x2="12" y1="19" y2="5" />
-                                        <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="5" x2="19" y1="12" y2="12" />
-                                    </g></g></g>
-                                </svg>
-                            </button>
-                        </div>
+        <>
+            {/* sidebar */}
+            <aside className='quick-add-sidebar-container'>
+                {/* heading + manage button */}
+                <div className='quick-add-heading-container'>
+                    <div>
+                        <span>
+                            Quick Add
+                        </span>
                     </div>
-                ))};
+                    <div>
+                        <button onClick={displayDialog}>
+                            Manage
+                        </button>
+                    </div>
+                </div>
 
-            </div>
-        </aside>
+                {/* quick add templates content */}
+                <div className='quick-add-content-container'>
+
+                    {templates.map((template) => (
+                        <div className='quick-add-individual-container' key={template.id}>
+                            {/* template name */}
+                            <div className='quick-add-template-name-container'>
+                                <span>
+                                    {template.templateName}
+                                </span>
+                            </div>
+                            {/* category */}
+                            <div>
+                                <span className='quick-add-category-container'>
+                                    {categoryName[template.categoryId]}
+                                </span>
+                            </div>
+                            {/* price + quick add button */}
+                            <div className='price-quick-add-button-container'>
+                                <span>
+                                    ${template.defaultAmount}
+                                </span>
+                                <button onClick={() => handleQuickAdd(template.id)}>
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="Complete"><g data-name="add" id="add-2"><g>
+                                            <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="12" x2="12" y1="19" y2="5" />
+                                            <line fill="none" stroke="#000000" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" x1="5" x2="19" y1="12" y2="12" />
+                                        </g></g></g>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    ))};
+
+                </div>
+            </aside>
+
+            {showDialog &&
+                <DialogPrompt
+                    hasCancelled={handleCancel}
+                    hasConfirmed={handleConfirmGoBack}
+                    title={'Leave Without Saving?'}
+                    content={
+                        <>
+                            <span>
+                                Changes you made will not be saved.
+                            </span>
+                            <span>
+                                Are you sure you want to leave?
+                            </span>
+                        </>
+                    }
+                    confirmedText={'Leave'} />
+            }
+        </>
+
     );
 };
 

@@ -193,7 +193,7 @@ const Dashboard = () => {
     }
 
     // find budgetLimit that has the same month and year
-    let budgetLimit = updatedBudgetLimit || Number(budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear)?.budgetLimit || 0);
+    let budgetLimit = Number(budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear)?.budgetLimit || 0);
 
     // display confirmation prompt
     const displayDialog = () => {
@@ -203,6 +203,7 @@ const Dashboard = () => {
     // cancel button in confirmation prompt
     const handleCancel = () => {
         setShowDialog(false)
+        setBudgetLimitInput('');
     };
 
     // delete button in confirmaiton prompt
@@ -214,10 +215,7 @@ const Dashboard = () => {
     const handleSetBudget = async () => {
         try {
             const budgetId = budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear).id
-            if (!budgetId) {
-                toast.error('Budget not found');
-                return;
-            }
+            if (!budgetId) return toast.error('Budget not found');
 
             const budgetLimitJSONData = {
                 budgetLimit: budgetLimitInput,
@@ -234,8 +232,11 @@ const Dashboard = () => {
             if (!res.ok) throw new Error('Failed to update budget limit');
 
             const data = await res.json();
+
+            // update budgets if found same budget ID, else keep the orignal budget
+            setBudgets(budgets.map((budget) => budget.id === data.id ? data : budget));
             setUpdatedBudgetLimit(Number(data.budgetLimit))
-            setShowDialog(false)
+            setShowDialog(false);
 
             toast.success('Updated budget limit successfully!')
         } catch (e) {
@@ -419,7 +420,7 @@ const Dashboard = () => {
                         content={
                             <>
                                 <input
-                                    className='set-budget-input'
+                                    className='confirmation-prompt-input'
                                     type="number"
                                     value={budgetLimitInput || budgetLimit.toFixed(2)}
                                     onChange={(e) => setBudgetLimitInput(e.target.value)}

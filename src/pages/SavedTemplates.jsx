@@ -5,10 +5,14 @@ import EditButton from '../components/EditButton'
 import DeleteButton from '../components/DeleteButton'
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
+import DialogPrompt from "../components/DialogPrompt";
+import toast from "react-hot-toast";
 
 const SavedTemplates = () => {
     const [originalSavedTemplates, setOriginalSavedTemplates] = useState([]) // save original state of the list
     const [savedTemplates, setSavedTemplates] = useState([]); // store sorted list
+    const [showDialog, setShowDialog] = useState(false);
+    const [selectedSavedTemplate, setSelectedSavedTemplate] = useState(null)
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -25,6 +29,43 @@ const SavedTemplates = () => {
         };
         loadSavedTemplates();
     }, [])
+
+    // display confirmation prompt
+    const displayDialog = (savedTemplateId) => {
+        setShowDialog(true);
+        setSelectedSavedTemplate(savedTemplateId)
+    }
+
+    // cancel button in confirmation prompt
+    const handleCancel = () => {
+        setShowDialog(false)
+        setSelectedSavedTemplate(null)
+    };
+
+    // delete button in confirmaiton prompt
+    const handleConfirmDelete = () => {
+        handleDelete(selectedSavedTemplate)
+    }
+
+    // delete function
+    const handleDelete = async (id) => {
+        try {
+            const res = await fetch(`http://localhost:5050/savedTemplates/${id}`, {
+                method: "DELETE"
+            });
+            if (!res.ok) throw new Error('Failed to delete expense');
+            // keep expenses that does not meet the given ID using filter
+            setSavedTemplates((prev) => prev.filter((s) => s.id !== id));
+            toast.success('Deleted saved template successfully!')
+            navigate('/saved-templates')
+
+            setShowDialog(false)
+            setSelectedSavedTemplate(null)
+        } catch (e) {
+            console.error('Error deleting saved template:', e)
+            toast.error("Unable to delete the saved template.");
+        }
+    }
 
     // map category from id to value
     let categoryName = {
@@ -84,7 +125,7 @@ const SavedTemplates = () => {
                     {/* action buttons */}
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                         <EditButton onClick={() => navigate(`/edit-save-template/${template.id}`)} />
-                        <DeleteButton />
+                        <DeleteButton onClick={() => displayDialog(template.id)} />
                     </div>
                 </div>
             </div>
@@ -184,6 +225,24 @@ const SavedTemplates = () => {
                 <div className="saved-templates-wrapper">
                     {divContainer}
                 </div>
+
+                {showDialog &&
+                    <DialogPrompt
+                        hasCancelled={handleCancel}
+                        hasConfirmed={handleConfirmDelete}
+                        title={'Delete Saved Template'}
+                        content={
+                            <>
+                                <span>
+                                    Are you sure to delete this record?
+                                </span>
+                                <span>
+                                    This action cannot be undone.
+                                </span>
+                            </>
+                        }
+                        confirmedText={'Delete'} />
+                }
 
             </main>
         </div>

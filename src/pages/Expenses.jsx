@@ -67,8 +67,8 @@ const Expenses = () => {
             setShowDialog(false)
             setSelectedExpenseId(null)
         } catch (e) {
-            console.error('Error deleting expenses:', e)
-            toast.error("Unable to connect to the server. Please try again.");
+            console.error('Error deleting expense:', e)
+            toast.error("Unable to delete an expense.");
         }
     }
 

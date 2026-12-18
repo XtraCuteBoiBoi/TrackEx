@@ -1,5 +1,5 @@
 // populate data after clicking add button from saved template sidebar
-function PopulateDataFromSavedTemplate(template, setData, setHasData, name = expenseName, amount = paidAmount) {
+function PopulateDataFromSavedTemplate(template, setData, setHasData, name = 'expenseName', amount = 'paidAmount') {
     setData((prev) => ({
         ...prev,
         [name]: template.templateName,
