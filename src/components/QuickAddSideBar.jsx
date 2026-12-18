@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 
 
-const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId }) => {
+const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId, setEarnedBadges, checkAchievementCollectorBadge }) => {
     const [templates, setTemplates] = useState([]);
     const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
     const navigate = useNavigate();
@@ -51,11 +51,10 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
         quickAddTemplate(selectedTemplate)
 
         const res = await fetch('http://localhost:5050/userBadges');
+        if (!res.ok) throw new Error('Failed to fetch user badges.')
         const badges = await res.json();
 
-        if (badges.some(badge =>
-            badge.badgeId === '2sTL2IjQH3E' && badge.userId === userId
-        )) {
+        if (badges.some(badge => badge.badgeId === '2sTL2IjQH3E' && badge.userId === userId)) {
             setHasAchievedBadge(true);
             return;
         }
@@ -64,27 +63,27 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId 
         let foundBadge = badges.find((badge) => badge.badgeId === '2sTL2IjQH3E')
         if (foundBadge) return;
 
-
-
         const timeStamp = new Date().toISOString()
-        const badgeJSONData = {
-            badgeId: "2sTL2IjQH3E",
-            userId: userId,
-            earnedAt: timeStamp,
-        };
 
         if (!foundBadge && !hasAchievedBadge) {
-            console.log('triggered')
+            const badgeJSONData = {
+                badgeId: "2sTL2IjQH3E",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
             try {
                 const badgeRes = await fetch('http://localhost:5050/userBadges', {
                     method: 'POST',
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(badgeJSONData)
                 });
-                if (!badgeRes.ok) return toast.error('Failed to add badge!')
+                if (!badgeRes.ok) throw new Error('Failed to add badge!')
                 BadgeUnlockedToast('Achievement Unlocked!', "Fast Hand")
                 setHasAchievedBadge(true)
-
+                const data = await badgeRes.json();
+                const updatedBadges = [...userBadges, data];
+                setEarnedBadges(updatedBadges);
+                await checkAchievementCollectorBadge(updatedBadges);
             } catch (e) {
                 console.error("Quick Add Template error:", e);
                 toast.error("Quick Add error");

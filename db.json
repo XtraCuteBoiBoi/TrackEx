@@ -126,26 +126,6 @@
       "id": "0QklIrAK9NY"
     },
     {
-      "expenseName": "Avengers DoomsDay",
-      "categoryId": "qp1OqH79I58",
-      "paidAmount": "12.50",
-      "purchasedDate": "2026-12-17",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-17T12:49:52.015Z",
-      "lastModified": "2026-12-17T12:49:52.015Z",
-      "id": "42ojh--dMzg"
-    },
-    {
-      "expenseName": "Buy Chicken Breast NTUC",
-      "categoryId": "zovhu_x7Vmk",
-      "paidAmount": "8.10",
-      "purchasedDate": "2026-12-17",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-17T17:12:55.413Z",
-      "lastModified": "2026-12-17T17:12:55.413Z",
-      "id": "QohhPhyPkDY"
-    },
-    {
       "expenseName": "Buy Chicken Breast NTUC",
       "categoryId": "zovhu_x7Vmk",
       "paidAmount": "8.10",
@@ -166,44 +146,14 @@
       "id": "6T4pxYYSMnQ"
     },
     {
-      "expenseName": "Grabtry",
-      "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "55",
+      "expenseName": "test",
+      "categoryId": "zovhu_x7Vmk",
+      "paidAmount": "8.1",
       "purchasedDate": "2026-12-18",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T07:38:34.495Z",
-      "lastModified": "2026-12-18T07:38:34.495Z",
-      "id": "WHMOUDFsltI"
-    },
-    {
-      "expenseName": "wososaa",
-      "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "55",
-      "purchasedDate": "2026-12-18",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T07:40:13.681Z",
-      "lastModified": "2026-12-18T07:40:13.681Z",
-      "id": "uNidfRypue0"
-    },
-    {
-      "expenseName": "Grab2222",
-      "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "55",
-      "purchasedDate": "2026-12-18",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T07:40:31.387Z",
-      "lastModified": "2026-12-18T07:40:31.387Z",
-      "id": "0c2DBueSIJ8"
-    },
-    {
-      "expenseName": "Grabnice",
-      "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "55",
-      "purchasedDate": "2026-12-18",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T07:40:46.589Z",
-      "lastModified": "2026-12-18T07:40:46.589Z",
-      "id": "sxa_fS3BRpA"
+      "createdAt": "2026-12-18T08:02:12.315Z",
+      "lastModified": "2026-12-18T08:02:12.315Z",
+      "id": "Q_G094F1Q2A"
     },
     {
       "expenseName": "Grab",
@@ -211,9 +161,269 @@
       "paidAmount": "55",
       "purchasedDate": "2026-12-18",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T07:41:36.909Z",
-      "lastModified": "2026-12-18T07:41:36.909Z",
-      "id": "jO-sVowXODM"
+      "createdAt": "2026-12-18T08:02:23.855Z",
+      "lastModified": "2026-12-18T08:02:23.855Z",
+      "id": "L_iEBX-hssY"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:02:31.640Z",
+      "lastModified": "2026-12-18T08:02:31.640Z",
+      "id": "3CLCj0cUM9w"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:04:08.521Z",
+      "lastModified": "2026-12-18T08:04:08.521Z",
+      "id": "z0IEwcPItsg"
+    },
+    {
+      "expenseName": "222",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:04:34.582Z",
+      "lastModified": "2026-12-18T08:04:34.582Z",
+      "id": "FtneSGnXqLw"
+    },
+    {
+      "expenseName": "22",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:06:48.583Z",
+      "lastModified": "2026-12-18T08:06:48.583Z",
+      "id": "HxjqMBjXY6I"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:25.675Z",
+      "lastModified": "2026-12-18T08:07:25.675Z",
+      "id": "IRRKV_j5d7I"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:30.684Z",
+      "lastModified": "2026-12-18T08:07:30.684Z",
+      "id": "9Bnpr9dOuqk"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:31.426Z",
+      "lastModified": "2026-12-18T08:07:31.426Z",
+      "id": "bOa2Hoz0BGI"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:31.809Z",
+      "lastModified": "2026-12-18T08:07:31.809Z",
+      "id": "6Mpx73Jw_OE"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:31.971Z",
+      "lastModified": "2026-12-18T08:07:31.971Z",
+      "id": "w8pIPuQU9N4"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.328Z",
+      "lastModified": "2026-12-18T08:07:42.328Z",
+      "id": "CsgEtP73qb8"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.480Z",
+      "lastModified": "2026-12-18T08:07:42.480Z",
+      "id": "CzFwla1OrlI"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.617Z",
+      "lastModified": "2026-12-18T08:07:42.617Z",
+      "id": "dmVic0-BIt0"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.764Z",
+      "lastModified": "2026-12-18T08:07:42.764Z",
+      "id": "hzeWydYZeg8"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "Vv8g2kzJ2pE",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.913Z",
+      "lastModified": "2026-12-18T08:07:42.913Z",
+      "id": "lBZ--iKdBw8"
+    },
+    {
+      "expenseName": "ww",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:50.835Z",
+      "lastModified": "2026-12-18T08:07:50.835Z",
+      "id": "tdN0JhVYv0E"
+    },
+    {
+      "expenseName": "ww",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:51.498Z",
+      "lastModified": "2026-12-18T08:07:51.498Z",
+      "id": "c6AE4vpmvtE"
+    },
+    {
+      "expenseName": "ww",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:51.665Z",
+      "lastModified": "2026-12-18T08:07:51.665Z",
+      "id": "wquCs96fTvU"
+    },
+    {
+      "expenseName": "22",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:10:27.946Z",
+      "lastModified": "2026-12-18T08:10:27.946Z",
+      "id": "ScCZ0VaY2vA"
+    },
+    {
+      "expenseName": "22",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:12:39.628Z",
+      "lastModified": "2026-12-18T08:12:39.628Z",
+      "id": "1M_HDoz4rj8"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:27:27.511Z",
+      "lastModified": "2026-12-18T08:27:27.511Z",
+      "id": "-VY6pe036qA"
+    },
+    {
+      "expenseName": "adad",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:29:14.885Z",
+      "lastModified": "2026-12-18T08:29:14.885Z",
+      "id": "wXqBnNe2zA0"
+    },
+    {
+      "expenseName": "22",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:29:57.998Z",
+      "lastModified": "2026-12-18T08:29:57.998Z",
+      "id": "8FGICy9jhX0"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:51:54.888Z",
+      "lastModified": "2026-12-18T08:51:54.888Z",
+      "id": "eiDgf2m9IR8"
+    },
+    {
+      "expenseName": "22",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "22",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:57:29.975Z",
+      "lastModified": "2026-12-18T08:57:29.975Z",
+      "id": "fKpNJYvpXm4"
+    },
+    {
+      "expenseName": "Buy Chicken Breast NTUC",
+      "categoryId": "zovhu_x7Vmk",
+      "paidAmount": "8.1",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:57:44.288Z",
+      "lastModified": "2026-12-18T08:57:44.288Z",
+      "id": "gDkdmy8DL3w"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:58:10.488Z",
+      "lastModified": "2026-12-18T08:58:10.488Z",
+      "id": "7-7jzLLTkpc"
     }
   ],
   "expenseCategories": [
@@ -539,6 +749,222 @@
       "createdAt": "2026-12-18T07:40:31.387Z",
       "lastModified": "2026-12-18T07:40:31.387Z",
       "id": "Vc50PDWVCxo"
+    },
+    {
+      "templateName": "Buy Chicken Breast NTUC",
+      "defaultAmount": "22.00",
+      "categoryId": "zovhu_x7Vmk",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T07:59:29.794Z",
+      "lastModified": "2026-12-18T07:59:29.794Z",
+      "id": "2z9eFW6OINc"
+    },
+    {
+      "templateName": "Grab",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:02:31.640Z",
+      "lastModified": "2026-12-18T08:02:31.640Z",
+      "id": "UKvQX-bTL18"
+    },
+    {
+      "templateName": "Grab",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:04:08.521Z",
+      "lastModified": "2026-12-18T08:04:08.521Z",
+      "id": "HHnZL-EHaGY"
+    },
+    {
+      "templateName": "222",
+      "defaultAmount": "22.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:04:34.582Z",
+      "lastModified": "2026-12-18T08:04:34.582Z",
+      "id": "zj2IR_TchFU"
+    },
+    {
+      "templateName": "22",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:06:48.583Z",
+      "lastModified": "2026-12-18T08:06:48.583Z",
+      "id": "vMtWpDoe7XI"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:25.675Z",
+      "lastModified": "2026-12-18T08:07:25.675Z",
+      "id": "PrDQqNIjbXM"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:30.684Z",
+      "lastModified": "2026-12-18T08:07:30.684Z",
+      "id": "_PPRnu_Hz50"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:31.426Z",
+      "lastModified": "2026-12-18T08:07:31.426Z",
+      "id": "orUD8FC3GXo"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:31.809Z",
+      "lastModified": "2026-12-18T08:07:31.809Z",
+      "id": "Uj1m2wZeeao"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:31.971Z",
+      "lastModified": "2026-12-18T08:07:31.971Z",
+      "id": "xQQZAqRKTN0"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.328Z",
+      "lastModified": "2026-12-18T08:07:42.328Z",
+      "id": "2gUjH7D27Bw"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.480Z",
+      "lastModified": "2026-12-18T08:07:42.480Z",
+      "id": "y4rmK52xO54"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.617Z",
+      "lastModified": "2026-12-18T08:07:42.617Z",
+      "id": "s9VMZRncG0c"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.764Z",
+      "lastModified": "2026-12-18T08:07:42.764Z",
+      "id": "wJPSWOQIpbc"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "Vv8g2kzJ2pE",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:07:42.913Z",
+      "lastModified": "2026-12-18T08:07:42.913Z",
+      "id": "RW0T7frRUqo"
+    },
+    {
+      "templateName": "22",
+      "defaultAmount": "22.00",
+      "categoryId": "oJzt0HCM",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:10:05.470Z",
+      "lastModified": "2026-12-18T08:10:05.470Z",
+      "id": "San1TOu7RWc"
+    },
+    {
+      "templateName": "22",
+      "defaultAmount": "22.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:10:27.946Z",
+      "lastModified": "2026-12-18T08:10:27.946Z",
+      "id": "5qMk6lGumY8"
+    },
+    {
+      "templateName": "22",
+      "defaultAmount": "22.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:12:39.628Z",
+      "lastModified": "2026-12-18T08:12:39.628Z",
+      "id": "sWiKFLTmMXE"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:27:27.511Z",
+      "lastModified": "2026-12-18T08:27:27.511Z",
+      "id": "RZY17yM_vJ4"
+    },
+    {
+      "templateName": "adad",
+      "defaultAmount": "22.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:29:14.885Z",
+      "lastModified": "2026-12-18T08:29:14.885Z",
+      "id": "9k2y0XvSfTc"
+    },
+    {
+      "templateName": "22",
+      "defaultAmount": "22.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:29:57.998Z",
+      "lastModified": "2026-12-18T08:29:57.998Z",
+      "id": "lAcaVDrMC0U"
+    },
+    {
+      "templateName": "Grab",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:51:54.888Z",
+      "lastModified": "2026-12-18T08:51:54.888Z",
+      "id": "RWYCvdWgjIs"
+    },
+    {
+      "templateName": "Buy Chicken Breast NTUC",
+      "defaultAmount": "8.10",
+      "categoryId": "zovhu_x7Vmk",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:57:44.288Z",
+      "lastModified": "2026-12-18T08:57:44.288Z",
+      "id": "jv7ui_nIeM8"
+    },
+    {
+      "templateName": "Grab",
+      "defaultAmount": "55.00",
+      "categoryId": "qFj3F7Q9jZU",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T08:58:10.488Z",
+      "lastModified": "2026-12-18T08:58:10.488Z",
+      "id": "0PIxvqlEFWU"
     }
   ],
   "badges": [
@@ -577,20 +1003,26 @@
     {
       "badgeId": "2sTL2IjQH3E",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T07:32:27.159Z",
-      "id": "nAi2VhjBdgM"
+      "earnedAt": "2026-12-18T08:58:03.036Z",
+      "id": "q5TSY_BM_QQ"
     },
     {
       "badgeId": "DA4gEvdhS1g",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T07:32:36.765Z",
-      "id": "Rjv3crPsXlM"
+      "earnedAt": "2026-12-18T08:58:10.488Z",
+      "id": "01_KE784RI8"
     },
     {
       "badgeId": "3b9Ws2fKg8E",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T07:40:13.681Z",
-      "id": "UQ_k1Y7drMI"
+      "earnedAt": "2026-12-18T08:58:10.488Z",
+      "id": "jCa-WgeweQw"
+    },
+    {
+      "badgeId": "sq06s6fEJPg",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-18T08:58:10.596Z",
+      "id": "10YWX2xsEgo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

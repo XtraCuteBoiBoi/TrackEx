@@ -113,10 +113,10 @@ const Badges = () => {
 
                 <div className='badges-counter-container'>
                     <span>
-                        4
+                        {userBadges.length}
                     </span>
                     <span style={{ marginLeft: "3px" }}>
-                        / 6 Unlocked
+                        / {badges.length} Unlocked
                     </span>
                 </div>
 

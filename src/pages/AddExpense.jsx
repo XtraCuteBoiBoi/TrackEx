@@ -12,6 +12,7 @@ const AddExpense = ({ userId }) => {
     const [userBadges, setUserBadges] = useState([])
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(false)
+    const [earnedBadges, setEarnedBadges] = useState([])
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -28,6 +29,7 @@ const AddExpense = ({ userId }) => {
                 if (!res.ok) throw new Error('Failed to fetch user badges');
                 const data = await res.json();
                 setUserBadges(data)
+                setEarnedBadges(data)
             } catch (e) {
                 console.error('Error fetching user badges:', e)
             }
@@ -61,6 +63,36 @@ const AddExpense = ({ userId }) => {
             body: JSON.stringify(payload)
         });
     }
+
+    // achievement collector badge
+    const checkAchievementCollectorBadge = async (badges) => {
+        // check if user badge has achieved "Achievement Collector, Unlocked 3 achievements"
+        let foundAchievementCollectorBadge = userBadges.find(badge => badge.badgeId === 'sq06s6fEJPg');
+
+        if (foundAchievementCollectorBadge || badges.length < 3) return;
+        const timeStamp = new Date().toISOString()
+
+        // Achievement Collector badge not unlocked yet
+        if (!foundAchievementCollectorBadge && badges.length >= 3) {
+            const payload = {
+                badgeId: "sq06s6fEJPg",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
+
+            try {
+                const achievementCollectorBadgeRes = await insertUserBadges('http://localhost:5050/userBadges', payload)
+                if (!achievementCollectorBadgeRes.ok) throw new Error('Failed to add badge!')
+                const updatedAchievementCollectorBadge = await achievementCollectorBadgeRes.json();
+
+                setUserBadges(currentBadges => [...currentBadges, updatedAchievementCollectorBadge]);
+                BadgeUnlockedToast('Achievement Unlocked!', "Achievement Collector")
+            } catch (e) {
+                console.error("Badge creation error:", e);
+                toast.error("Expense added, but achievement could not be unlocked.");
+            }
+        }
+    };
 
     // save and add expense after pressing "Add Expense" button
     const handleFormSubmit = async (e) => {
@@ -96,11 +128,6 @@ const AddExpense = ({ userId }) => {
 
         // add expense
         try {
-            // const res = await fetch(`${hostUrl}/expenses`, {
-            //     method: 'POST',
-            //     headers: { "Content-Type": "application/json" },
-            //     body: JSON.stringify(payload)
-            // });
             const res = await insertUserBadges(`${hostUrl}/expenses`, payload)
             if (!res.ok) throw new Error("Failed to add an expense!");
             toast.success('Added expense successfully!')
@@ -109,9 +136,32 @@ const AddExpense = ({ userId }) => {
             toast.error("Unable to add an expense");
         }
 
+        // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
+        let foundFirstRecorderBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
+
+        // First Recorder badge not unlocked yet
+        if (!foundFirstRecorderBadge) {
+            payload = {
+                badgeId: "DA4gEvdhS1g",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
+            try {
+                const firstRecorderBadgeRes = await insertUserBadges(userBadgesUrl, payload)
+                if (!firstRecorderBadgeRes.ok) throw new Error('Failed to add badge!')
+                const updatedFirstRecorderBadge = await firstRecorderBadgeRes.json();
+
+                setUserBadges(currentBadges => [...currentBadges, updatedFirstRecorderBadge])
+                BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
+                setEarnedBadges(prev => [...prev, updatedFirstRecorderBadge])
+            } catch (e) {
+                console.error("Badge creation error:", e);
+                toast.error("Expense added, but achievement could not be unlocked.");
+            }
+        }
+
         // if saved as template is checked, save expense details as saved template
         if (isChecked) {
-
             // check if user's badges is matched with the pre-defined badge id (Lazy Human, Saved an expense as Quick Add Template)
             let foundLazyHumanBadge = userBadges.find(badge => badge.badgeId === '3b9Ws2fKg8E')
             payload = {
@@ -123,17 +173,13 @@ const AddExpense = ({ userId }) => {
             // Lazy Human badge not unlocked yet
             if (!foundLazyHumanBadge) {
                 try {
-                    // const lazyHumanBadgeRes = await fetch(userBadgesUrl, {
-                    //     method: 'POST',
-                    //     headers: { "Content-Type": "application/json" },
-                    //     body: JSON.stringify(payload)
-                    // });
                     const lazyHumanBadgeRes = await insertUserBadges(userBadgesUrl, payload)
                     if (!lazyHumanBadgeRes.ok) throw new Error('Failed to add badge!')
                     const updatedLazyHumanBadge = await lazyHumanBadgeRes.json();
 
                     setUserBadges(currentBadges => [...currentBadges, updatedLazyHumanBadge])
                     BadgeUnlockedToast('Achievement Unlocked!', "Lazy Human")
+                    setEarnedBadges((prev) => [...prev, updatedLazyHumanBadge])
                 } catch (e) {
                     console.error("Badge creation error:", e);
                     toast.error("Expense added, but achievement could not be unlocked.");
@@ -150,11 +196,6 @@ const AddExpense = ({ userId }) => {
             };
 
             try {
-                // const res = await fetch(savedTemplatesUrl, {
-                //     method: 'POST',
-                //     headers: { "Content-Type": "application/json" },
-                //     body: JSON.stringify(payload)
-                // });
                 const res = await insertUserBadges(savedTemplatesUrl, payload)
                 if (!res.ok) throw new Error("Failed to add a Saved Template!");
                 toast.success('Added expense as Saved Template!')
@@ -164,59 +205,15 @@ const AddExpense = ({ userId }) => {
             }
         }
 
-        // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
-        let foundFirstRecorderBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
+        // fetch latest badges
+        const badgeRes = await fetch('http://localhost:5050/userBadges');
+        if (!badgeRes.ok) throw new Error('Failed to fetch updated badges');
 
-        // First Recorder badge not unlocked yet
-        if (!foundFirstRecorderBadge) {
-            payload = {
-                badgeId: "DA4gEvdhS1g",
-                userId: userId,
-                earnedAt: timeStamp,
-            };
-            try {
-                // const firstRecorderBadgeRes = await fetch(userBadgesUrl, {
-                //     method: 'POST',
-                //     headers: { "Content-Type": "application/json" },
-                //     body: JSON.stringify(payload)
-                // });
-                const firstRecorderBadgeRes = await insertUserBadges(userBadgesUrl, payload)
-                if (!firstRecorderBadgeRes.ok) throw new Error('Failed to add badge!')
-                const updatedFirstRecorderBadge = firstRecorderBadgeRes.json();
-
-                setUserBadges(currentBadges => [...currentBadges, updatedFirstRecorderBadge])
-                BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
-            } catch (e) {
-                console.error("Badge creation error:", e);
-                toast.error("Expense added, but achievement could not be unlocked.");
-            }
-        }
-
-        // check if user badge has achieved "Achievement Collector, Unlocked 3 achievements"
-        let foundAchievementCollectorBadge = userBadges.find(badge => badge.badge === 'sq06s6fEJPg');
-
-        if (!foundAchievementCollectorBadge) {
-            payload = {
-                badgeId: "sq06s6fEJPg",
-                userId: userId,
-                earnedAt: timeStamp,
-            };
-            try {
-                const achievementCollectorBadgeRes = await insertUserBadges(userBadges, payload)
-                if (!achievementCollectorBadgeRes.ok) throw new Error('Failed to add badge!')
-                const updatedAchievementCollectorBadge = await achievementCollectorBadgeRes.json();
-
-                setUserBadges(currentBadges => [...currentBadges, updatedAchievementCollectorBadge]);
-                BadgeUnlockedToast('Achievement Unlocked!', "Achievement Collector")
-            } catch (e) {
-
-            }
-        }
+        const latestBadges = await badgeRes.json();
+        await checkAchievementCollectorBadge(latestBadges);
 
         navigate("/expenses")
     }
-
-
 
     // populate data after clicking from saved template sidebar
     function populateDataFromSavedTemplate(template) {
@@ -238,7 +235,9 @@ const AddExpense = ({ userId }) => {
                 hasExpenseData={hasData}
                 expenseList={expense}
                 userBadges={userBadges}
-                userId={userId} />
+                userId={userId}
+                setEarnedBadges={setEarnedBadges}
+                checkAchievementCollectorBadge={checkAchievementCollectorBadge} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}
