@@ -213,7 +213,7 @@ const Expenses = () => {
                                 </span>
                             </>
                         }
-                        confirmedDeleteText={'Delete'} />
+                        confirmedText={'Delete'} />
                 )}
 
             </main>

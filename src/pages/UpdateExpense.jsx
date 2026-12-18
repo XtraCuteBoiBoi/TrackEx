@@ -5,10 +5,15 @@ import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 import ResetButton from "../components/ResetButton"
 import toast from 'react-hot-toast';
+import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
+import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
+import PopulateDataFromSavedTemplate from '../components/populateDataFromSavedTemplate';
+
 
 const UpdateExpense = ({ userId }) => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const [userBadges, setUserBadges] = useState([])
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(true)
     const [expense, setExpense] = useState({
@@ -19,11 +24,15 @@ const UpdateExpense = ({ userId }) => {
         userId: userId
     })
 
+    const hostUrl = 'http://localhost:5050'
+    const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
+    const userBadgesUrl = `${hostUrl}/userBadges`;
 
+    // load expense by ID
     useEffect(() => {
         const loadExpenseById = async () => {
             try {
-                const res = await fetch(`http://localhost:5050/expenses/${id}`);
+                const res = await fetch(`${hostUrl}/expenses/${id}`);
                 if (!res.ok) throw new Error('Failed to fetch expense');
                 const data = await res.json();
                 setExpense(data)
@@ -33,13 +42,25 @@ const UpdateExpense = ({ userId }) => {
         };
         loadExpenseById();
     }, [id])
-    // console.log('nice', expense)
+
+    // load user badges
+    useEffect(() => {
+        const loadUserBadges = async () => {
+            try {
+                const res = await fetch(userBadgesUrl);
+                if (!res.ok) throw new Error('Failed to fetch user badges');
+                const data = await res.json();
+                setUserBadges(data)
+            } catch (e) {
+                console.error('Error fetching user badges:', e)
+            }
+        };
+        loadUserBadges()
+    }, [])
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
-    const handleCheckBoxChange = (e) => {
-        setIsChecked(e.target.checked);
-    }
+    const handleCheckBoxChange = (e) => { setIsChecked(e.target.checked); }
 
     // update the form state whenever an input changes
     const handleChange = (e) => {
@@ -54,6 +75,14 @@ const UpdateExpense = ({ userId }) => {
         }));
     };
 
+    async function insertUserBadges(apiUrl, payload) {
+        return fetch(apiUrl, {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+    }
+
     // save and add expense after pressing "Add Expense" button
     const handleFormSubmit = async (e) => {
         e.preventDefault();
@@ -61,64 +90,99 @@ const UpdateExpense = ({ userId }) => {
         let { expenseName, categoryId, purchasedDate, paidAmount } = expense;
         let amountPaid = Number(paidAmount)
 
-        if (!expenseName ||
-            !categoryId ||
-            !purchasedDate ||
-            !paidAmount
-        ) return toast.error('Please fill in all fields!')
+        if (!expenseName.trim() || !categoryId || !purchasedDate || !paidAmount) return toast.error('Please fill in all fields!')
 
-        if (expenseName.length > 50) return alert("Too many characters for a template name. Please shorten to less than 51.")
-
-        console.log(paidAmount)
+        if (expenseName.length > 50) return toast.error("Too many characters for a template name. Please shorten it.")
         if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
         if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
 
         const timeStamp = new Date().toISOString()
 
         // convert to string
-        const payload = {
+        let payload = {
             ...expense,
-            paidAmount: String(paidAmount),
-            createdAt: timeStamp,
+            paidAmount: amountPaid.toFixed(2),
             lastModified: timeStamp
         };
 
+        // update expense
         try {
-            const res = await fetch(`http://localhost:5050/expenses/${id}`, {
+            const res = await fetch(`${hostUrl}/expenses/${id}`, {
                 method: 'PUT',
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             });
+            if (!res.ok) throw new Error('Failed to update expense!')
 
-            if (!res.ok) return toast.error('Failed to update expense!')
             toast.success('Updated expense successfully!')
-            navigate("/expenses")
+
         } catch (e) {
             console.error('Error updating expense:', e)
+            toast.error('Unable to update the expense.')
         }
 
+        // if saved as template is checked, save expense details as saved template
+        if (isChecked) {
+            // check if user's badges is matched with the pre-defined badge id (Lazy Human, Saved an expense as Quick Add Template)
+            let foundLazyHumanBadge = userBadges.find(badge => badge.badgeId === '3b9Ws2fKg8E')
+            payload = {
+                badgeId: "3b9Ws2fKg8E",
+                userId: userId,
+                earnedAt: timeStamp,
+            };
+
+            // Lazy Human badge not unlocked yet
+            if (!foundLazyHumanBadge) {
+                try {
+                    const lazyHumanBadgeRes = await insertUserBadges(userBadgesUrl, payload)
+                    if (!lazyHumanBadgeRes.ok) throw new Error('Failed to add badge!')
+                    const updatedLazyHumanBadge = await lazyHumanBadgeRes.json();
+
+                    setUserBadges(currentBadges => [...currentBadges, updatedLazyHumanBadge])
+                    BadgeUnlockedToast('Achievement Unlocked!', "Lazy Human")
+                } catch (e) {
+                    console.error("Badge creation error:", e);
+                    toast.error("Expense added, but achievement could not be unlocked.");
+                }
+            }
+
+            payload = {
+                templateName: expenseName,
+                defaultAmount: (amountPaid).toFixed(2),
+                categoryId: categoryId,
+                userId: "40H5LOCVJI0",
+                createdAt: timeStamp,
+                lastModified: timeStamp,
+            };
+
+            try {
+                const res = await insertUserBadges(savedTemplatesUrl, payload);
+                if (!res.ok) throw new Error("Failed to add a Saved Template!");
+                toast.success('Added expense as Saved Template!')
+            } catch (e) {
+                console.error('Error adding a Saved Template:', e)
+                toast.error('Unable to add a Saved Template')
+            }
+        }
+
+        await CheckAchievementCollectorBadge(userId, setUserBadges);
+
+        navigate("/expenses")
     }
 
-    // populate data after clicking from saved template sidebar
-    function populateDataFromSavedTemplate(template) {
-        setExpense((prev) => ({
-            ...prev,
-            expenseName: template.templateName,
-            categoryId: template.categoryId,
-            paidAmount: template.defaultAmount
-        }));
-
-        setHasData(true)
-    }
-    // create variable to store asterick
     const asterickElement = <span>*</span>
-    // formatted purchased date
     const formattedPurchasedDate = () => expense.purchasedDate.split('T')[0]
 
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasExpenseData={hasData} />
+            <QuickAddSideBar
+                quickAddTemplate={(template) => PopulateDataFromSavedTemplate(template, setExpense, setHasData)}
+                hasExpenseData={hasData}
+                userBadges={userBadges}
+                userId={userId}
+                setUserBadges={setUserBadges}
+                checkAchievementCollectorBadge={CheckAchievementCollectorBadge} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}
@@ -127,7 +191,7 @@ const UpdateExpense = ({ userId }) => {
                     <div className='main-content-header-backbtn'>
                         {/* https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/ */}
                         {/* "-1" to go previous page dynamic based web history */}
-                        <BackButton hasExpenseData={hasData} navPage={-1} />
+                        <BackButton navPage={-1} />
                         <PageHeading heading='Update Expense' />
                     </div>
                     <div className="header-container">
@@ -218,7 +282,7 @@ const UpdateExpense = ({ userId }) => {
                         {/* reset + add expense button */}
                         <div className='call-to-action-button-container'>
                             <ResetButton expense={setExpense} isChecked={setIsChecked} hasData={setHasData} userId={userId} />
-                            <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Add Expense</button>
+                            <button className='call-to-action-btn' onClick={(e) => handleFormSubmit(e)}>Update Expense</button>
                         </div>
 
                     </form>

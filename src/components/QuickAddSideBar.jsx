@@ -5,7 +5,15 @@ import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 
 
-const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId, setEarnedBadges, checkAchievementCollectorBadge }) => {
+const QuickAddSideBar = ({
+    quickAddTemplate,
+    hasExpenseData,
+    userBadges = [],
+    userId,
+    setUserBadges,
+    checkAchievementCollectorBadge,
+    enableAchievements = true
+}) => {
     const [templates, setTemplates] = useState([]);
     const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
     const navigate = useNavigate();
@@ -48,7 +56,10 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId,
         const selectedTemplate = templates.find((template) => (template.id === id));
 
         if (!selectedTemplate) return toast.error('Invalid template ID')
+        // child to parent component
         quickAddTemplate(selectedTemplate)
+
+        if (!enableAchievements) return;
 
         const res = await fetch('http://localhost:5050/userBadges');
         if (!res.ok) throw new Error('Failed to fetch user badges.')
@@ -82,14 +93,13 @@ const QuickAddSideBar = ({ quickAddTemplate, hasExpenseData, userBadges, userId,
                 setHasAchievedBadge(true)
                 const data = await badgeRes.json();
                 const updatedBadges = [...userBadges, data];
-                setEarnedBadges(updatedBadges);
-                await checkAchievementCollectorBadge(updatedBadges);
+                setUserBadges(updatedBadges);
+                await checkAchievementCollectorBadge(userId, setUserBadges);
             } catch (e) {
                 console.error("Quick Add Template error:", e);
                 toast.error("Quick Add error");
             }
         }
-
     }
 
     // show alert before exiting if there is data in the inputs

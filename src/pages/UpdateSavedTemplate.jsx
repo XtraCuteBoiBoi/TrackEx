@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
+import PopulateDataFromSavedTemplate from '../components/populateDataFromSavedTemplate';
 
 const UpdateSavedTemplate = ({ userId }) => {
     const { id } = useParams();
@@ -110,30 +111,32 @@ const UpdateSavedTemplate = ({ userId }) => {
     }
 
     // populate data after clicking from saved template sidebar
-    function populateDataFromSavedTemplate(template) {
-        setSavedTemplate((prev) => ({
-            ...prev,
-            templateName: template.templateName,
-            categoryId: template.categoryId,
-            defaultAmount: template.defaultAmount
-        }));
+    // function populateDataFromSavedTemplate(template) {
+    //     setSavedTemplate((prev) => ({
+    //         ...prev,
+    //         templateName: template.templateName,
+    //         categoryId: template.categoryId,
+    //         defaultAmount: template.defaultAmount
+    //     }));
 
-        setHasData(true)
-    }
+    //     setHasData(true)
+    // }
     // create variable to store asterick
     const asterickElement = <span>*</span>
 
     return (
         <div className='page-content'>
             {/* sidebar */}
-            <QuickAddSideBar quickAddTemplate={populateDataFromSavedTemplate} hasExpenseData={hasData} />
+            <QuickAddSideBar
+                quickAddTemplate={(template => PopulateDataFromSavedTemplate(template, setSavedTemplate, setHasData, 'templateName', 'defaultAmount'))}
+                hasExpenseData={hasData} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasExpenseData={hasData} navPage={'/saved-templates'} />
+                        <BackButton navPage={'/saved-templates'} />
                         <PageHeading heading='Update Saved Template' />
                     </div>
                     <div className="header-container">

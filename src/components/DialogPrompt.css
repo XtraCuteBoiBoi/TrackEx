@@ -9,9 +9,15 @@
 }
 
 .dialog-prompt-container {
+    width: 30vw;
+    height: auto;
+    min-width: 300px;
+    max-width: 550px;
+    min-height: 200px;
+    max-height: 80vh;
+    box-sizing: border-box;
+    overflow-y: auto;
     position: fixed;
-    width: 25vw;
-    height: 25vh;
     top: 40%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -39,6 +45,8 @@
     justify-content: center;
     margin-top: 0.8rem;
     cursor: default;
+    text-align: center;
+    line-height: 1.5;
 }
 
 .dialog-prompt-action-btns {

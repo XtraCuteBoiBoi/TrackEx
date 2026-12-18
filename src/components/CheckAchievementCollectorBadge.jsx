@@ -1,0 +1,48 @@
+import toast from "react-hot-toast";
+import BadgeUnlockedToast from "./BadgeUnlockedToast";
+
+// achievement collector badge
+async function CheckAchievementCollectorBadge(userId, setUserBadges) {
+    const userBadgesUrl = 'http://localhost:5050/userBadges'
+
+    // fetch latest badges
+    const badgeRes = await fetch(userBadgesUrl);
+    if (!badgeRes.ok) throw new Error('Failed to fetch updated badges');
+    const latestBadges = await badgeRes.json();
+
+    const achievmentCollectorBadgeId = 'sq06s6fEJPg';
+    // check if user badge has achieved "Achievement Collector, Unlocked 3 achievements"
+    let foundAchievementCollectorBadge = latestBadges.find(badge => badge.badgeId === achievmentCollectorBadgeId);
+
+    // if badge has achieved, exit the function 
+    if (foundAchievementCollectorBadge || latestBadges.length < 3) return;
+
+    // Achievement Collector badge not unlocked yet
+    if (!foundAchievementCollectorBadge && latestBadges.length >= 3) {
+        const payload = {
+            badgeId: achievmentCollectorBadgeId,
+            userId: userId,
+            earnedAt: new Date().toISOString(),
+        };
+
+        try {
+            const res = await fetch(userBadgesUrl, {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+            if (!res.ok) throw new Error('Failed to add badge!')
+            const updatedBadge = await res.json();
+
+            // update latest badge into the list
+            setUserBadges(currentBadges => [...currentBadges, updatedBadge]);
+            // display toast notification
+            BadgeUnlockedToast('Achievement Unlocked!', "Achievement Collector")
+        } catch (e) {
+            console.error("Badge creation error:", e);
+            toast.error("Expense added, but achievement could not be unlocked.");
+        }
+    }
+};
+
+export default CheckAchievementCollectorBadge;

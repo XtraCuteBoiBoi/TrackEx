@@ -1,6 +1,6 @@
 import './DialogPrompt.css'
 
-const DialogPrompt = ({ hasCancelled, hasConfirmed, title, content, confirmedDeleteText }) => {
+const DialogPrompt = ({ hasCancelled, hasConfirmed, title, content, confirmedText }) => {
     return (
         <div className="dialog-prompt-overlay-container">
             <div className="dialog-prompt-container">
@@ -15,7 +15,7 @@ const DialogPrompt = ({ hasCancelled, hasConfirmed, title, content, confirmedDel
                 {/* cancel + delete btn */}
                 <div className="dialog-prompt-action-btns">
                     <button onClick={hasCancelled}>Cancel</button>
-                    <button onClick={hasConfirmed}>{confirmedDeleteText}</button>
+                    <button onClick={hasConfirmed}>{confirmedText}</button>
                 </div>
             </div>
         </div>

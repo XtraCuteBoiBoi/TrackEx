@@ -427,7 +427,7 @@ const Dashboard = () => {
                                     required />
                             </>
                         }
-                        confirmedDeleteText={'Set Budget Limit'} />
+                        confirmedText={'Set Budget Limit'} />
                 )}
 
 
