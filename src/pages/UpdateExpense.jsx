@@ -5,7 +5,7 @@ import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 import ResetButton from "../components/ResetButton"
 import toast from 'react-hot-toast';
-import checkAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
+import checkAchievementCollectorBadge from '../components/checkAchievementCollectorBadge';
 import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
 import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
