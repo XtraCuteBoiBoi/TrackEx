@@ -5,14 +5,13 @@ import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 import ResetButton from "../components/ResetButton"
 import toast from 'react-hot-toast';
-import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
-import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
+import checkAchievementCollectorBadge from '../components/checkAchievementCollectorBadge';
 import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
 import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
 import ExpenseForm from '../components/ExpenseForm';
-import firstRecorderBadge from '../components/firstRecorderBadge';
+import checkAndUnlockedBadge from '../components/checkAndUnlockedBadge';
 
 
 const UpdateExpense = ({ userId }) => {
@@ -186,38 +185,16 @@ const UpdateExpense = ({ userId }) => {
             return;
         }
 
-        // check if user has achieved First Recorder badge, if no, proceed to add badge to userBadges table
-        firstRecorderBadge({
-            userBadges: userBadges,
-            setUserBadges: setUserBadges,
-            userId: userId,
-            timeStamp: timeStamp
-        })
-
         // if saved as template is checked, save expense details as saved template
         if (isChecked) {
-            // check if user's badges is matched with the pre-defined badge id (Lazy Human, Saved an expense as Quick Add Template)
-            let foundLazyHumanBadge = userBadges.find(badge => badge.badgeId === '3b9Ws2fKg8E')
-            payload = {
-                badgeId: "3b9Ws2fKg8E",
+            // Lazy Human Badge (Save an expense as Saved Template)
+            checkAndUnlockedBadge({
+                badgeId: '3b9Ws2fKg8E',
+                userBadges: userBadges,
+                setUserBadges: setUserBadges,
                 userId: userId,
-                earnedAt: timeStamp,
-            };
-
-            // Lazy Human badge not unlocked yet
-            if (!foundLazyHumanBadge) {
-                try {
-                    const lazyHumanBadgeRes = await insertUserBadges(userBadgesUrl, payload)
-                    if (!lazyHumanBadgeRes.ok) throw new Error('Failed to add badge!')
-                    const updatedLazyHumanBadge = await lazyHumanBadgeRes.json();
-
-                    setUserBadges(currentBadges => [...currentBadges, updatedLazyHumanBadge])
-                    BadgeUnlockedToast('Achievement Unlocked!', "Lazy Human")
-                } catch (e) {
-                    console.error("Badge creation error:", e);
-                    toast.error("Expense added, but achievement could not be unlocked.");
-                }
-            }
+                badgeTitle: 'Lazy Human'
+            })
 
             payload = {
                 templateName: expenseName,
@@ -237,7 +214,7 @@ const UpdateExpense = ({ userId }) => {
                 toast.error('Unable to add a Saved Template')
             }
         }
-        await CheckAchievementCollectorBadge(userId, setUserBadges);
+        await checkAchievementCollectorBadge(userId, setUserBadges);
         navigate("/expenses")
     }
 
@@ -252,7 +229,7 @@ const UpdateExpense = ({ userId }) => {
                 userBadges={userBadges}
                 userId={userId}
                 setUserBadges={setUserBadges}
-                checkAchievementCollectorBadge={CheckAchievementCollectorBadge} />
+                checkAchievementCollectorBadge={checkAchievementCollectorBadge} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}

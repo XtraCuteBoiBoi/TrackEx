@@ -1,0 +1,41 @@
+import toast from "react-hot-toast";
+import BadgeUnlockedToast from "./BadgeUnlockedToast";
+
+async function checkAndUnlockedBadge({
+    badgeId,
+    userBadges,
+    setUserBadges,
+    userId,
+    timeStamp,
+    badgeTitle
+}) {
+    // check if user's badge is matched with the pre-defined badge id
+    let foundBadge = userBadges.find(badge => badge.badgeId === badgeId)
+
+    // badge not unlocked yet
+    if (!foundBadge) {
+        const userBadgesUrl = `http://localhost:5050/userBadges`;
+        const payload = {
+            badgeId: badgeId,
+            userId: userId,
+            earnedAt: timeStamp,
+        };
+        try {
+            const res = await fetch(userBadgesUrl, {
+                method: 'POST',
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('Failed to add badge!')
+            const newlyAddedBadgeData = await res.json();
+
+            // get current badges and insert new data into the list
+            setUserBadges(badges => [...badges, newlyAddedBadgeData])
+            BadgeUnlockedToast('Achievement Unlocked!', badgeTitle)
+        } catch (e) {
+            console.error("Error adding the badge:", e);
+            toast.error("Expense added, but achievement could not be unlocked.");
+        }
+    }
+};
+export default checkAndUnlockedBadge;

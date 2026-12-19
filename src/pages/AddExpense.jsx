@@ -4,15 +4,14 @@ import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 import ResetButton from "../components/ResetButton"
-import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import toast from 'react-hot-toast';
-import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
+import checkAchievementCollectorBadge from '../components/checkAchievementCollectorBadge';
 import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
 import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
 import ExpenseForm from '../components/ExpenseForm';
-import firstRecorderBadge from '../components/firstRecorderBadge';
+import checkAndUnlockedBadge from '../components/checkAndUnlockedBadge';
 
 
 const AddExpense = ({ userId }) => {
@@ -68,7 +67,7 @@ const AddExpense = ({ userId }) => {
             }
         };
         loadExpenseCategories()
-    }, [expenseCategories]);
+    }, []);
 
     // cancel button in confirmation prompt
     const handleCancel = () => showCreateDialog ? setShowCreateDialog(false) : (setShowDeleteDialog(false), setShowWarningDialog(false));
@@ -130,7 +129,6 @@ const AddExpense = ({ userId }) => {
             body: JSON.stringify(payload)
         });
     }
-    console.log('tes', expenseCategories)
 
     // save and add expense after pressing "Add Expense" button
     const handleFormSubmit = async (e) => {
@@ -166,60 +164,25 @@ const AddExpense = ({ userId }) => {
             return;
         }
 
-        // check if user has achieved First Recorder badge, if no, proceed to add badge to userBadges table
-        firstRecorderBadge({
+        // First Recorder (Record your first expense)
+        checkAndUnlockedBadge({
+            badgeId: 'DA4gEvdhS1g',
             userBadges: userBadges,
             setUserBadges: setUserBadges,
-            userId: userId
+            userId: userId,
+            badgeTitle: 'First Recorder'
         })
-
-        // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
-        let foundFirstRecorderBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
-
-        // First Recorder badge not unlocked yet
-        if (!foundFirstRecorderBadge) {
-            payload = {
-                badgeId: "DA4gEvdhS1g",
-                userId: userId,
-                earnedAt: timeStamp,
-            };
-            try {
-                const firstRecorderBadgeRes = await insertUserBadges(userBadgesUrl, payload)
-                if (!firstRecorderBadgeRes.ok) throw new Error('Failed to add badge!')
-                const updatedFirstRecorderBadge = await firstRecorderBadgeRes.json();
-
-                setUserBadges(currentBadges => [...currentBadges, updatedFirstRecorderBadge])
-                BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
-            } catch (e) {
-                console.error("Badge creation error:", e);
-                toast.error("Expense added, but achievement could not be unlocked.");
-            }
-        }
 
         // if saved as template is checked, save expense details as saved template
         if (isChecked) {
-            // check if user's badges is matched with the pre-defined badge id (Lazy Human, Saved an expense as Quick Add Template)
-            let foundLazyHumanBadge = userBadges.find(badge => badge.badgeId === '3b9Ws2fKg8E')
-
-            // Lazy Human badge not unlocked yet
-            if (!foundLazyHumanBadge) {
-                payload = {
-                    badgeId: "3b9Ws2fKg8E",
-                    userId: userId,
-                    earnedAt: timeStamp,
-                };
-                try {
-                    const lazyHumanBadgeRes = await insertUserBadges(userBadgesUrl, payload)
-                    if (!lazyHumanBadgeRes.ok) throw new Error('Failed to add badge!')
-                    const updatedLazyHumanBadge = await lazyHumanBadgeRes.json();
-
-                    setUserBadges(currentBadges => [...currentBadges, updatedLazyHumanBadge])
-                    BadgeUnlockedToast('Achievement Unlocked!', "Lazy Human")
-                } catch (e) {
-                    console.error("Badge creation error:", e);
-                    toast.error("Expense added, but achievement could not be unlocked.");
-                }
-            }
+            // Lazy Human Badge (Save an expense as Saved Template)
+            checkAndUnlockedBadge({
+                badgeId: '3b9Ws2fKg8E',
+                userBadges: userBadges,
+                setUserBadges: setUserBadges,
+                userId: userId,
+                badgeTitle: 'Lazy Human'
+            })
 
             payload = {
                 templateName: expenseName,
@@ -233,13 +196,14 @@ const AddExpense = ({ userId }) => {
             try {
                 const res = await insertUserBadges(savedTemplatesUrl, payload)
                 if (!res.ok) throw new Error("Failed to add a Saved Template!");
+
                 toast.success('Added expense as Saved Template!')
             } catch (e) {
                 console.error('Error adding a Saved Template:', e)
                 toast.error('Unable to add a Saved Template')
             }
         }
-        await CheckAchievementCollectorBadge(userId, setUserBadges);
+        await checkAchievementCollectorBadge(userId, setUserBadges);
         navigate("/expenses")
     }
 
@@ -255,7 +219,7 @@ const AddExpense = ({ userId }) => {
                 userBadges={userBadges}
                 userId={userId}
                 setUserBadges={setUserBadges}
-                checkAchievementCollectorBadge={CheckAchievementCollectorBadge} />
+                checkAchievementCollectorBadge={checkAchievementCollectorBadge} />
             {/* main content */}
             <main className='main-content-container'>
                 {/* page heading + heading container */}

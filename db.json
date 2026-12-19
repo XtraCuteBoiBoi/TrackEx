@@ -222,6 +222,12 @@
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
       "id": "ucry8_i6d_0"
+    },
+    {
+      "categoryName": "lmao3",
+      "isPredefined": false,
+      "userId": "40H5LOCVJI0",
+      "id": "mkelBHz0yq4"
     }
   ],
   "savedTemplates": [
@@ -279,27 +285,27 @@
     },
     {
       "title": "Lazy Human",
-      "description": "Save an expense as Saved Template",
+      "description": "Save an expense as Saved Template.",
       "id": "3b9Ws2fKg8E"
     },
     {
       "title": "Fast Hand",
-      "description": "Quick Add a template",
+      "description": "Quick Add an expense.",
       "id": "2sTL2IjQH3E"
     },
     {
       "title": "Achievement Collector",
-      "description": "Unlocked 3 achievements",
+      "description": "Unlocked 3 achievements.",
       "id": "sq06s6fEJPg"
     },
     {
       "title": "Trying My Best",
-      "description": "Spend without exceeding budget limit",
+      "description": "Spend without exceeding budget limit.",
       "id": "zyt0S2xjqxE"
     },
     {
       "title": "Expert Expense",
-      "description": "Record 100 expenses",
+      "description": "Record 100 expenses.",
       "id": "mRyMhJr0Jc"
     }
   ],

@@ -2,7 +2,7 @@ import toast from "react-hot-toast";
 import BadgeUnlockedToast from "./BadgeUnlockedToast";
 
 // achievement collector badge
-async function CheckAchievementCollectorBadge(userId, setUserBadges) {
+async function checkAchievementCollectorBadge(userId, setUserBadges) {
     const userBadgesUrl = 'http://localhost:5050/userBadges'
 
     // fetch latest badges
@@ -45,4 +45,4 @@ async function CheckAchievementCollectorBadge(userId, setUserBadges) {
     }
 };
 
-export default CheckAchievementCollectorBadge;
+export default checkAchievementCollectorBadge;
