@@ -279,7 +279,7 @@
     },
     {
       "title": "Lazy Human",
-      "description": "Saved an expense as Quick Add Template",
+      "description": "Save an expense as Saved Template",
       "id": "3b9Ws2fKg8E"
     },
     {
@@ -309,12 +309,6 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-31T16:36:56.376Z",
       "id": "ADarssYknVk"
-    },
-    {
-      "badgeId": "DA4gEvdhS1g",
-      "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-19T16:56:22.558Z",
-      "id": "30RIiXirKT4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

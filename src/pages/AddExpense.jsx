@@ -12,6 +12,7 @@ import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
 import ExpenseForm from '../components/ExpenseForm';
+import firstRecorderBadge from '../components/firstRecorderBadge';
 
 
 const AddExpense = ({ userId }) => {
@@ -129,6 +130,7 @@ const AddExpense = ({ userId }) => {
             body: JSON.stringify(payload)
         });
     }
+    console.log('tes', expenseCategories)
 
     // save and add expense after pressing "Add Expense" button
     const handleFormSubmit = async (e) => {
@@ -138,7 +140,6 @@ const AddExpense = ({ userId }) => {
         let amountPaid = Number(paidAmount)
 
         if (!expenseName.trim() || !categoryId || !purchasedDate || !paidAmount) return toast.error('Please fill in all fields!')
-
         if (expenseName.length > 50) return toast.error("Too many characters for a template name. Please shorten to less than or equal to 50 characters")
         if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
         if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
@@ -164,6 +165,13 @@ const AddExpense = ({ userId }) => {
             toast.error("Unable to add an expense");
             return;
         }
+
+        // check if user has achieved First Recorder badge, if no, proceed to add badge to userBadges table
+        firstRecorderBadge({
+            userBadges: userBadges,
+            setUserBadges: setUserBadges,
+            userId: userId
+        })
 
         // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
         let foundFirstRecorderBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')

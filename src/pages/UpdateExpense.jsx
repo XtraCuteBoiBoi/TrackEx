@@ -12,7 +12,7 @@ import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
 import ExpenseForm from '../components/ExpenseForm';
-import firstRecorderBadge from '../components/FirstRecorderBadge';
+import firstRecorderBadge from '../components/firstRecorderBadge';
 
 
 const UpdateExpense = ({ userId }) => {
@@ -157,7 +157,6 @@ const UpdateExpense = ({ userId }) => {
         let amountPaid = Number(paidAmount)
 
         if (!expenseName.trim() || !categoryId || !purchasedDate || !paidAmount) return toast.error('Please fill in all fields!')
-
         if (expenseName.length > 50) return toast.error("Too many characters for a template name. Please shorten to less than or equal to 50 characters")
         if (amountPaid < 1) return toast.error("Please enter an amount of at least $1!");
         if (amountPaid > 1000000) return toast.error("Please enter an amount below $1 million!");
@@ -191,7 +190,8 @@ const UpdateExpense = ({ userId }) => {
         firstRecorderBadge({
             userBadges: userBadges,
             setUserBadges: setUserBadges,
-            userId: userId
+            userId: userId,
+            timeStamp: timeStamp
         })
 
         // if saved as template is checked, save expense details as saved template

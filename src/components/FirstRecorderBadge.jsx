@@ -4,7 +4,8 @@ import BadgeUnlockedToast from "./BadgeUnlockedToast";
 async function firstRecorderBadge({
     userBadges,
     setUserBadges,
-    userId
+    userId,
+    timeStamp
 }) {
     const badgeId = 'DA4gEvdhS1g';
 
@@ -13,7 +14,6 @@ async function firstRecorderBadge({
 
     // First Recorder badge not unlocked yet
     if (!foundFirstRecorderBadge) {
-        const timeStamp = new Date().toISOString();
         const userBadgesUrl = `http://localhost:5050/userBadges`;
 
         payload = {
