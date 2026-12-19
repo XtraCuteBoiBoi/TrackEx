@@ -88,30 +88,11 @@ const SavedTemplates = () => {
         }
     }
 
-    // create a dynamic dropdown menu and display months using sortedDescBudget
-    let dropDownMenu = expenseCategories.map((category) => {
-        return (<option key={category.id} value={category.id}>{category.categoryName}</option>)
-    })
-
     // map category from id to value
     let categoryNames = {}
     expenseCategories.forEach((category) => {
         { categoryNames[category.id] = category.categoryName }
     });
-
-    console.log(categoryNames)
-    // let categoryName = {
-    //     'WdsZGXF95Ik': 'Food & Drinks',
-    //     'qFj3F7Q9jZU': 'Transport',
-    //     'Vv8g2kzJ2pE': 'Education',
-    //     'oJzt0HCM-tc': 'Shopping',
-    //     'qp1OqH79I58': 'Entertainment',
-    //     'zovhu_x7Vmk': 'Groceries',
-    //     'sAQ0SSbPhO0': 'Medical',
-    //     'jjZ-7gl2QsE': 'Gifts',
-    //     'MTW1u4nhgiw': 'Dating',
-    //     'tlLG8-mNjKk': 'Gaming',
-    // };
 
     let divContainer = [];
     let rowContainer = [];
@@ -139,7 +120,7 @@ const SavedTemplates = () => {
                 {/* button and price */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div className="category-btn">
-                        <button style={{ padding: "0.3rem" }}>{categoryNames[template.categoryId]}</button>
+                        <button>{categoryNames[template.categoryId]}</button>
                     </div>
                     <div>
                         <span className="saved-template-heading">

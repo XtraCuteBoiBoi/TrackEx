@@ -7,13 +7,19 @@ import ResetButton from "../components/ResetButton"
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import toast from 'react-hot-toast';
 import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
-import PopulateDataFromSavedTemplate from '../components/populateDataFromSavedTemplate';
+import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
+import DialogPrompt from '../components/DialogPrompt';
+import CategoryDropDownMenu from '../components/CategoryDropdownMenu';
+
 
 const AddExpense = ({ userId }) => {
     const navigate = useNavigate();
     const [userBadges, setUserBadges] = useState([])
+    const [expenseCategories, setExpenseCategories] = useState([])
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(false)
+    const [newCategory, setNewCategory] = useState(null)
+    const [showDialog, setShowDialog] = useState(false)
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -25,6 +31,7 @@ const AddExpense = ({ userId }) => {
     const hostUrl = 'http://localhost:5050'
     const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
     const userBadgesUrl = `${hostUrl}/userBadges`;
+    const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
     // load user badges
     useEffect(() => {
@@ -36,10 +43,61 @@ const AddExpense = ({ userId }) => {
                 setUserBadges(data)
             } catch (e) {
                 console.error('Error fetching user badges:', e)
+                toast.error('Unable to load your badges.')
             }
         };
         loadUserBadges()
-    }, [])
+    }, []);
+
+    // load all expense categories
+    useEffect(() => {
+        const loadExpenseCategories = async () => {
+            try {
+                const res = await fetch(expenseCategoriesUrl);
+                if (!res.ok) throw new Error('Failed to fetch expense categories');
+                const data = await res.json();
+                setExpenseCategories(data)
+            } catch (e) {
+                console.error('Error fetching expense categories:', e)
+            }
+        };
+        loadExpenseCategories()
+    }, [expenseCategories]);
+
+    // display confirmation prompt
+    const displayDialog = () => setShowDialog(true);
+
+    // cancel button in confirmation prompt
+    const handleCancel = () => setShowDialog(false);
+
+    // create button in confirmaiton prompt
+    const handleConfirmCreate = () => handleCreate(newCategory)
+
+    // create function
+    const handleCreate = async (value) => {
+        const payload = {
+            categoryName: value,
+            isPredefined: false,
+            userId: userId,
+        }
+        try {
+            console.log('value', value)
+            const res = await fetch(`http://localhost:5050/expenseCategories`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            if (!res.ok) throw new Error('Failed to add an expense category.');
+            const data = await res.json();
+            console.log('hi', data)
+
+            toast.success('Created expense category successfully!')
+            setShowDialog(false)
+        } catch (e) {
+            console.error('Error deleting expense:', e)
+            toast.error("Unable to delete an expense.");
+        }
+    }
 
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
@@ -47,6 +105,12 @@ const AddExpense = ({ userId }) => {
 
     // update the form state whenever an input changes
     const handleChange = (e) => {
+
+        if (e.target.value === 'create-category') {
+            setShowDialog(true)
+            displayDialog()
+        }
+
         setHasData(true)
         // e.target refers to the input element that triggered the event (e.g. name="expenseName", value ="Buy Gift")
         const { name, value } = e.target;
@@ -65,7 +129,6 @@ const AddExpense = ({ userId }) => {
             body: JSON.stringify(payload)
         });
     }
-
 
     // save and add expense after pressing "Add Expense" button
     const handleFormSubmit = async (e) => {
@@ -98,6 +161,7 @@ const AddExpense = ({ userId }) => {
         } catch (e) {
             console.error('Error adding an expense:', e);
             toast.error("Unable to add an expense");
+            return;
         }
 
         // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
@@ -117,7 +181,6 @@ const AddExpense = ({ userId }) => {
 
                 setUserBadges(currentBadges => [...currentBadges, updatedFirstRecorderBadge])
                 BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
-                setUserBadges(prev => [...prev, updatedFirstRecorderBadge])
             } catch (e) {
                 console.error("Badge creation error:", e);
                 toast.error("Expense added, but achievement could not be unlocked.");
@@ -143,7 +206,6 @@ const AddExpense = ({ userId }) => {
 
                     setUserBadges(currentBadges => [...currentBadges, updatedLazyHumanBadge])
                     BadgeUnlockedToast('Achievement Unlocked!', "Lazy Human")
-                    setUserBadges((prev) => [...prev, updatedLazyHumanBadge])
                 } catch (e) {
                     console.error("Badge creation error:", e);
                     toast.error("Expense added, but achievement could not be unlocked.");
@@ -234,17 +296,8 @@ const AddExpense = ({ userId }) => {
                                     </label>
                                     <select name="categoryId" id="categoryId" value={expense.categoryId} onChange={handleChange} required>
                                         <option value="">Select Category</option>
-                                        <option value="WdsZGXF95Ik">Food & Drinks</option>
-                                        <option value="qFj3F7Q9jZU">Transport</option>
-                                        <option value="Vv8g2kzJ2pE">Education</option>
-                                        <option value="oJzt0HCM">Shopping</option>
-                                        <option value="qp1OqH79I58">Entertainment</option>
-                                        <option value="zovhu_x7Vmk">Groceries</option>
-                                        <option value="sAQ0SSbPhO0">Medical</option>
-                                        <option value="jjZ-7gl2QsE">Gifts</option>
-                                        {/* dynamically Add value and dropdown menu option */}
-                                        <option value="MTW1u4nhgiw">Dating</option>
-                                        <option value="tlLG8-mNjKk">Gaming</option>
+                                        {dropDownMenu}
+                                        <option value="create-category">Create Category</option>
                                     </select>
                                 </div>
                                 <div className='individual-label-input-container'>
@@ -295,6 +348,23 @@ const AddExpense = ({ userId }) => {
                     </form>
 
                 </div>
+
+                {showDialog && (
+                    <DialogPrompt
+                        hasCancelled={handleCancel}
+                        hasConfirmed={handleConfirmCreate}
+                        title={'Create New Category'}
+                        content={
+                            <>
+                                <input
+                                    className='confirmation-prompt-input'
+                                    type="text"
+                                    onChange={(e) => setNewCategory(e.target.value.trim())}
+                                    placeholder='(e.g. Gaming, Shopping)' />
+                            </>
+                        }
+                        confirmedText={'Create Category'} />
+                )}
 
             </main>
         </div>

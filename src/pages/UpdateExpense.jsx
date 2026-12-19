@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
 import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
+import DialogPrompt from '../components/DialogPrompt';
 
 
 const UpdateExpense = ({ userId }) => {
@@ -17,6 +18,9 @@ const UpdateExpense = ({ userId }) => {
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(true)
     const [originalExpense, setOriginalExpense] = useState([])
+    const [showDialog, setShowDialog] = useState(false)
+    const [newCategory, setNewCategory] = useState(null)
+    const [expenseCategories, setExpenseCategories] = useState([])
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -40,6 +44,7 @@ const UpdateExpense = ({ userId }) => {
                 setOriginalExpense(data)
             } catch (e) {
                 console.error("Error fetching expense:", e);
+                toast.error('Unable to load your expense.')
             }
         };
         loadExpenseById();
@@ -61,18 +66,67 @@ const UpdateExpense = ({ userId }) => {
     }, [])
 
 
+    // load all expense categories
+    useEffect(() => {
+        const loadExpenseCategories = async () => {
+            try {
+                const res = await fetch(expenseCategoriesUrl);
+                if (!res.ok) throw new Error('Failed to fetch expense categories');
+                const data = await res.json();
+                setExpenseCategories(data)
+            } catch (e) {
+                console.error('Error fetching expense categories:', e)
+            }
+        };
+        loadExpenseCategories()
+    }, [expenseCategories])
 
-    // create a dynamic dropdown menu and display months using sortedDescBudget
-    // let dropDownMenu = sortedDescBudget.map((budget) => {
-    //     return (<option key={budget.id} value={budget.budgetMonth}>{months[budget.budgetMonth]}</option>)
-    // })
+    // display confirmation prompt
+    const displayDialog = () => setShowDialog(true);
 
+    // cancel button in confirmation prompt
+    const handleCancel = () => setShowDialog(false);
+
+    // create button in confirmaiton prompt
+    const handleConfirmCreate = () => handleCreate(newCategory)
+
+    // create function
+    const handleCreate = async (value) => {
+        const payload = {
+            categoryName: value,
+            isPredefined: false,
+            userId: userId,
+        }
+        try {
+            console.log('value', value)
+            const res = await fetch(`http://localhost:5050/expenseCategories`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            if (!res.ok) throw new Error('Failed to add an expense category.');
+            const data = await res.json();
+            console.log('hi', data)
+
+            toast.success('Created expense category successfully!')
+            setShowDialog(false)
+        } catch (e) {
+            console.error('Error deleting expense:', e)
+            toast.error("Unable to delete an expense.");
+        }
+    }
     // tip from w3schools to use check for checkbox input
     // save template if it is set to true
     const handleCheckBoxChange = (e) => { setIsChecked(e.target.checked); }
 
     // update the form state whenever an input changes
     const handleChange = (e) => {
+
+        if (e.target.value === 'create-category') {
+            setShowDialog(true)
+            displayDialog()
+        }
+
         setHasData(true)
         // e.target refers to the input element that triggered the event (e.g. name="expenseName", value ="Buy Gift")
         const { name, value } = e.target;
@@ -128,6 +182,7 @@ const UpdateExpense = ({ userId }) => {
         } catch (e) {
             console.error('Error updating expense:', e)
             toast.error('Unable to update the expense.')
+            return;
         }
 
         // if saved as template is checked, save expense details as saved template
@@ -302,6 +357,24 @@ const UpdateExpense = ({ userId }) => {
                     </form>
 
                 </div>
+
+                {showDialog && (
+                    <DialogPrompt
+                        hasCancelled={handleCancel}
+                        hasConfirmed={handleConfirmCreate}
+                        title={'Create New Category'}
+                        content={
+                            <>
+                                <input
+                                    className='confirmation-prompt-input'
+                                    type="text"
+                                    onChange={(e) => setNewCategory(e.target.value.trim())}
+                                    placeholder='(e.g. Gaming, Shopping)' />
+                            </>
+                        }
+                        confirmedText={'Create Category'} />
+                )}
+
 
             </main>
         </div>

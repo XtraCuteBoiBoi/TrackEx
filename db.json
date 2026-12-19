@@ -134,6 +134,16 @@
       "createdAt": "2026-12-18T16:47:54.144Z",
       "lastModified": "2026-12-18T16:47:54.144Z",
       "id": "2ZtqtpmCie4"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55.00",
+      "purchasedDate": "2026-12-19",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T06:41:17.496Z",
+      "lastModified": "2026-12-19T06:41:17.496Z",
+      "id": "A-fUKKtHQkg"
     }
   ],
   "expenseCategories": [
@@ -198,28 +208,28 @@
       "id": "tlLG8-mNjKk"
     },
     {
-      "categoryName": "Hello",
+      "categoryName": "test",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "YzcbY45gmOM"
+      "id": "QrLmNgrosAM"
     },
     {
-      "categoryName": "dadad",
+      "categoryName": "lmao1",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "xujP9ObYdA4"
+      "id": "0qMkVKnDa7s"
     },
     {
-      "categoryName": "lol",
+      "categoryName": "lmao2",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "y3gR1I_2uUk"
+      "id": "lxCUF6pYtP8"
     },
     {
-      "categoryName": "adad",
+      "categoryName": "lmao3",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "cIVCAZLs3HM"
+      "id": "w0tfnd0n5M4"
     }
   ],
   "savedTemplates": [
@@ -253,19 +263,19 @@
     {
       "templateName": "Standard Movie",
       "defaultAmount": "16.00",
-      "categoryId": "cIVCAZLs3HM",
+      "categoryId": "QrLmNgrosAM",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
-      "lastModified": "2026-12-18T18:51:26.559Z",
+      "lastModified": "2026-12-19T08:58:03.997Z",
       "id": "DKPV4g3MJik"
     },
     {
       "templateName": "Discounted Movie",
       "defaultAmount": "12.50",
-      "categoryId": "qp1OqH79I58",
+      "categoryId": "w0tfnd0n5M4",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-12-18T16:47:54.144Z",
-      "lastModified": "2026-12-18T16:50:24.000Z",
+      "lastModified": "2026-12-19T09:18:46.306Z",
       "id": "7bO93yxA5aw"
     }
   ],

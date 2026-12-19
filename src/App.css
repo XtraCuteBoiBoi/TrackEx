@@ -226,3 +226,14 @@ input[type="checkbox"] {
 .confirmation-prompt-input {
   width: 100%;
 }
+
+.create-category-option {
+  color: var(--dark-blue);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.delete-category-option {
+  color: red;
+  font-weight: 700;
+}
