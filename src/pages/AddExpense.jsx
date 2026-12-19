@@ -192,14 +192,14 @@ const AddExpense = ({ userId }) => {
         if (isChecked) {
             // check if user's badges is matched with the pre-defined badge id (Lazy Human, Saved an expense as Quick Add Template)
             let foundLazyHumanBadge = userBadges.find(badge => badge.badgeId === '3b9Ws2fKg8E')
-            payload = {
-                badgeId: "3b9Ws2fKg8E",
-                userId: userId,
-                earnedAt: timeStamp,
-            };
 
             // Lazy Human badge not unlocked yet
             if (!foundLazyHumanBadge) {
+                payload = {
+                    badgeId: "3b9Ws2fKg8E",
+                    userId: userId,
+                    earnedAt: timeStamp,
+                };
                 try {
                     const lazyHumanBadgeRes = await insertUserBadges(userBadgesUrl, payload)
                     if (!lazyHumanBadgeRes.ok) throw new Error('Failed to add badge!')

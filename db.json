@@ -136,74 +136,24 @@
       "id": "2ZtqtpmCie4"
     },
     {
-      "expenseName": "Watch Avengers Doomsdays",
-      "categoryId": "ucry8_i6d_0",
-      "paidAmount": "12.50",
-      "purchasedDate": "2026-12-18",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T16:47:54.144Z",
-      "lastModified": "2026-12-19T14:37:01.792Z",
-      "id": "2ZtqtpmCie6"
-    },
-    {
-      "expenseName": "Watch Avengers Doomsdaya",
-      "categoryId": "ucry8_i6d_0",
-      "paidAmount": "12.50",
-      "purchasedDate": "2026-12-18",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-18T16:47:54.144Z",
-      "lastModified": "2026-12-19T14:19:42.056Z",
-      "id": "2ZtqtpmCie5"
-    },
-    {
-      "expenseName": "Buy Chicken Breast NTUC",
-      "categoryId": "s7y4fxlxMU8",
-      "paidAmount": "8.10",
-      "purchasedDate": "2026-12-19",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T14:40:56.850Z",
-      "lastModified": "2026-12-19T14:40:56.850Z",
-      "id": "HnJGZY_W6Xc"
-    },
-    {
-      "expenseName": "Standard Movie",
-      "categoryId": "qp1OqH79I58",
-      "paidAmount": "20.30",
-      "purchasedDate": "2026-12-19",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T15:50:22.666Z",
-      "lastModified": "2026-12-19T15:50:22.666Z",
-      "id": "PpeGu_sTuro"
-    },
-    {
-      "expenseName": "Salmon Fish",
-      "categoryId": "zovhu_x7Vmk",
-      "paidAmount": "10.00",
-      "purchasedDate": "2026-12-19",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T15:50:47.230Z",
-      "lastModified": "2026-12-19T15:50:47.230Z",
-      "id": "xR7WV30LcT8"
-    },
-    {
-      "expenseName": "Grab",
+      "expenseName": "adada",
       "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "55.56",
-      "purchasedDate": "2026-12-19",
+      "paidAmount": "22.00",
+      "purchasedDate": "2026-12-20",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T15:51:30.564Z",
-      "lastModified": "2026-12-19T15:51:47.172Z",
-      "id": "4hUzogEeQEc"
+      "createdAt": "2026-12-19T16:56:22.558Z",
+      "lastModified": "2026-12-19T16:56:22.558Z",
+      "id": "2qtP7DuM2G4"
     },
     {
-      "expenseName": "Grab",
+      "expenseName": "try again",
       "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "55.00",
-      "purchasedDate": "2026-12-19",
+      "paidAmount": "232.00",
+      "purchasedDate": "2026-12-20",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T15:59:56.306Z",
-      "lastModified": "2026-12-19T16:02:06.458Z",
-      "id": "cTo7eeH0CYE"
+      "createdAt": "2026-12-19T16:56:32.185Z",
+      "lastModified": "2026-12-19T16:56:32.185Z",
+      "id": "DL_hTZMfNZs"
     }
   ],
   "expenseCategories": [
@@ -272,12 +222,6 @@
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
       "id": "ucry8_i6d_0"
-    },
-    {
-      "categoryName": "lmao3",
-      "isPredefined": false,
-      "userId": "40H5LOCVJI0",
-      "id": "s7y4fxlxMU8"
     }
   ],
   "savedTemplates": [
@@ -325,24 +269,6 @@
       "createdAt": "2026-12-18T16:47:54.144Z",
       "lastModified": "2026-12-19T14:36:57.452Z",
       "id": "7bO93yxA5aw"
-    },
-    {
-      "templateName": "Salmon Fish",
-      "defaultAmount": "10.00",
-      "categoryId": "zovhu_x7Vmk",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T15:50:47.230Z",
-      "lastModified": "2026-12-19T15:50:47.230Z",
-      "id": "WZDDOKI0fME"
-    },
-    {
-      "templateName": "newExpense",
-      "defaultAmount": "25.20",
-      "categoryId": "MTW1u4nhgiw",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T16:01:45.016Z",
-      "lastModified": "2026-12-19T16:01:45.016Z",
-      "id": "NEGtbMumyN4"
     }
   ],
   "badges": [
@@ -379,28 +305,16 @@
   ],
   "userBadges": [
     {
-      "badgeId": "2sTL2IjQH3E",
+      "badgeId": "zyt0S2xjqxE",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T13:58:20.798Z",
-      "id": "1Mj76XY5jyo"
+      "earnedAt": "2026-12-31T16:36:56.376Z",
+      "id": "ADarssYknVk"
     },
     {
       "badgeId": "DA4gEvdhS1g",
       "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T14:29:40.104Z",
-      "id": "ZaOq5qucxUs"
-    },
-    {
-      "badgeId": "3b9Ws2fKg8E",
-      "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T14:29:58.037Z",
-      "id": "iNz8Iqbqc2Q"
-    },
-    {
-      "badgeId": "sq06s6fEJPg",
-      "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-18T14:29:58.079Z",
-      "id": "dE5ootEYfAQ"
+      "earnedAt": "2026-12-19T16:56:22.558Z",
+      "id": "30RIiXirKT4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -15,7 +15,9 @@ const QuickAddSideBar = ({
     userId,
     setUserBadges = null,
     checkAchievementCollectorBadge = null,
-    enableAchievements = true
+    enableAchievements = true,
+    isSavedTemplate = false,
+    template = null
 }) => {
     const [templates, setTemplates] = useState([]);
     const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
@@ -56,6 +58,10 @@ const QuickAddSideBar = ({
         loadExpenseCategories()
     }, []);
 
+    const displayedTemplates = isSavedTemplate
+        ? templates.filter((t) => t.id !== template.id)
+        : templates;
+
 
     // map category from id to value
     let categoryNames = {}
@@ -63,8 +69,9 @@ const QuickAddSideBar = ({
 
     // E.g. child (QuickAddSideBar) to parent (AddExpense)
     const handleQuickAdd = async (id) => {
+
         // find if the id is 
-        const selectedTemplate = templates.find((template) => (template.id === id));
+        const selectedTemplate = displayedTemplates.find((template) => (template.id === id));
 
         if (!selectedTemplate) return toast.error('Invalid template ID')
         // child to parent component
@@ -155,7 +162,7 @@ const QuickAddSideBar = ({
                 {/* quick add templates content */}
                 <div className='quick-add-content-container'>
 
-                    {templates.map((template) => (
+                    {displayedTemplates.map((template) => (
                         <div className='quick-add-individual-container' key={template.id}>
                             {/* template name */}
                             <div className='quick-add-template-name-container'>

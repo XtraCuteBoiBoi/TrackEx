@@ -8,13 +8,11 @@ import toast from 'react-hot-toast';
 import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import CheckAchievementCollectorBadge from '../components/CheckAchievementCollectorBadge';
 import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
-import CategoryDropDownMenu from '../components/CategoryDropdownMenu';
 import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
-import InputLabel from '../components/InputLabel';
-import SubmitFormButton from '../components/SubmitFormButton';
 import ExpenseForm from '../components/ExpenseForm';
+import firstRecorderBadge from '../components/FirstRecorderBadge';
 
 
 const UpdateExpense = ({ userId }) => {
@@ -189,28 +187,12 @@ const UpdateExpense = ({ userId }) => {
             return;
         }
 
-        // check if user's badges is matched with the pre-defined badge id (First Recorder, Record your first expense!)
-        let foundFirstRecorderBadge = userBadges.find(badge => badge.badgeId === 'DA4gEvdhS1g')
-
-        // First Recorder badge not unlocked yet
-        if (!foundFirstRecorderBadge) {
-            payload = {
-                badgeId: "DA4gEvdhS1g",
-                userId: userId,
-                earnedAt: timeStamp,
-            };
-            try {
-                const firstRecorderBadgeRes = await insertUserBadges(userBadgesUrl, payload)
-                if (!firstRecorderBadgeRes.ok) throw new Error('Failed to add badge!')
-                const updatedFirstRecorderBadge = await firstRecorderBadgeRes.json();
-
-                setUserBadges(currentBadges => [...currentBadges, updatedFirstRecorderBadge])
-                BadgeUnlockedToast('Achievement Unlocked!', "First Recorder")
-            } catch (e) {
-                console.error("Badge creation error:", e);
-                toast.error("Expense added, but achievement could not be unlocked.");
-            }
-        }
+        // check if user has achieved First Recorder badge, if no, proceed to add badge to userBadges table
+        firstRecorderBadge({
+            userBadges: userBadges,
+            setUserBadges: setUserBadges,
+            userId: userId
+        })
 
         // if saved as template is checked, save expense details as saved template
         if (isChecked) {
@@ -259,8 +241,6 @@ const UpdateExpense = ({ userId }) => {
         navigate("/expenses")
     }
 
-    const formattedPurchasedDate = () => expense.purchasedDate.split('T')[0]
-
     return (
         <div className='page-content'>
             {/* sidebar */}
@@ -301,6 +281,7 @@ const UpdateExpense = ({ userId }) => {
                     setHasData={setHasData}
                     handleFormSubmit={handleFormSubmit}
                     submitBtnTxt={'Update Expense'}
+                    formattedDate={true}
                     resetBtn={
                         <ResetButton
                             expense={setExpense}
