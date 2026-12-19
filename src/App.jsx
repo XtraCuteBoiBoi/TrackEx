@@ -1,5 +1,7 @@
 import './App.css'
 import { Routes, Route } from "react-router"
+import SignUp from './pages/SignUp'
+import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Expenses from './pages/Expenses'
 import AddExpense from './pages/AddExpense'
@@ -18,6 +20,8 @@ function App() {
     <>
       {/* Define Routes */}
       <Routes>
+        <Route path='/signup' element={<SignUp />} />
+        <Route path='/login' element={<Login />} />
         <Route path="/" element={<Dashboard />} />
         <Route path="/expenses" element={<Expenses />} />
         <Route path="/add-expense" element={<AddExpense userId={userId} />} />

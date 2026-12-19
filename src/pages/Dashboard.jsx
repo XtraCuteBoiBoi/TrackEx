@@ -296,6 +296,7 @@ const Dashboard = () => {
                     <PageHeading heading='Dashboard' />
                     <div className="header-container">
                         <span>Little Angel</span>
+                        {/* <button type='button' onClick={() => navigate('/login')}>Sign Out</button> */}
                         <span>Sign Out</span>
                     </div>
                 </div>
