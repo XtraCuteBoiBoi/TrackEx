@@ -16,23 +16,41 @@ const Expenses = () => {
     const [showDialog, setShowDialog] = useState(false)
     const [selectedExpenseId, setSelectedExpenseId] = useState(null)
     const [searchExpense, setSearchExpense] = useState('')
+    const [expenseCategories, setExpenseCategories] = useState([])
     const navigate = useNavigate();
+
+    const hostUrl = 'http://localhost:5050'
+    const expensesUrl = `${hostUrl}/expenses`;
+    const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
     // fetch data
     useEffect(() => {
         const loadExpenses = async () => {
             try {
-                const res = await fetch(`http://localhost:5050/expenses`);
+                const res = await fetch(expensesUrl);
                 if (!res.ok) throw new Error('Failed to fetch expenses');
-
                 const data = await res.json();
                 setExpenses(data.reverse());
-
             } catch (e) {
                 console.error('Error fetching expenses:', e);
             }
         };
         loadExpenses();
+    }, []);
+
+    // load all expense categories
+    useEffect(() => {
+        const loadExpenseCategories = async () => {
+            try {
+                const res = await fetch(expenseCategoriesUrl);
+                if (!res.ok) throw new Error('Failed to fetch expense categories');
+                const data = await res.json();
+                setExpenseCategories(data)
+            } catch (e) {
+                console.error('Error fetching expense categories:', e)
+            }
+        };
+        loadExpenseCategories()
     }, []);
 
     // display confirmation prompt
@@ -72,19 +90,25 @@ const Expenses = () => {
         }
     }
 
+    let categoryNames = {};
+
+    expenseCategories.forEach((category) => {
+        return categoryNames[category.id] = category.categoryName
+    })
+
     // map category from id to value
-    let categoryName = {
-        'WdsZGXF95Ik': 'Food & Drinks',
-        'qFj3F7Q9jZU': 'Transport',
-        'Vv8g2kzJ2pE': 'Education',
-        'oJzt0HCM-tc': 'Shopping',
-        'qp1OqH79I58': 'Entertainment',
-        'zovhu_x7Vmk': 'Groceries',
-        'sAQ0SSbPhO0': 'Medical',
-        'jjZ-7gl2QsE': 'Gifts',
-        'MTW1u4nhgiw': 'Dating',
-        'tlLG8-mNjKk': 'Gaming',
-    };
+    // let categoryName = {
+    //     'WdsZGXF95Ik': 'Food & Drinks',
+    //     'qFj3F7Q9jZU': 'Transport',
+    //     'Vv8g2kzJ2pE': 'Education',
+    //     'oJzt0HCM-tc': 'Shopping',
+    //     'qp1OqH79I58': 'Entertainment',
+    //     'zovhu_x7Vmk': 'Groceries',
+    //     'sAQ0SSbPhO0': 'Medical',
+    //     'jjZ-7gl2QsE': 'Gifts',
+    //     'MTW1u4nhgiw': 'Dating',
+    //     'tlLG8-mNjKk': 'Gaming',
+    // };
 
     let filteredExpenses = expenses.filter((expense) => {
         return expense.expenseName.toLowerCase().includes(searchExpense.toLowerCase());
@@ -115,7 +139,7 @@ const Expenses = () => {
                     <tr key={expense.id}>
                         <td>{formattedDate}</td>
                         <td>{expense.expenseName}</td>
-                        <td>{categoryName[expense.categoryId]}</td>
+                        <td>{categoryNames[expense.categoryId]}</td>
                         <td>{expense.paidAmount}</td>
                         <td>
                             <div className='actions-container'>

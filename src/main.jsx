@@ -16,7 +16,9 @@ createRoot(document.getElementById('root')).render(
           style: {
             backgroundColor: "#1b2452",
             color: "#ffffff",
-            fontSize: "0.8rem"
+            fontSize: "0.8rem",
+            whiteSpace: "nowrap",
+            maxWidth: "none"
           },
           success: {
             duration: 6000

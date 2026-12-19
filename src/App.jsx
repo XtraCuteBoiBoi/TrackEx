@@ -34,10 +34,11 @@ function App() {
 export default App
 
 
-// toast tutorial: https://youtu.be/-ol2fideNwU
+// 1. Toast tutorial: https://youtu.be/-ol2fideNwU
 // 2. Donut Plugins (Text): https://youtu.be/c2mzQKpd_DI
 //    Used at: Donut component plugins props (plugins) in DonutChart.jsx
-// guide from https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
-// 4. Generate hex colours https://www.paulirish.com/2009/random-hex-color-code-snippets/
+// 3. Child-Parent component Guide: https://dev.to/spukas/moving-arguments-from-child-to-parent-component-in-react-25lp
+// 4. Generate hex colours: https://www.paulirish.com/2009/random-hex-color-code-snippets/
 //    Used at: getRandomHex() in Dashboard.jsx
-// navigate previous page using navigate(-1) https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/
+// 5. Navigate previous page (-1 to go previous page based web history): https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/
+//    Used at: UpdateExpense.jsx in BackButton component

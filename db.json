@@ -136,14 +136,74 @@
       "id": "2ZtqtpmCie4"
     },
     {
+      "expenseName": "Watch Avengers Doomsdays",
+      "categoryId": "ucry8_i6d_0",
+      "paidAmount": "12.50",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T16:47:54.144Z",
+      "lastModified": "2026-12-19T14:37:01.792Z",
+      "id": "2ZtqtpmCie6"
+    },
+    {
+      "expenseName": "Watch Avengers Doomsdaya",
+      "categoryId": "ucry8_i6d_0",
+      "paidAmount": "12.50",
+      "purchasedDate": "2026-12-18",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-18T16:47:54.144Z",
+      "lastModified": "2026-12-19T14:19:42.056Z",
+      "id": "2ZtqtpmCie5"
+    },
+    {
+      "expenseName": "Buy Chicken Breast NTUC",
+      "categoryId": "s7y4fxlxMU8",
+      "paidAmount": "8.10",
+      "purchasedDate": "2026-12-19",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T14:40:56.850Z",
+      "lastModified": "2026-12-19T14:40:56.850Z",
+      "id": "HnJGZY_W6Xc"
+    },
+    {
+      "expenseName": "Standard Movie",
+      "categoryId": "qp1OqH79I58",
+      "paidAmount": "20.30",
+      "purchasedDate": "2026-12-19",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T15:50:22.666Z",
+      "lastModified": "2026-12-19T15:50:22.666Z",
+      "id": "PpeGu_sTuro"
+    },
+    {
+      "expenseName": "Salmon Fish",
+      "categoryId": "zovhu_x7Vmk",
+      "paidAmount": "10.00",
+      "purchasedDate": "2026-12-19",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T15:50:47.230Z",
+      "lastModified": "2026-12-19T15:50:47.230Z",
+      "id": "xR7WV30LcT8"
+    },
+    {
+      "expenseName": "Grab",
+      "categoryId": "qFj3F7Q9jZU",
+      "paidAmount": "55.56",
+      "purchasedDate": "2026-12-19",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T15:51:30.564Z",
+      "lastModified": "2026-12-19T15:51:47.172Z",
+      "id": "4hUzogEeQEc"
+    },
+    {
       "expenseName": "Grab",
       "categoryId": "qFj3F7Q9jZU",
       "paidAmount": "55.00",
       "purchasedDate": "2026-12-19",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T06:41:17.496Z",
-      "lastModified": "2026-12-19T06:41:17.496Z",
-      "id": "A-fUKKtHQkg"
+      "createdAt": "2026-12-19T15:59:56.306Z",
+      "lastModified": "2026-12-19T16:02:06.458Z",
+      "id": "cTo7eeH0CYE"
     }
   ],
   "expenseCategories": [
@@ -208,28 +268,16 @@
       "id": "tlLG8-mNjKk"
     },
     {
-      "categoryName": "test",
-      "isPredefined": false,
-      "userId": "40H5LOCVJI0",
-      "id": "QrLmNgrosAM"
-    },
-    {
-      "categoryName": "lmao1",
-      "isPredefined": false,
-      "userId": "40H5LOCVJI0",
-      "id": "0qMkVKnDa7s"
-    },
-    {
       "categoryName": "lmao2",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "lxCUF6pYtP8"
+      "id": "ucry8_i6d_0"
     },
     {
       "categoryName": "lmao3",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "w0tfnd0n5M4"
+      "id": "s7y4fxlxMU8"
     }
   ],
   "savedTemplates": [
@@ -263,20 +311,38 @@
     {
       "templateName": "Standard Movie",
       "defaultAmount": "16.00",
-      "categoryId": "QrLmNgrosAM",
+      "categoryId": "qp1OqH79I58",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-05T10:00:00Z",
-      "lastModified": "2026-12-19T08:58:03.997Z",
+      "lastModified": "2026-12-19T14:40:44.693Z",
       "id": "DKPV4g3MJik"
     },
     {
       "templateName": "Discounted Movie",
       "defaultAmount": "12.50",
-      "categoryId": "w0tfnd0n5M4",
+      "categoryId": "ucry8_i6d_0",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-12-18T16:47:54.144Z",
-      "lastModified": "2026-12-19T09:18:46.306Z",
+      "lastModified": "2026-12-19T14:36:57.452Z",
       "id": "7bO93yxA5aw"
+    },
+    {
+      "templateName": "Salmon Fish",
+      "defaultAmount": "10.00",
+      "categoryId": "zovhu_x7Vmk",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T15:50:47.230Z",
+      "lastModified": "2026-12-19T15:50:47.230Z",
+      "id": "WZDDOKI0fME"
+    },
+    {
+      "templateName": "newExpense",
+      "defaultAmount": "25.20",
+      "categoryId": "MTW1u4nhgiw",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-19T16:01:45.016Z",
+      "lastModified": "2026-12-19T16:01:45.016Z",
+      "id": "NEGtbMumyN4"
     }
   ],
   "badges": [
