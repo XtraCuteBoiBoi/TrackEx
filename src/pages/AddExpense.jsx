@@ -64,6 +64,7 @@ const AddExpense = ({ userId }) => {
                 setExpenseCategories(data)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
+                toast.error('Error fetching expense categories')
             }
         };
         loadExpenseCategories()
@@ -165,7 +166,7 @@ const AddExpense = ({ userId }) => {
         }
 
         // First Recorder (Record your first expense)
-        checkAndUnlockedBadge({
+        await checkAndUnlockedBadge({
             badgeId: 'DA4gEvdhS1g',
             userBadges: userBadges,
             setUserBadges: setUserBadges,
@@ -176,7 +177,7 @@ const AddExpense = ({ userId }) => {
         // if saved as template is checked, save expense details as saved template
         if (isChecked) {
             // Lazy Human Badge (Save an expense as Saved Template)
-            checkAndUnlockedBadge({
+            await checkAndUnlockedBadge({
                 badgeId: '3b9Ws2fKg8E',
                 userBadges: userBadges,
                 setUserBadges: setUserBadges,

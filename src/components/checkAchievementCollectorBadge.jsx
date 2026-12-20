@@ -1,7 +1,7 @@
 import toast from "react-hot-toast";
 import BadgeUnlockedToast from "./BadgeUnlockedToast";
 
-// achievement collector badge
+// badge collector badge
 async function checkAchievementCollectorBadge(userId, setUserBadges) {
     const userBadgesUrl = 'http://localhost:5050/userBadges'
 
@@ -10,15 +10,17 @@ async function checkAchievementCollectorBadge(userId, setUserBadges) {
     if (!badgeRes.ok) throw new Error('Failed to fetch updated badges');
     const latestBadges = await badgeRes.json();
 
+    const currentUserBadges = latestBadges.filter(badge => badge.userId === userId);
+
     const achievmentCollectorBadgeId = 'sq06s6fEJPg';
-    // check if user badge has achieved "Achievement Collector, Unlocked 3 achievements"
+    // check if user badge has achieved "Achievement Collector, Unlocked 3 badge"
     let foundAchievementCollectorBadge = latestBadges.find(badge => badge.badgeId === achievmentCollectorBadgeId);
 
     // if badge has achieved, exit the function 
-    if (foundAchievementCollectorBadge || latestBadges.length < 3) return;
+    if (foundAchievementCollectorBadge || currentUserBadges.length < 3) return;
 
-    // Achievement Collector badge not unlocked yet
-    if (!foundAchievementCollectorBadge && latestBadges.length >= 3) {
+    // Badge Collector badge not unlocked yet
+    if (!foundAchievementCollectorBadge && currentUserBadges.length >= 3) {
         const payload = {
             badgeId: achievmentCollectorBadgeId,
             userId: userId,
@@ -37,10 +39,10 @@ async function checkAchievementCollectorBadge(userId, setUserBadges) {
             // update latest badge into the list
             setUserBadges(currentBadges => [...currentBadges, updatedBadge]);
             // display toast notification
-            BadgeUnlockedToast('Achievement Unlocked!', "Achievement Collector")
+            BadgeUnlockedToast('Badge Unlocked!', "Badge Collector")
         } catch (e) {
             console.error("Badge creation error:", e);
-            toast.error("Expense added, but achievement could not be unlocked.");
+            toast.error("Expense added, but badge could not be unlocked.");
         }
     }
 };

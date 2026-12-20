@@ -7,7 +7,6 @@ import { useState, useEffect } from 'react';
 const Badges = () => {
     const [badges, setBadges] = useState([]);
     const [userBadges, setUserBadges] = useState([])
-    const [bgColour, setBgColour] = useState('#3643f5')
 
     // get all pre-defined badges
     useEffect(() => {
@@ -19,6 +18,7 @@ const Badges = () => {
                 setBadges(data)
             } catch (e) {
                 console.error('Error fetching badges');
+                toast.error('Unable to load predefined badges.')
             }
         };
         loadBadges();
@@ -34,6 +34,7 @@ const Badges = () => {
                 setUserBadges(data)
             } catch (e) {
                 console.error('Error fetching user badges');
+                toast.error('Unable to load your badges.')
             }
         };
         loadUserBadge();
@@ -74,7 +75,7 @@ const Badges = () => {
                     <span>{badge.description}</span>
                 </div>
                 {/* date */}
-                <div style={{ backgroundColor: isUnlocked ? bgColour : '#1b2452' }}>
+                <div style={{ backgroundColor: isUnlocked ? '#3643f5' : '#1b2452' }}>
                     <span>{isUnlocked ? formattedDate : 'Locked'}</span>
                 </div>
             </div>

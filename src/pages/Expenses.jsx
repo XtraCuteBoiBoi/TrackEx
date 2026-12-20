@@ -23,7 +23,7 @@ const Expenses = () => {
     const expensesUrl = `${hostUrl}/expenses`;
     const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
-    // fetch data
+    // load all expenses
     useEffect(() => {
         const loadExpenses = async () => {
             try {
@@ -33,6 +33,7 @@ const Expenses = () => {
                 setExpenses(data.reverse());
             } catch (e) {
                 console.error('Error fetching expenses:', e);
+                toast.error('Error fetching expenses')
             }
         };
         loadExpenses();
@@ -48,6 +49,7 @@ const Expenses = () => {
                 setExpenseCategories(data)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
+                toast.error('Error fetching expense categories')
             }
         };
         loadExpenseCategories()
@@ -117,7 +119,6 @@ const Expenses = () => {
         for (let i = 0; i < filteredExpenses.length; i++) {
             let expense = filteredExpenses[i]
             formattedDate = < FormattedDate inputDate={expense.purchasedDate} />;
-
 
             trList.push(
 

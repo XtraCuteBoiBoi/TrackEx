@@ -53,7 +53,7 @@ const ExpenseForm = ({
                 {/* checkbox */}
                 <div className='checkbox-save-template'>
                     <input type="checkbox" id="saveTemplate" onChange={handleCheckBoxChange} checked={isChecked} />
-                    <label htmlFor="saveTemplate">Save as Quick Add Template</label>
+                    <label htmlFor="saveTemplate">Save as Saved Template</label>
                 </div>
             </div>
             {/* userid */}

@@ -31,6 +31,7 @@ const SavedTemplates = () => {
                 setSavedTemplates(data)
             } catch (e) {
                 console.error('Error fetching saved templates')
+                toast.error('Error fetching saved templates')
             }
         };
         loadSavedTemplates();
@@ -45,7 +46,8 @@ const SavedTemplates = () => {
                 const data = await res.json();
                 setExpenseCategories(data)
             } catch (e) {
-                console.error('Error fetching expense categories:', e)
+                console.error('Error fetching expense categories:', e);
+                toast.error('Error fetching expense categories')
             }
         };
         loadExpenseCategories()

@@ -48,6 +48,7 @@ const UpdateSavedTemplate = ({ userId }) => {
                 setOriginalTemplate(data)
             } catch (e) {
                 console.error("Error fetching savedTemplate:", e);
+                toast.error('Error fetching saved template')
             }
         };
         loadSavedTemplateById();
@@ -62,7 +63,8 @@ const UpdateSavedTemplate = ({ userId }) => {
                 const data = await res.json();
                 setExpenseCategories(data)
             } catch (e) {
-                console.error('Error fetching expense categories:', e)
+                console.error('Error fetching expense categories:', e);
+                toast.error('Error fetching expense categories')
             }
         };
         loadExpenseCategories()
@@ -117,7 +119,7 @@ const UpdateSavedTemplate = ({ userId }) => {
         }
     };
 
-    // save and add savedTemplate after pressing "Add Expense" button
+    // save and add savedTemplate after pressing "Update Saved Template" button
     const handleFormSubmit = async (e) => {
         e.preventDefault();
 

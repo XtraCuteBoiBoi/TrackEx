@@ -44,13 +44,13 @@ const SignUp = () => {
         // get all users data first
         try {
             const res = await fetch(usersUrl);
-            if (!res.ok) throw new Error('Failed to create the user account!')
+            if (!res.ok) throw new Error('Failed to fetch users data!')
             const data = await res.json();
             users = data
 
         } catch (e) {
-            console.error('Error creating an account:', e);
-            toast.error('Error creating an account.')
+            console.error('Error retrieving users data:', e);
+            toast.error('Unable to retrieve user data.')
             setIsSubmitting(false);
             return;
         };

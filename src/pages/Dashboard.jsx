@@ -11,6 +11,7 @@ import EditButton from '../components/EditButton';
 import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
 import DialogPrompt from '../components/DialogPrompt';
+import SignOutButton from '../components/SignOutButton';
 
 
 const Dashboard = () => {
@@ -213,7 +214,6 @@ const Dashboard = () => {
         handleSetBudget()
     }
 
-
     const handleSetBudget = async () => {
         try {
             const budgetId = budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear).id
@@ -241,8 +241,8 @@ const Dashboard = () => {
 
             toast.success('Updated budget limit successfully!')
         } catch (e) {
-            console.error('Error setting budget limit:', e);
-            toast.error('Error setting budget limit');
+            console.error('Error updating budget limit:', e);
+            toast.error('Unable to update the budget limit');
         }
 
     }
@@ -321,9 +321,9 @@ const Dashboard = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='Dashboard' />
                     <div className="header-container">
-                        <span>Little Angel</span>
+                        <button type="button">Little Angel</button>
+                        <SignOutButton />
                         {/* <button type='button' onClick={() => navigate('/login')}>Sign Out</button> */}
-                        <span>Sign Out</span>
                     </div>
                 </div>
 
@@ -354,7 +354,7 @@ const Dashboard = () => {
                     </div>
                     {/* set budget + budget progress */}
                     <div className='set-budget-budget-progress-container'>
-                        <form className='set-budget-container' onClick={displayDialog}>
+                        <form className='set-budget-container' onClick={() => displayDialog(null)}>
                             <span>
                                 Set Monthly Budget Limit
                             </span>
@@ -438,7 +438,7 @@ const Dashboard = () => {
 
                     </table>
                 </div>
-
+                {/* update budget limit */}
                 {showDialog && !selectedExpenseId && (
                     <DialogPrompt
                         hasCancelled={handleCancel}
@@ -457,8 +457,8 @@ const Dashboard = () => {
                         }
                         confirmedText={'Set Budget Limit'} />
                 )}
-
-                {selectedExpenseId && showDialog && (
+                {/* delete expense */}
+                {showDialog && selectedExpenseId && (
                     <DialogPrompt
                         hasCancelled={handleCancel}
                         hasConfirmed={handleConfirmDelete}

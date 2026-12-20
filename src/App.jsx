@@ -37,7 +37,9 @@ function App() {
   )
 }
 
-export default App
+export default App;
+
+// Summary of Test Cases including positive/basic error handling cases https://ellipsus.com/read/nhJiH7eE0pMEzswtVTres/TrackEx-Test-Cases
 
 
 // 1. Toast tutorial: https://youtu.be/-ol2fideNwU

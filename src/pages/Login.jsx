@@ -54,13 +54,13 @@ const Login = () => {
         // get all users data first
         try {
             const res = await fetch(usersUrl);
-            if (!res.ok) throw new Error('Failed to create the user account!')
+            if (!res.ok) throw new Error('Failed to fetch users data!')
             const data = await res.json();
             users = data
 
         } catch (e) {
-            console.error('Error creating an account:', e);
-            toast.error('Error creating an account.')
+            console.error('Error retrieving users data:', e);
+            toast.error('Unable to retrieve user data.')
             setIsSubmitting(false);
             return;
         };
@@ -88,14 +88,14 @@ const Login = () => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error('Failed to create the user account!')
-            toast.success('Created your account successfully!')
+            if (!res.ok) throw new Error('Failed to login!')
+            toast.success('Login successfully!')
             setIsSubmitting(false);
             navigate('/')
 
         } catch (e) {
-            console.error('Error creating an account:', e);
-            toast.error('Error creating an account.')
+            console.error('Error logging in an account:', e);
+            toast.error('Unable to login.')
             setIsSubmitting(false);
             return;
         };

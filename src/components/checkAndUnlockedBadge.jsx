@@ -6,7 +6,6 @@ async function checkAndUnlockedBadge({
     userBadges,
     setUserBadges,
     userId,
-    timeStamp,
     badgeTitle
 }) {
     // check if user's badge is matched with the pre-defined badge id
@@ -15,6 +14,7 @@ async function checkAndUnlockedBadge({
     // badge not unlocked yet
     if (!foundBadge) {
         const userBadgesUrl = `http://localhost:5050/userBadges`;
+        const timeStamp = new Date().toISOString()
         const payload = {
             badgeId: badgeId,
             userId: userId,
@@ -31,10 +31,10 @@ async function checkAndUnlockedBadge({
 
             // get current badges and insert new data into the list
             setUserBadges(badges => [...badges, newlyAddedBadgeData])
-            BadgeUnlockedToast('Achievement Unlocked!', badgeTitle)
+            BadgeUnlockedToast('Badge Unlocked!', badgeTitle)
         } catch (e) {
             console.error("Error adding the badge:", e);
-            toast.error("Expense added, but achievement could not be unlocked.");
+            toast.error("Expense added, but badge could not be unlocked.");
         }
     }
 };

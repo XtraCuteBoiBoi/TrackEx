@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './QuickAddSideBar.css'
 import toast from 'react-hot-toast';
-import BadgeUnlockedToast from '../components/BadgeUnlockedToast';
 import DialogPrompt from './DialogPrompt';
+import checkAndUnlockedBadge from './checkAndUnlockedBadge';
 
 
 const QuickAddSideBar = ({
@@ -20,7 +20,7 @@ const QuickAddSideBar = ({
     template = null
 }) => {
     const [templates, setTemplates] = useState([]);
-    const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
+    // const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
     const [showDialog, setShowDialog] = useState(false);
     const navigate = useNavigate();
 
@@ -38,6 +38,7 @@ const QuickAddSideBar = ({
                 setTemplates(data)
             } catch (e) {
                 console.error('Error fetching saved templates')
+                toast.error('Error fetching saved templates')
             }
         }
         loadSavedTemplates();
@@ -53,6 +54,7 @@ const QuickAddSideBar = ({
                 setExpenseCategories(data)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
+                toast.error('Error fetching expense categories')
             }
         };
         loadExpenseCategories()
@@ -61,7 +63,6 @@ const QuickAddSideBar = ({
     const displayedTemplates = isSavedTemplate
         ? templates.filter((t) => t.id !== template.id)
         : templates;
-
 
     // map category from id to value
     let categoryNames = {}
@@ -79,51 +80,15 @@ const QuickAddSideBar = ({
 
         if (!enableAchievements) return;
 
-        const res = await fetch('http://localhost:5050/userBadges');
-        if (!res.ok) throw new Error('Failed to fetch user badges.')
-        const badges = await res.json();
-
-        const fastHandBadgeId = '2sTL2IjQH3E'
-
-        if (badges.some(badge => badge.badgeId === fastHandBadgeId && badge.userId === userId)) {
-            setHasAchievedBadge(true);
-            return;
-        }
-
-        // check if the user has achieved the badge using badge ID
-        let foundBadge = badges.find((badge) => badge.badgeId === fastHandBadgeId)
-        if (foundBadge) return;
-
-        const timeStamp = new Date().toISOString()
-
-        if (!foundBadge && !hasAchievedBadge) {
-            const badgeJSONData = {
-                badgeId: fastHandBadgeId,
-                userId: userId,
-                earnedAt: timeStamp,
-            };
-            // retrieve latest data in userBadges
-            try {
-                const badgeRes = await fetch('http://localhost:5050/userBadges', {
-                    method: 'POST',
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(badgeJSONData)
-                });
-                if (!badgeRes.ok) throw new Error('Failed to add badge!')
-
-                BadgeUnlockedToast('Achievement Unlocked!', "Fast Hand")
-                setHasAchievedBadge(true)
-
-                const data = await badgeRes.json();
-                const updatedBadges = [...userBadges, data];
-
-                setUserBadges(updatedBadges);
-                await checkAchievementCollectorBadge(userId, setUserBadges);
-            } catch (e) {
-                console.error("Quick Add Template error:", e);
-                toast.error("Quick Add error");
-            }
-        }
+        // Fast Hand (Quick Add an expense.)
+        await checkAndUnlockedBadge({
+            badgeId: '2sTL2IjQH3E',
+            userBadges: userBadges,
+            setUserBadges: setUserBadges,
+            userId: userId,
+            badgeTitle: 'Fast Hand'
+        })
+        await checkAchievementCollectorBadge(userId, setUserBadges);
     }
 
     // display confirmation prompt

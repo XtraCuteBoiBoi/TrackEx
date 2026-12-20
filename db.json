@@ -138,16 +138,6 @@
       "createdAt": "2026-12-18T16:47:54.144Z",
       "lastModified": "2026-12-18T16:47:54.144Z",
       "id": "2ZtqtpmCie4"
-    },
-    {
-      "expenseName": "Buy Chicken Breast NTUC",
-      "categoryId": "zovhu_x7Vmk",
-      "paidAmount": "8.10",
-      "purchasedDate": "2026-12-20",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-20T09:11:07.303Z",
-      "lastModified": "2026-12-20T09:11:07.303Z",
-      "id": "fkI_CdtnhRA"
     }
   ],
   "expenseCategories": [
@@ -216,12 +206,6 @@
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
       "id": "ucry8_i6d_0"
-    },
-    {
-      "categoryName": "lmao3",
-      "isPredefined": false,
-      "userId": "40H5LOCVJI0",
-      "id": "mkelBHz0yq4"
     }
   ],
   "savedTemplates": [
@@ -231,7 +215,7 @@
       "categoryId": "zovhu_x7Vmk",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-11-03T00:00:00Z",
-      "lastModified": "2026-11-03T00:00:00Z",
+      "lastModified": "2026-12-20T14:39:48.997Z",
       "id": "u65v2LgW380"
     },
     {
@@ -269,6 +253,15 @@
       "createdAt": "2026-12-18T16:47:54.144Z",
       "lastModified": "2026-12-19T14:36:57.452Z",
       "id": "7bO93yxA5aw"
+    },
+    {
+      "templateName": "Genki Sushi",
+      "defaultAmount": "30.20",
+      "categoryId": "WdsZGXF95Ik",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-20T14:07:19.705Z",
+      "lastModified": "2026-12-20T14:55:54.145Z",
+      "id": "8XJYdYL_FRg"
     }
   ],
   "badges": [
@@ -288,8 +281,8 @@
       "id": "2sTL2IjQH3E"
     },
     {
-      "title": "Achievement Collector",
-      "description": "Unlocked 3 achievements.",
+      "title": "Badge Collector",
+      "description": "Unlocked 3 badges.",
       "id": "sq06s6fEJPg"
     },
     {
@@ -309,23 +302,6 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-31T16:36:56.376Z",
       "id": "ADarssYknVk"
-    },
-    {
-      "badgeId": "2sTL2IjQH3E",
-      "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-20T09:10:21.291Z",
-      "id": "gzEeV56n_og"
-    },
-    {
-      "badgeId": "DA4gEvdhS1g",
-      "userId": "40H5LOCVJI0",
-      "id": "2ANzbm9g0KM"
-    },
-    {
-      "badgeId": "sq06s6fEJPg",
-      "userId": "40H5LOCVJI0",
-      "earnedAt": "2026-12-20T09:10:25.589Z",
-      "id": "Trr80_0UprY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

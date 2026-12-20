@@ -67,6 +67,7 @@ const UpdateExpense = ({ userId }) => {
                 setUserBadges(data)
             } catch (e) {
                 console.error('Error fetching user badges:', e)
+                toast.error('Unable to load your badges.')
             }
         };
         loadUserBadges()
@@ -82,6 +83,7 @@ const UpdateExpense = ({ userId }) => {
                 setExpenseCategories(data)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
+                toast.error('Error fetching expense categories')
             }
         };
         loadExpenseCategories()
@@ -188,7 +190,7 @@ const UpdateExpense = ({ userId }) => {
         // if saved as template is checked, save expense details as saved template
         if (isChecked) {
             // Lazy Human Badge (Save an expense as Saved Template)
-            checkAndUnlockedBadge({
+            await checkAndUnlockedBadge({
                 badgeId: '3b9Ws2fKg8E',
                 userBadges: userBadges,
                 setUserBadges: setUserBadges,

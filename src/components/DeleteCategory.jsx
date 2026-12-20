@@ -27,7 +27,7 @@ async function DeleteCategory({
     if (isCategoryPredefined) return toast.error('Predefined categories cannot be deleted.');
 
     // check if user tries to delete current category that is being used by this current template
-    if (retrievedData.categoryId === categoryId) return toast.error('Category is being used by this saved template.')
+    if (retrievedData.categoryId === categoryId) return toast.error('Category is being used by this expense/template.')
 
     if (!confirmedDelete) {
 
