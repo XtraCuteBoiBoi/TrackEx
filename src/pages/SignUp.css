@@ -6,16 +6,35 @@
 }
 
 .signup-form-container {
-    margin: 3.5rem auto;
+    margin: 1rem auto;
     width: 40%;
-    min-height: 80vh;
+    min-height: 95vh;
     background-color: var(--white);
     border: 1px solid var(--container-border);
     border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-image-container {
+    height: 2rem;
+    width: 2rem;
+    display: flex;
+    align-self: center;
+    justify-content: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+
+    img {
+
+        width: 4rem;
+        height: 4rem;
+        object-fit: contain;
+    }
 }
 
 .signup-form-container form {
-    padding: 1rem;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 3rem;
@@ -23,8 +42,8 @@
 }
 
 .form-header-container {
-    font-size: 2.5rem;
-    background-color: yellow;
+    font-size: 2rem;
+    font-weight: 600;
     width: 100%;
 }
 
@@ -33,27 +52,80 @@
     flex-direction: column;
     width: 100%;
     gap: 1rem;
-}
-
-.input-container {
-    display: flex;
-    flex-direction: column;
-    background-color: rgb(159, 159, 227);
-    align-items: flex-start;
 
     input {
         width: 100%;
     }
 }
 
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.password-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 1;
+    text-align: left;
+}
+
+.input-btn-container {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+    position: relative;
+
+    >div:first-child {
+        flex: 1;
+    }
+
+    >div:last-child {
+        position: absolute;
+        right: 5px;
+        top: 12%;
+
+    }
+
+    button {
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: none;
+    }
+
+}
+
 .signup-btn-container {
     display: flex;
     justify-content: center;
-    background-color: yellow;
-
     width: 100%;
 
     button {
+        width: 100%;
         padding: 0.6rem 2rem;
     }
+}
+
+.footer-container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.2rem;
+
+    button {
+        color: black;
+        background-color: white;
+        border: 0;
+        border-bottom: 2px solid var(--primary);
+        border-radius: 0;
+        font-size: 1rem;
+        padding: 0
+    }
+
 }

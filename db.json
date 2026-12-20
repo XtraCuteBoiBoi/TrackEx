@@ -2,13 +2,44 @@
   "users": [
     {
       "userName": "Little Angel",
+      "email": "123@gmail.com",
       "password": "123",
       "id": "40H5LOCVJI0"
     },
     {
       "userName": "Little Jorell",
       "password": "123",
+      "email": "wow@gmail.com",
       "id": "h_FjTaQOJvA"
+    },
+    {
+      "username": "adadad",
+      "email": "1234@gmail.com",
+      "password": "123456",
+      "created": "2026-12-20T07:05:04.236Z",
+      "lastModified": "2026-12-20T07:05:04.236Z",
+      "id": "etjlFr3_kb0"
+    },
+    {
+      "email": "1234@gmail.com",
+      "password": "12",
+      "created": "2026-12-20T07:17:25.729Z",
+      "lastModified": "2026-12-20T07:17:25.729Z",
+      "id": "-wmFPo9tN4E"
+    },
+    {
+      "email": "123@gmail.com",
+      "password": "12",
+      "created": "2026-12-20T07:49:28.253Z",
+      "lastModified": "2026-12-20T07:49:28.253Z",
+      "id": "8u-EeN5tPNE"
+    },
+    {
+      "email": "123@gmail.com",
+      "password": "1",
+      "created": "2026-12-20T07:49:44.193Z",
+      "lastModified": "2026-12-20T07:49:44.193Z",
+      "id": "2-tlIYujGMo"
     }
   ],
   "budgets": [
