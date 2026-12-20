@@ -215,7 +215,7 @@ const UpdateExpense = ({ userId }) => {
             }
         }
         await checkAchievementCollectorBadge(userId, setUserBadges);
-        navigate("/expenses")
+        navigate(-1)
     }
 
     return (

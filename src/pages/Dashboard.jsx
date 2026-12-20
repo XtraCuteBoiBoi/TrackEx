@@ -3,7 +3,7 @@ import './Dashboard.css'
 import PageHeading from '../components/PageHeading';
 import DisplayContainer from "../components/DisplayContainer"
 import { useState, useEffect } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import ProgressBar from '../components/ProgressBar';
 import DonutChart from '../components/DonutChart';
 import toast from 'react-hot-toast';
@@ -17,6 +17,7 @@ const Dashboard = () => {
     const [expenses, setExpenses] = useState([])
     const [expenseCategories, setExpenseCategories] = useState([])
     const [budgets, setBudgets] = useState([])
+    const [selectedExpenseId, setSelectedExpenseId] = useState(null)
     const todayDate = String(new Date().getDate()).padStart(2, "0");
     const todayMonth = String(new Date().getMonth() + 1).padStart(2, "0");
     // const todayMonth = String(11);
@@ -25,7 +26,6 @@ const Dashboard = () => {
     const [currentYear, setCurrentYear] = useState(todayYear) // create dropdown menu for year if got time
     const [showDialog, setShowDialog] = useState(false);
     const [budgetLimitInput, setBudgetLimitInput] = useState('')
-    const [updatedBudgetLimit, setUpdatedBudgetLimit] = useState(0);
     const hostUrl = 'http://localhost:5050';
     const navigate = useNavigate();
 
@@ -196,14 +196,16 @@ const Dashboard = () => {
     let budgetLimit = Number(budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear)?.budgetLimit || 0);
 
     // display confirmation prompt
-    const displayDialog = () => {
+    const displayDialog = (expenseId) => {
         setShowDialog(true);
+        setSelectedExpenseId(expenseId)
     }
 
     // cancel button in confirmation prompt
     const handleCancel = () => {
         setShowDialog(false)
         setBudgetLimitInput('');
+        setSelectedExpenseId(null)
     };
 
     // delete button in confirmaiton prompt
@@ -235,7 +237,6 @@ const Dashboard = () => {
 
             // update budgets if found same budget ID, else keep the orignal budget
             setBudgets(budgets.map((budget) => budget.id === data.id ? data : budget));
-            setUpdatedBudgetLimit(Number(data.budgetLimit))
             setShowDialog(false);
 
             toast.success('Updated budget limit successfully!')
@@ -252,13 +253,38 @@ const Dashboard = () => {
     const amountCurrentSpendPercentage = spendAmount / budgetLimit * 100;
     const amountSpentLeftPercentage = 100 - amountCurrentSpendPercentage;
 
+    // delete button in confirmaiton prompt
+    const handleConfirmDelete = () => {
+        handleDelete(selectedExpenseId)
+    }
+
+    // delete function
+    const handleDelete = async (id) => {
+        try {
+            const res = await fetch(`http://localhost:5050/expenses/${id}`, {
+                method: "DELETE"
+            });
+            if (!res.ok) throw new Error('Failed to delete expense');
+            // keep expenses that does not meet the given ID using filter
+            setExpenses((prev) => prev.filter((s) => s.id !== id));
+            toast.success('Deleted expense successfully!')
+            navigate('/')
+
+            setShowDialog(false)
+            setSelectedExpenseId(null)
+        } catch (e) {
+            console.error('Error deleting expense:', e)
+            toast.error("Unable to delete an expense.");
+        }
+    }
+
     // store all tr elements in a list
     let trList = [];
     let formattedDate = '';
 
     let i = 0;
     // sort list from latest to oldest using purchased date
-    let sortedExpenses = [...expenses].sort((a, b) => b.purchasedDate.localeCompare(a.purchasedDate))
+    let sortedExpenses = [...expenses].reverse().sort((a, b) => b.purchasedDate.localeCompare(a.purchasedDate))
 
     while (i < 5 && i < sortedExpenses.length) {
         let expense = sortedExpenses[i]
@@ -273,7 +299,7 @@ const Dashboard = () => {
                 <td>
                     <div className='actions-container'>
                         <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
-                        <DeleteButton setExpenses={setExpenses} expenseId={expense.id} />
+                        <DeleteButton onClick={() => displayDialog(expense.id)} />
                     </div>
                 </td>
             </tr>)
@@ -413,7 +439,7 @@ const Dashboard = () => {
                     </table>
                 </div>
 
-                {showDialog && (
+                {showDialog && !selectedExpenseId && (
                     <DialogPrompt
                         hasCancelled={handleCancel}
                         hasConfirmed={handleConfirmSetBudgetLimit}
@@ -431,6 +457,26 @@ const Dashboard = () => {
                         }
                         confirmedText={'Set Budget Limit'} />
                 )}
+
+                {selectedExpenseId && showDialog && (
+                    <DialogPrompt
+                        hasCancelled={handleCancel}
+                        hasConfirmed={handleConfirmDelete}
+                        title={'Delete Record'}
+                        content={
+                            <>
+                                <span>
+                                    Are you sure to delete this record?
+                                </span>
+                                <span>
+                                    This action cannot be undone.
+                                </span>
+                            </>
+                        }
+                        confirmedText={'Delete'} />
+                )}
+
+
 
 
             </main>

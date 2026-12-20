@@ -35,7 +35,7 @@ const SignUp = () => {
         if (username.length > 50) return toast.error('Too many characters for a username. Please shorten to less than or equal to 50 characters');
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email.trim())) return toast.error('Please enter a valid email address!');
-        if (password.length <= 5) return toast.error('Too short for a password. Please add at least 5 characters to strengthen your password.')
+        if (password.length <= 4) return toast.error('Too short for a password. Please add at least 5 characters to strengthen your password.')
         if (password.length > 128) return toast.error('Password cannot exceed 128 characters.');
 
         const usersUrl = 'http://localhost:5050/users';
@@ -75,6 +75,7 @@ const SignUp = () => {
             if (!res.ok) throw new Error('Failed to create the user account!')
             toast.success('Created your account successfully!')
             setIsSubmitting(false);
+            navigate('/login')
 
         } catch (e) {
             console.error('Error creating an account:', e);
@@ -82,7 +83,7 @@ const SignUp = () => {
             setIsSubmitting(false);
             return;
         };
-        navigate('/')
+
     };
 
 

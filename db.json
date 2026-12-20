@@ -7,39 +7,12 @@
       "id": "40H5LOCVJI0"
     },
     {
-      "userName": "Little Jorell",
-      "password": "123",
-      "email": "wow@gmail.com",
-      "id": "h_FjTaQOJvA"
-    },
-    {
-      "username": "adadad",
-      "email": "1234@gmail.com",
-      "password": "123456",
-      "created": "2026-12-20T07:05:04.236Z",
-      "lastModified": "2026-12-20T07:05:04.236Z",
-      "id": "etjlFr3_kb0"
-    },
-    {
-      "email": "1234@gmail.com",
-      "password": "12",
-      "created": "2026-12-20T07:17:25.729Z",
-      "lastModified": "2026-12-20T07:17:25.729Z",
-      "id": "-wmFPo9tN4E"
-    },
-    {
-      "email": "123@gmail.com",
-      "password": "12",
-      "created": "2026-12-20T07:49:28.253Z",
-      "lastModified": "2026-12-20T07:49:28.253Z",
-      "id": "8u-EeN5tPNE"
-    },
-    {
-      "email": "123@gmail.com",
-      "password": "1",
-      "created": "2026-12-20T07:49:44.193Z",
-      "lastModified": "2026-12-20T07:49:44.193Z",
-      "id": "2-tlIYujGMo"
+      "username": "test1",
+      "email": "test1@gmail.com",
+      "password": "12345",
+      "created": "2026-12-20T08:13:09.733Z",
+      "lastModified": "2026-12-20T08:13:09.733Z",
+      "id": "ebZzA5kq4gg"
     }
   ],
   "budgets": [
@@ -167,24 +140,14 @@
       "id": "2ZtqtpmCie4"
     },
     {
-      "expenseName": "adada",
-      "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "22.00",
+      "expenseName": "Buy Chicken Breast NTUC",
+      "categoryId": "zovhu_x7Vmk",
+      "paidAmount": "8.10",
       "purchasedDate": "2026-12-20",
       "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T16:56:22.558Z",
-      "lastModified": "2026-12-19T16:56:22.558Z",
-      "id": "2qtP7DuM2G4"
-    },
-    {
-      "expenseName": "try again",
-      "categoryId": "qFj3F7Q9jZU",
-      "paidAmount": "232.00",
-      "purchasedDate": "2026-12-20",
-      "userId": "40H5LOCVJI0",
-      "createdAt": "2026-12-19T16:56:32.185Z",
-      "lastModified": "2026-12-19T16:56:32.185Z",
-      "id": "DL_hTZMfNZs"
+      "createdAt": "2026-12-20T09:11:07.303Z",
+      "lastModified": "2026-12-20T09:11:07.303Z",
+      "id": "fkI_CdtnhRA"
     }
   ],
   "expenseCategories": [
@@ -346,6 +309,23 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-31T16:36:56.376Z",
       "id": "ADarssYknVk"
+    },
+    {
+      "badgeId": "2sTL2IjQH3E",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-20T09:10:21.291Z",
+      "id": "gzEeV56n_og"
+    },
+    {
+      "badgeId": "DA4gEvdhS1g",
+      "userId": "40H5LOCVJI0",
+      "id": "2ANzbm9g0KM"
+    },
+    {
+      "badgeId": "sq06s6fEJPg",
+      "userId": "40H5LOCVJI0",
+      "earnedAt": "2026-12-20T09:10:25.589Z",
+      "id": "Trr80_0UprY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

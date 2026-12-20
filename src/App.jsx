@@ -1,4 +1,5 @@
 import './App.css'
+import { Navigate } from 'react-router'
 import { Routes, Route } from "react-router"
 import SignUp from './pages/SignUp'
 import Login from './pages/Login'
@@ -15,6 +16,7 @@ import Badges from "./pages/Badges"
 function App() {
   // fixed userId for testing
   const userId = "40H5LOCVJI0";
+
 
   return (
     <>

@@ -47,7 +47,6 @@ const Login = () => {
         if (!email.trim() || !password.trim()) return toast.error('Please fill in all fields!')
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailRegex.test(email.trim())) return toast.error('Please enter a valid email address!');
-        if (password.length > 128) return toast.error('Password cannot exceed 128 characters.');
 
         const usersUrl = 'http://localhost:5050/users';
         let users = []
@@ -92,6 +91,7 @@ const Login = () => {
             if (!res.ok) throw new Error('Failed to create the user account!')
             toast.success('Created your account successfully!')
             setIsSubmitting(false);
+            navigate('/')
 
         } catch (e) {
             console.error('Error creating an account:', e);
@@ -99,7 +99,7 @@ const Login = () => {
             setIsSubmitting(false);
             return;
         };
-        navigate('/')
+
     };
 
     const handleFailedLogin = () => {
