@@ -9,6 +9,7 @@ import EditButton from '../components/EditButton';
 import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
 import DialogPrompt from '../components/DialogPrompt';
+import SignOutButton from "../components/SignOutButton";
 
 
 const Expenses = () => {
@@ -155,8 +156,8 @@ const Expenses = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='My Expenses' />
                     <div className="header-container">
-                        <span>Little Angel</span>
-                        <span>Sign Out</span>
+                        <button type="button">Little Angel</button>
+                        <SignOutButton />
                     </div>
                 </div>
 

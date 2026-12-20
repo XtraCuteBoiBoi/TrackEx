@@ -12,6 +12,7 @@ import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
 import ExpenseForm from '../components/ExpenseForm';
 import checkAndUnlockedBadge from '../components/checkAndUnlockedBadge';
+import SignOutButton from '../components/SignOutButton';
 
 
 const AddExpense = ({ userId }) => {
@@ -231,8 +232,8 @@ const AddExpense = ({ userId }) => {
                         <PageHeading heading='Add Expense' />
                     </div>
                     <div className="header-container">
-                        <span>Little Angel</span>
-                        <span>Sign Out</span>
+                        <button type="button">Little Angel</button>
+                        <SignOutButton />
                     </div>
                 </div>
 

@@ -1,8 +1,9 @@
 import './Badges.css';
+import { useState, useEffect } from 'react';
 import SideBar from "../components/SideBar";
 import PageHeading from "../components/PageHeading"
 import BadgeImage from "../assets/logo.png"
-import { useState, useEffect } from 'react';
+import SignOutButton from '../components/SignOutButton'
 
 const Badges = () => {
     const [badges, setBadges] = useState([]);
@@ -107,8 +108,8 @@ const Badges = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='Badges' />
                     <div className="header-container">
-                        <span>Little Angel</span>
-                        <span>Sign Out</span>
+                        <button type="button">Little Angel</button>
+                        <SignOutButton />
                     </div>
                 </div>
 

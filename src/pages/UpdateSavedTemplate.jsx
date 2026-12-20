@@ -1,3 +1,4 @@
+import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from "react-router";
 import PageHeading from '../components/PageHeading';
@@ -5,14 +6,11 @@ import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
 import PopulateDataFromSavedTemplate from '../components/PopulateDataFromSavedTemplate';
 import ResetButton from '../components/ResetButton';
-import toast from 'react-hot-toast';
-import CategoryDropDownMenu from '../components/CategoryDropdownMenu';
 import CreateCategory from '../components/CreateCategory';
 import DeleteCategory from '../components/DeleteCategory';
 import CategoryDialog from '../components/CategoryDialog';
-import InputLabel from '../components/InputLabel';
-import SubmitFormButton from '../components/SubmitFormButton';
 import SavedTemplateForm from '../components/SavedTemplateForm';
+import SignOutButton from '../components/SignOutButton';
 
 
 const UpdateSavedTemplate = ({ userId }) => {
@@ -181,8 +179,8 @@ const UpdateSavedTemplate = ({ userId }) => {
                         <PageHeading heading='Update Saved Template' />
                     </div>
                     <div className="header-container">
-                        <span>Little Angel</span>
-                        <span>Sign Out</span>
+                        <button type="button">Little Angel</button>
+                        <SignOutButton />
                     </div>
                 </div>
 

@@ -1,12 +1,14 @@
 import "./SavedTemplates.css"
+import toast from "react-hot-toast";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
 import EditButton from '../components/EditButton'
 import DeleteButton from '../components/DeleteButton'
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
 import DialogPrompt from "../components/DialogPrompt";
-import toast from "react-hot-toast";
+import SignOutButton from '../components/SignOutButton'
+
 
 const SavedTemplates = () => {
     const [originalSavedTemplates, setOriginalSavedTemplates] = useState([]) // save original state of the list
@@ -212,8 +214,8 @@ const SavedTemplates = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='Saved Templates' />
                     <div className="header-container">
-                        <span>Little Angel</span>
-                        <span>Sign Out</span>
+                        <button type="button">Little Angel</button>
+                        <SignOutButton />
                     </div>
                 </div>
                 {/* sorting */}

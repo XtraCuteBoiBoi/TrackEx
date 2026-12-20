@@ -323,7 +323,6 @@ const Dashboard = () => {
                     <div className="header-container">
                         <button type="button">Little Angel</button>
                         <SignOutButton />
-                        {/* <button type='button' onClick={() => navigate('/login')}>Sign Out</button> */}
                     </div>
                 </div>
 

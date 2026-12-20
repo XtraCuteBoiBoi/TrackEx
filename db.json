@@ -3,7 +3,7 @@
     {
       "userName": "Little Angel",
       "email": "123@gmail.com",
-      "password": "123",
+      "password": "12345",
       "id": "40H5LOCVJI0"
     },
     {
@@ -13,6 +13,13 @@
       "created": "2026-12-20T08:13:09.733Z",
       "lastModified": "2026-12-20T08:13:09.733Z",
       "id": "ebZzA5kq4gg"
+    },
+    {
+      "email": "123@gmail.com",
+      "password": "12345",
+      "created": "2026-12-20T15:52:46.452Z",
+      "lastModified": "2026-12-20T15:52:46.452Z",
+      "id": "mNTUm-nqeFs"
     }
   ],
   "budgets": [
