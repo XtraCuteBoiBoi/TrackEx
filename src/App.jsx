@@ -15,7 +15,7 @@ import Badges from "./pages/Badges"
 
 function App() {
   // fixed userId for testing
-  const userId = "40H5LOCVJI0";
+  // const userId = "40H5LOCVJI0";
 
 
   return (
@@ -26,11 +26,11 @@ function App() {
         <Route path='/signup' element={<SignUp />} />
         <Route path='/login' element={<Login />} />
         <Route path="/expenses" element={<Expenses />} />
-        <Route path="/add-expense" element={<AddExpense userId={userId} />} />
-        <Route path="/edit-expense/:id" element={<UpdateExpense userId={userId} />} />
+        <Route path="/add-expense" element={<AddExpense />} />
+        <Route path="/edit-expense/:id" element={<UpdateExpense />} />
         <Route path="/saved-templates" element={<SavedTemplates />} />
-        <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate userId={userId} />} />
-        <Route path="/badges" element={<Badges userId={userId} />} />
+        <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate />} />
+        <Route path="/badges" element={<Badges />} />
         {/* <Route path="/*" element={<NotFound />} /> */}
       </Routes>
     </>
@@ -50,3 +50,5 @@ export default App;
 //    Used at: getRandomHex() in Dashboard.jsx
 // 5. Navigate previous page (-1 to go previous page based web history): https://programmingarehard.com/2025/01/13/maybe-dont-navigate-1.html/
 //    Used at: UpdateExpense.jsx in BackButton component
+// 6. Use useSearchParams(): https://reactrouter.com/api/hooks/useSearchParams
+//    Used at: Every page

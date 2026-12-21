@@ -50,13 +50,6 @@ const SavedTemplateForm = ({
             {/* reset + add savedTemplate button */}
             <div className='call-to-action-button-container'>
                 {resetBtn}
-                {/* <ResetButton
-                    expense={setSavedTemplate}
-                    hasData={setHasData}
-                    userId={userId}
-                    isSavedTemplate={true}
-                    originalData={originalTemplate} /> */}
-                {/* <SubmitFormButton onClick={(e) => handleFormSubmit(e)} btnTxt={'Update Saved Template'} /> */}
                 <SubmitFormButton onClick={(e) => handleFormSubmit(e)} btnTxt={submitBtnTxt} />
             </div>
 

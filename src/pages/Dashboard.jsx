@@ -3,7 +3,7 @@ import './Dashboard.css'
 import PageHeading from '../components/PageHeading';
 import DisplayContainer from "../components/DisplayContainer"
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import ProgressBar from '../components/ProgressBar';
 import DonutChart from '../components/DonutChart';
 import toast from 'react-hot-toast';
@@ -12,6 +12,7 @@ import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
 import DialogPrompt from '../components/DialogPrompt';
 import SignOutButton from '../components/SignOutButton';
+import UsernameButton from '../components/UsernameButton';
 
 
 const Dashboard = () => {
@@ -26,15 +27,17 @@ const Dashboard = () => {
     const [currentMonth, setCurrentMonth] = useState(todayMonth)
     const [currentYear, setCurrentYear] = useState(todayYear) // create dropdown menu for year if got time
     const [showDialog, setShowDialog] = useState(false);
-    const [budgetLimitInput, setBudgetLimitInput] = useState('')
+    const [budgetLimitInput, setBudgetLimitInput] = useState('');
     const hostUrl = 'http://localhost:5050';
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const userId = searchParams.get('id');
 
     // load expenses
     useEffect(() => {
         const loadExpense = async () => {
             try {
-                const res = await fetch(`${hostUrl}/expenses`);
+                const res = await fetch(`${hostUrl}/expenses?userId=${userId}`);
                 if (!res.ok) throw new Error('Failed to fetch expenses')
                 const data = await res.json();
                 setExpenses(data)
@@ -44,7 +47,7 @@ const Dashboard = () => {
             };
         };
         loadExpense()
-    }, []);
+    }, [userId]);
 
     // load expense categories
     useEffect(() => {
@@ -53,20 +56,22 @@ const Dashboard = () => {
                 const res = await fetch(`${hostUrl}/expenseCategories`);
                 if (!res.ok) throw new Error('Failed to fetch expenses categories')
                 const data = await res.json();
-                setExpenseCategories(data)
+                const filteredExpenseCategories = data.filter((category) => category.userId === null || category.userId === userId)
+                setExpenseCategories(filteredExpenseCategories)
+
             } catch (e) {
                 console.error('Error fetching expense categories');
                 toast.error('Error fetching expense categories')
             };
         };
         loadCategories()
-    }, []);
+    }, [userId]);
 
     // load budgets
     useEffect(() => {
         const loadBudgetLimit = async () => {
             try {
-                const res = await fetch(`${hostUrl}/budgets`);
+                const res = await fetch(`${hostUrl}/budgets?userId=${userId}`);
                 if (!res.ok) throw new Error('Failed to fetch budget')
                 const data = await res.json();
                 setBudgets(data)
@@ -76,7 +81,8 @@ const Dashboard = () => {
             };
         };
         loadBudgetLimit()
-    }, []);
+    }, [userId]);
+
 
     const months = {
         1: 'January',
@@ -135,7 +141,7 @@ const Dashboard = () => {
         spendAmount += Number(expense.paidAmount)
     })
 
-    let highestSpentCategoryName = '';
+    let highestSpentCategoryName = 'No Category';
     let highestSpentCategoryValue = 0;
 
     // check for highest category count
@@ -200,6 +206,9 @@ const Dashboard = () => {
     const displayDialog = (expenseId) => {
         setShowDialog(true);
         setSelectedExpenseId(expenseId)
+        if (expenseId === null) {
+            setBudgetLimitInput(budgetLimit.toFixed(2));
+        }
     }
 
     // cancel button in confirmation prompt
@@ -216,30 +225,47 @@ const Dashboard = () => {
 
     const handleSetBudget = async () => {
         try {
-            const budgetId = budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear).id
-            if (!budgetId) return toast.error('Budget not found');
+            const foundBudget = budgets.find((budget) => budget.budgetMonth == currentMonth && budget.budgetYear == currentYear)
 
             const budgetLimitJSONData = {
-                budgetLimit: budgetLimitInput,
+                budgetLimit: String(budgetLimitInput === '' ? budgetLimit : budgetLimitInput),
                 budgetMonth: currentMonth,
                 budgetYear: currentYear,
-                userId: "40H5LOCVJI0",
+                userId: userId,
+            }
+            if (foundBudget) {
+                const res = await fetch(`${hostUrl}/budgets/${foundBudget.id}`, {
+                    method: 'PUT',
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(budgetLimitJSONData)
+                })
+                if (!res.ok) throw new Error('Failed to update budget limit');
+
+                const data = await res.json();
+
+                // update budgets if found same budget ID, else keep the orignal budget
+                setBudgets(budgets.map((budget) => budget.id === data.id ? data : budget));
+                setShowDialog(false);
+
+                toast.success('Updated budget limit successfully!')
+            } else {
+                const res = await fetch(`${hostUrl}/budgets`, {
+                    method: 'POST',
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(budgetLimitJSONData)
+                });
+
+                if (!res.ok) throw new Error('Failed to create budget');
+
+                const data = await res.json();
+
+                setBudgets((prev) => [...prev, data]);
+                setShowDialog(false)
+
+                toast.success('Created budget successfully!');
             }
 
-            const res = await fetch(`${hostUrl}/budgets/${budgetId}`, {
-                method: 'PUT',
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(budgetLimitJSONData)
-            })
-            if (!res.ok) throw new Error('Failed to update budget limit');
 
-            const data = await res.json();
-
-            // update budgets if found same budget ID, else keep the orignal budget
-            setBudgets(budgets.map((budget) => budget.id === data.id ? data : budget));
-            setShowDialog(false);
-
-            toast.success('Updated budget limit successfully!')
         } catch (e) {
             console.error('Error updating budget limit:', e);
             toast.error('Unable to update the budget limit');
@@ -268,7 +294,6 @@ const Dashboard = () => {
             // keep expenses that does not meet the given ID using filter
             setExpenses((prev) => prev.filter((s) => s.id !== id));
             toast.success('Deleted expense successfully!')
-            navigate('/')
 
             setShowDialog(false)
             setSelectedExpenseId(null)
@@ -298,17 +323,22 @@ const Dashboard = () => {
                 <td>{expense.paidAmount}</td>
                 <td>
                     <div className='actions-container'>
-                        <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
+                        <EditButton onClick={() => navigate(`/edit-expense/${expense.id}?id=${userId}`)} />
                         <DeleteButton onClick={() => displayDialog(expense.id)} />
                     </div>
                 </td>
             </tr>)
         i++;
+    };
+
+    const handleMonthChange = (e) => {
+        setCurrentMonth(e.target.value);
+        setBudgetLimitInput('');
+        setSearchParams((searchParams) => {
+            searchParams.set("month", months[e.target.value].toLowerCase())
+            return searchParams;
+        })
     }
-
-
-
-
 
 
     return (
@@ -321,7 +351,7 @@ const Dashboard = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='Dashboard' />
                     <div className="header-container">
-                        <button type="button">Little Angel</button>
+                        <UsernameButton />
                         <SignOutButton />
                     </div>
                 </div>
@@ -339,7 +369,7 @@ const Dashboard = () => {
                     <div className="chart-container">
                         <div className="chart-heading">
                             <span>Spending Breakdown</span>
-                            <select value={currentMonth} onChange={(e) => { setCurrentMonth(e.target.value); setBudgetLimitInput(''); }}>
+                            <select value={currentMonth} onChange={(e) => handleMonthChange(e)}>
                                 {dropDownMenu}
                             </select>
                         </div>
@@ -355,7 +385,14 @@ const Dashboard = () => {
                     <div className='set-budget-budget-progress-container'>
                         <form className='set-budget-container' onClick={() => displayDialog(null)}>
                             <span>
-                                Set Monthly Budget Limit
+                                {budgets.length > 0
+                                    ?
+                                    'Update '
+                                    :
+                                    'Set '
+                                }
+                                Monthly Budget Limit
+
                             </span>
                             <span>
                                 <svg viewBox="-19.04 0 75.804 75.804" xmlns="http://www.w3.org/2000/svg" fill="#000000"
@@ -413,7 +450,7 @@ const Dashboard = () => {
                 <div className="recent-transactions-wrapper">
                     <div className="recent-transactions-container">
                         <span>Recent Transactions</span>
-                        <button onClick={() => navigate('/expenses')}>View All</button>
+                        <button onClick={() => navigate(`/expenses?id=${userId}`)}>View All</button>
                     </div>
 
                     {/* table content */}
@@ -442,13 +479,16 @@ const Dashboard = () => {
                     <DialogPrompt
                         hasCancelled={handleCancel}
                         hasConfirmed={handleConfirmSetBudgetLimit}
-                        title={'Set Budget Limit'}
+                        title={budgets.length > 0
+                            ? 'Update Budget Limit'
+                            : 'Set Budget Limit'
+                        }
                         content={
                             <>
                                 <input
                                     className='confirmation-prompt-input'
                                     type="number"
-                                    value={budgetLimitInput || budgetLimit.toFixed(2)}
+                                    value={budgetLimitInput}
                                     onChange={(e) => setBudgetLimitInput(e.target.value)}
                                     placeholder='$1200'
                                     required />

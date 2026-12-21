@@ -7,11 +7,11 @@ async function CreateCategory({
     setExpenseCategories,
     setShowCreateDialog,
 }) {
-    if (!value || !value.trim()) return toast.error('Value cannot be in empty!')
+    console.log(value)
+    if (!value || !value.trim() || value.length === 0 || value === '') return toast.error('Value cannot be in empty!')
+    console.log('boi', !value.trim())
 
-    console.log('Create Category value', value)
     let foundSameCategory = expenseCategories.find((category) => category.categoryName.trim().toLowerCase() === value.trim().toLowerCase())
-
     // if same category name found, send a notification
     if (foundSameCategory) return toast.error('Category already exists. Please choose another name.');
 
@@ -30,7 +30,6 @@ async function CreateCategory({
         })
         if (!res.ok) throw new Error('Failed to add an expense category.');
         const data = await res.json();
-        console.log('Inserted Data:', data)
 
         // update existing list and add on newly created category 
         setExpenseCategories((categories) => [...categories, data])

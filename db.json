@@ -1,25 +1,28 @@
 {
   "users": [
     {
-      "userName": "Little Angel",
+      "username": "Little Angel",
       "email": "123@gmail.com",
       "password": "12345",
+      "created": "2026-12-10T08:13:09.733Z",
+      "lastModified": "2026-12-10T08:13:09.733Z",
       "id": "40H5LOCVJI0"
     },
     {
       "username": "test1",
       "email": "test1@gmail.com",
-      "password": "12345",
+      "password": "test1",
       "created": "2026-12-20T08:13:09.733Z",
       "lastModified": "2026-12-20T08:13:09.733Z",
       "id": "ebZzA5kq4gg"
     },
     {
-      "email": "123@gmail.com",
+      "username": "test2",
+      "email": "test2@gmail.com",
       "password": "12345",
-      "created": "2026-12-20T15:52:46.452Z",
-      "lastModified": "2026-12-20T15:52:46.452Z",
-      "id": "mNTUm-nqeFs"
+      "created": "2026-12-21T15:30:01.986Z",
+      "lastModified": "2026-12-21T15:30:01.986Z",
+      "id": "jtQ1P2-cXMU"
     }
   ],
   "budgets": [
@@ -38,11 +41,25 @@
       "id": "aYXGvGl9QgK"
     },
     {
-      "budgetLimit": "1500.00",
+      "budgetLimit": "1500",
       "budgetMonth": "12",
       "budgetYear": "2026",
       "userId": "40H5LOCVJI0",
       "id": "aYXGvGl9QgI"
+    },
+    {
+      "budgetLimit": "500",
+      "budgetMonth": "12",
+      "budgetYear": "2026",
+      "userId": "ebZzA5kq4gg",
+      "id": "tYXGvGl9QgZ"
+    },
+    {
+      "budgetLimit": "3",
+      "budgetMonth": "12",
+      "budgetYear": "2026",
+      "userId": "jtQ1P2-cXMU",
+      "id": "oo1HlQ79V7M"
     }
   ],
   "expenses": [
@@ -145,6 +162,46 @@
       "createdAt": "2026-12-18T16:47:54.144Z",
       "lastModified": "2026-12-18T16:47:54.144Z",
       "id": "2ZtqtpmCie4"
+    },
+    {
+      "expenseName": "updated expense 7.58pm",
+      "categoryId": "JE3jSeAOAqA",
+      "paidAmount": "8.10",
+      "purchasedDate": "2026-12-21",
+      "userId": "ebZzA5kq4gg",
+      "createdAt": "2026-12-21T09:31:50.124Z",
+      "lastModified": "2026-12-21T12:05:19.018Z",
+      "id": "SM5NxDcdqZD"
+    },
+    {
+      "expenseName": "wos",
+      "categoryId": "JE3jSeAOAqA",
+      "paidAmount": "30.10",
+      "purchasedDate": "2026-12-21",
+      "userId": "ebZzA5kq4gg",
+      "createdAt": "2026-12-21T11:58:15.911Z",
+      "lastModified": "2026-12-21T12:04:40.139Z",
+      "id": "bZc0GRmxnw8"
+    },
+    {
+      "expenseName": "john",
+      "categoryId": "WdsZGXF95Ik",
+      "paidAmount": "30.20",
+      "purchasedDate": "2026-12-21",
+      "userId": "ebZzA5kq4gg",
+      "createdAt": "2026-12-21T12:14:06.457Z",
+      "lastModified": "2026-12-21T12:15:23.716Z",
+      "id": "PNO1Pdyg4Mc"
+    },
+    {
+      "expenseName": "Screwdrivers set",
+      "categoryId": "u2bszVxj9kE",
+      "paidAmount": "65.20",
+      "purchasedDate": "2026-12-21",
+      "userId": "40H5LOCVJI0",
+      "createdAt": "2026-12-21T15:22:16.486Z",
+      "lastModified": "2026-12-21T15:29:17.237Z",
+      "id": "mAD6X1SlBkA"
     }
   ],
   "expenseCategories": [
@@ -209,10 +266,22 @@
       "id": "tlLG8-mNjKk"
     },
     {
-      "categoryName": "lmao2",
+      "categoryName": "adada",
+      "isPredefined": false,
+      "userId": "ebZzA5kq4gg",
+      "id": "JE3jSeAOAqA"
+    },
+    {
+      "categoryName": "Equipments",
+      "isPredefined": false,
+      "userId": "ebZzA5kq4gg",
+      "id": "n7t3ZD8rIUk"
+    },
+    {
+      "categoryName": "IT Equipment",
       "isPredefined": false,
       "userId": "40H5LOCVJI0",
-      "id": "ucry8_i6d_0"
+      "id": "u2bszVxj9kE"
     }
   ],
   "savedTemplates": [
@@ -255,20 +324,29 @@
     {
       "templateName": "Discounted Movie",
       "defaultAmount": "12.50",
-      "categoryId": "ucry8_i6d_0",
+      "categoryId": "qp1OqH79I58",
       "userId": "40H5LOCVJI0",
       "createdAt": "2026-12-18T16:47:54.144Z",
-      "lastModified": "2026-12-19T14:36:57.452Z",
+      "lastModified": "2026-12-21T15:28:54.856Z",
       "id": "7bO93yxA5aw"
     },
     {
-      "templateName": "Genki Sushi",
+      "templateName": "Genki Sushi Family",
       "defaultAmount": "30.20",
       "categoryId": "WdsZGXF95Ik",
-      "userId": "40H5LOCVJI0",
+      "userId": "ebZzA5kq4gg",
       "createdAt": "2026-12-20T14:07:19.705Z",
       "lastModified": "2026-12-20T14:55:54.145Z",
-      "id": "8XJYdYL_FRg"
+      "id": "wXJYdYL_FR5"
+    },
+    {
+      "templateName": "Aki Sushi Family",
+      "defaultAmount": "50.20",
+      "categoryId": "WdsZGXF95Ik",
+      "userId": "ebZzA5kq4gg",
+      "createdAt": "2026-12-21T11:58:15.911Z",
+      "lastModified": "2026-12-21T13:34:45.255Z",
+      "id": "DW70CrpJA_s"
     }
   ],
   "badges": [
@@ -309,6 +387,12 @@
       "userId": "40H5LOCVJI0",
       "earnedAt": "2026-12-31T16:36:56.376Z",
       "id": "ADarssYknVk"
+    },
+    {
+      "badgeId": "2sTL2IjQH3E",
+      "userId": "ebZzA5kq4gg",
+      "earnedAt": "2026-12-21T14:25:42.168Z",
+      "id": "YAJ9ZaZMU_M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

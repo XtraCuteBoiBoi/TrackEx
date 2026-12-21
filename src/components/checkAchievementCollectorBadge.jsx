@@ -3,10 +3,11 @@ import BadgeUnlockedToast from "./BadgeUnlockedToast";
 
 // badge collector badge
 async function checkAchievementCollectorBadge(userId, setUserBadges) {
-    const userBadgesUrl = 'http://localhost:5050/userBadges'
+    const userBadgesUrl = `http://localhost:5050/userBadges`
+    const userBadgesByUserIdUrl = `http://localhost:5050/userBadges?userId=${userId}`
 
     // fetch latest badges
-    const badgeRes = await fetch(userBadgesUrl);
+    const badgeRes = await fetch(userBadgesByUserIdUrl);
     if (!badgeRes.ok) throw new Error('Failed to fetch updated badges');
     const latestBadges = await badgeRes.json();
 

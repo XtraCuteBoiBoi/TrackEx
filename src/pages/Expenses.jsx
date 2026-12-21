@@ -1,6 +1,6 @@
 import toast from "react-hot-toast";
 import { useEffect, useState } from 'react';
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import './Expenses.css'
 import PageHeading from '../components/PageHeading';
 import SideBar from '../components/SideBar';
@@ -10,18 +10,21 @@ import DeleteButton from '../components/DeleteButton';
 import FormattedDate from '../components/FormattedDate';
 import DialogPrompt from '../components/DialogPrompt';
 import SignOutButton from "../components/SignOutButton";
+import UsernameButton from '../components/UsernameButton';
 
 
 const Expenses = () => {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const userId = searchParams.get('id');
     const [expenses, setExpenses] = useState([]);
     const [showDialog, setShowDialog] = useState(false)
     const [selectedExpenseId, setSelectedExpenseId] = useState(null)
-    const [searchExpense, setSearchExpense] = useState('')
+    const [searchExpense, setSearchExpense] = useState(searchParams.get('name') || '')
     const [expenseCategories, setExpenseCategories] = useState([])
     const navigate = useNavigate();
 
     const hostUrl = 'http://localhost:5050'
-    const expensesUrl = `${hostUrl}/expenses`;
+    const expensesUrl = `${hostUrl}/expenses?userId=${userId}`;
     const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
     // load all expenses
@@ -47,7 +50,11 @@ const Expenses = () => {
                 const res = await fetch(expenseCategoriesUrl);
                 if (!res.ok) throw new Error('Failed to fetch expense categories');
                 const data = await res.json();
-                setExpenseCategories(data)
+                const filteredExpenseCategories = data.filter((category) => {
+                    return category.userId === null || category.userId === userId
+                })
+
+                setExpenseCategories(filteredExpenseCategories)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
                 toast.error('Error fetching expense categories')
@@ -83,7 +90,7 @@ const Expenses = () => {
             // keep expenses that does not meet the given ID using filter
             setExpenses((prev) => prev.filter((s) => s.id !== id));
             toast.success('Deleted expense successfully!')
-            navigate('/expenses')
+            navigate(`/expenses?id=${userId}`)
 
             setShowDialog(false)
             setSelectedExpenseId(null)
@@ -91,6 +98,14 @@ const Expenses = () => {
             console.error('Error deleting expense:', e)
             toast.error("Unable to delete an expense.");
         }
+    }
+
+    const handleOnChange = (e) => {
+        setSearchExpense(e.target.value)
+        setSearchParams((search) => {
+            search.set('name', e.target.value);
+            return search
+        }, { replace: true })
     }
 
     let categoryNames = {};
@@ -113,7 +128,7 @@ const Expenses = () => {
     if (filteredExpenses.length === 0) {
         trList.push(
             <tr key="no-expense">
-                <td colSpan={5} style={{ textAlign: "center" }}>No expense found</td>
+                <td colSpan={5} style={{ textAlign: "center" }}>No expense found. Please create an expense from "Add Expense" button above</td>
             </tr>
         )
     } else {
@@ -131,7 +146,7 @@ const Expenses = () => {
                         <td>{expense.paidAmount}</td>
                         <td>
                             <div className='actions-container'>
-                                <EditButton onClick={() => navigate(`/edit-expense/${expense.id}`)} />
+                                <EditButton onClick={() => navigate(`/edit-expense/${expense.id}?id=${userId}`)} />
                                 {/* <DeleteButton onClick={displayDialog} setExpenses={setExpenses} expenseId={expense.id} hasConfirmedDelete={confirmedDelete} /> */}
                                 <DeleteButton onClick={() => displayDialog(expense.id)} />
                             </div>
@@ -146,6 +161,8 @@ const Expenses = () => {
 
 
 
+
+
     return (
         <div className='page-content'>
             {/* sidebar */}
@@ -156,14 +173,14 @@ const Expenses = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='My Expenses' />
                     <div className="header-container">
-                        <button type="button">Little Angel</button>
+                        <UsernameButton />
                         <SignOutButton />
                     </div>
                 </div>
 
                 {/* search bar */}
                 <div className="search-expense-container">
-                    <input type="search" onChange={(e) => setSearchExpense(e.target.value)} placeholder='Search expense name' />
+                    <input type="search" onChange={(e) => handleOnChange(e)} placeholder='Search expense name' />
                 </div>
                 {/* total transactions and create expense */}
                 <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
@@ -178,7 +195,7 @@ const Expenses = () => {
                     </div>
                     {/* create expense button */}
                     <div>
-                        <CreateButton onClick={() => navigate('/add-expense')} />
+                        <CreateButton onClick={() => navigate(`/add-expense?id=${userId}`)} />
                     </div>
                 </div>
 

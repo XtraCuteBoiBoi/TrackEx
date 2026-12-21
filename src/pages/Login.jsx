@@ -65,41 +65,24 @@ const Login = () => {
             return;
         };
 
+        setIsSubmitting(true)
+
         let foundUser = users.find((user) => user.email.trim().toLowerCase() === userData.email.trim().toLowerCase());
         // account not found (user incorrect email/password for seu)
-        if (!foundUser) return toast.error('Incorrect email or password. Please try again.');
+        if (!foundUser) {
+            setIsSubmitting(false)
+            return toast.error('Incorrect email or password. Please try again.');
+        }
 
         if (foundUser.password !== userData.password) {
             handleFailedLogin()
+            setIsSubmitting(false)
             return;
         }
 
-        const timeStamp = new Date().toISOString();
-        const payload = {
-            ...userData,
-            created: timeStamp,
-            lastModified: timeStamp
-        };
-        try {
-            setIsSubmitting(true)
-
-            const res = await fetch(usersUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error('Failed to login!')
-            toast.success('Login successfully!')
-            setIsSubmitting(false);
-            navigate('/')
-
-        } catch (e) {
-            console.error('Error logging in an account:', e);
-            toast.error('Unable to login.')
-            setIsSubmitting(false);
-            return;
-        };
-
+        toast.success('Login successfully!')
+        setIsSubmitting(false);
+        navigate(`/?id=${foundUser.id}`)
     };
 
     const handleFailedLogin = () => {

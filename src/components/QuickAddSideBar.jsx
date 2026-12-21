@@ -19,13 +19,12 @@ const QuickAddSideBar = ({
     isSavedTemplate = false,
     template = null
 }) => {
-    const [templates, setTemplates] = useState([]);
-    // const [hasAchievedBadge, setHasAchievedBadge] = useState(userBadges.filter((badge) => badge.badgeId === '2sTL2IjQH3E').length > 0);
-    const [showDialog, setShowDialog] = useState(false);
     const navigate = useNavigate();
+    const [templates, setTemplates] = useState([]);
+    const [showDialog, setShowDialog] = useState(false);
 
     const hostUrl = 'http://localhost:5050'
-    const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
+    const savedTemplatesUrl = `${hostUrl}/savedTemplates?userId=${userId}`;
     const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
     // load all save templates
@@ -42,7 +41,7 @@ const QuickAddSideBar = ({
             }
         }
         loadSavedTemplates();
-    }, [])
+    }, [userId])
 
     // load all expense categories
     useEffect(() => {
@@ -51,7 +50,8 @@ const QuickAddSideBar = ({
                 const res = await fetch(expenseCategoriesUrl);
                 if (!res.ok) throw new Error('Failed to fetch expense categories');
                 const data = await res.json();
-                setExpenseCategories(data)
+                const filteredExpenseCategories = data.filter((category) => category.userId === null || category.userId === userId)
+                setExpenseCategories(filteredExpenseCategories)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
                 toast.error('Error fetching expense categories')
@@ -93,7 +93,7 @@ const QuickAddSideBar = ({
 
     // display confirmation prompt
     const displayDialog = () => {
-        if (!hasExpenseData) return navigate('/saved-templates')
+        if (!hasExpenseData) return navigate(`/saved-templates?id=${userId}`)
         setShowDialog(true);
     }
 
@@ -102,7 +102,7 @@ const QuickAddSideBar = ({
 
     // confirm button in confirmation prompt
     const handleConfirmGoBack = () => {
-        navigate('/saved-templates');
+        navigate(`/saved-templates?id=${userId}`);
         toast.success('There was no changes being made.')
     }
 

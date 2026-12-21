@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 
 async function DeleteCategory({
     value,
+    userId,
     expenseCategories,
     retrievedData,
     setExpenseCategories,
@@ -10,11 +11,14 @@ async function DeleteCategory({
     setShowWarningDialog,
     confirmedDelete = false
 }) {
-    if (!value || !value.trim()) return toast.error('Value cannot be in empty!')
+    console.log(value)
+    if (!value || !value.trim() || value.length === 0 || value === '') return toast.error('Value cannot be in empty!')
+    console.log(value.length === 0)
+    console.log(!value)
 
     const hostUrl = 'http://localhost:5050';
-    const expensesUrl = `${hostUrl}/expenses`;
-    const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
+    const expensesUrl = `${hostUrl}/expenses?userId=${userId}`;
+    const savedTemplatesUrl = `${hostUrl}/savedTemplates?userId=${userId}`;
 
     const category = expenseCategories.find((category) => category.categoryName.trim().toLowerCase() === value.trim().toLowerCase())
     if (!category) return toast.error('Category not found. Please enter exact name.');
@@ -52,8 +56,8 @@ async function DeleteCategory({
             const data = await res.json();
             savedTemplates = data
         } catch (e) {
-            console.error('Error retrieving expenses:', e);
-            toast.error('Unable to retrieve expenses.')
+            console.error('Error retrieving saved templates:', e);
+            toast.error('Unable to retrieve saved templates.')
             return;
         }
 

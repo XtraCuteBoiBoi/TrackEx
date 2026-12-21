@@ -1,13 +1,17 @@
 import './Badges.css';
 import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 import SideBar from "../components/SideBar";
 import PageHeading from "../components/PageHeading"
 import BadgeImage from "../assets/logo.png"
 import SignOutButton from '../components/SignOutButton'
+import UsernameButton from '../components/UsernameButton';
 
 const Badges = () => {
     const [badges, setBadges] = useState([]);
     const [userBadges, setUserBadges] = useState([])
+    const [searchParams] = useSearchParams();
+    const userId = searchParams.get('id')
 
     // get all pre-defined badges
     useEffect(() => {
@@ -29,7 +33,7 @@ const Badges = () => {
     useEffect(() => {
         const loadUserBadge = async () => {
             try {
-                const res = await fetch('http://localhost:5050/userBadges');
+                const res = await fetch(`http://localhost:5050/userBadges?userId=${userId}`);
                 if (!res.ok) throw new Error('Failed to fetch user badges');
                 const data = await res.json();
                 setUserBadges(data)
@@ -108,7 +112,7 @@ const Badges = () => {
                 <div className="main-content-header-container">
                     <PageHeading heading='Badges' />
                     <div className="header-container">
-                        <button type="button">Little Angel</button>
+                        <UsernameButton />
                         <SignOutButton />
                     </div>
                 </div>
@@ -126,8 +130,6 @@ const Badges = () => {
                 <div className='badges-container'>
                     {rowContainer}
                 </div>
-
-
 
             </main>
         </div>

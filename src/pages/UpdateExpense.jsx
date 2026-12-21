@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
@@ -15,9 +15,11 @@ import checkAndUnlockedBadge from '../components/checkAndUnlockedBadge';
 import SignOutButton from '../components/SignOutButton'
 
 
-const UpdateExpense = ({ userId }) => {
-    const { id } = useParams();
+const UpdateExpense = () => {
     const navigate = useNavigate();
+    const { id } = useParams();
+    const [searchParams] = useSearchParams();
+    const userId = searchParams.get('id')
     const [userBadges, setUserBadges] = useState([])
     const [isChecked, setIsChecked] = useState(false);
     const [hasData, setHasData] = useState(true)
@@ -36,9 +38,11 @@ const UpdateExpense = ({ userId }) => {
         userId: userId
     });
 
+    if (!id || id === 'null' || id === null) return navigate(`/expenses?id=${userId}`)
+
     const hostUrl = 'http://localhost:5050'
     const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
-    const userBadgesUrl = `${hostUrl}/userBadges`;
+    const userBadgesUrl = `${hostUrl}/userBadges?userId=${userId}`;
     const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
     // load expense by ID
@@ -81,7 +85,8 @@ const UpdateExpense = ({ userId }) => {
                 const res = await fetch(expenseCategoriesUrl);
                 if (!res.ok) throw new Error('Failed to fetch expense categories');
                 const data = await res.json();
-                setExpenseCategories(data)
+                const filteredExpenseCategories = data.filter((category) => category.userId === null || category.userId === userId)
+                setExpenseCategories(filteredExpenseCategories)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
                 toast.error('Error fetching expense categories')
@@ -105,6 +110,7 @@ const UpdateExpense = ({ userId }) => {
             })
             : DeleteCategory({
                 value: selectedCategory,
+                userId: userId,
                 expenseCategories: expenseCategories,
                 retrievedData: expense,
                 setExpenseCategories: setExpenseCategories,
@@ -122,10 +128,12 @@ const UpdateExpense = ({ userId }) => {
     const handleChange = (e) => {
         switch (e.target.value) {
             case 'create-category':
+                setNewCategory('')
                 setShowCreateDialog(true)
                 setShowDeleteDialog(false)
                 break
             case 'delete-category':
+                setSelectedCategory('')
                 setShowDeleteDialog(true)
                 setShowCreateDialog(false)
                 break;
@@ -170,7 +178,7 @@ const UpdateExpense = ({ userId }) => {
             ...expense,
             paidAmount: amountPaid.toFixed(2),
             lastModified: timeStamp
-        }; console.log(payload)
+        };
 
         // update expense by ID
         try {
@@ -203,7 +211,7 @@ const UpdateExpense = ({ userId }) => {
                 templateName: expenseName,
                 defaultAmount: (amountPaid).toFixed(2),
                 categoryId: categoryId,
-                userId: "40H5LOCVJI0",
+                userId: userId,
                 createdAt: timeStamp,
                 lastModified: timeStamp,
             };

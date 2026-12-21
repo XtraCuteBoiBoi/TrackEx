@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
@@ -13,9 +13,10 @@ import CategoryDialog from '../components/CategoryDialog';
 import ExpenseForm from '../components/ExpenseForm';
 import checkAndUnlockedBadge from '../components/checkAndUnlockedBadge';
 import SignOutButton from '../components/SignOutButton';
+import UsernameButton from '../components/UsernameButton';
 
 
-const AddExpense = ({ userId }) => {
+const AddExpense = () => {
     const navigate = useNavigate();
     const [userBadges, setUserBadges] = useState([])
     const [expenseCategories, setExpenseCategories] = useState([])
@@ -24,8 +25,10 @@ const AddExpense = ({ userId }) => {
     const [showCreateDialog, setShowCreateDialog] = useState(false);
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [showWarningDialog, setShowWarningDialog] = useState(false);
-    const [newCategory, setNewCategory] = useState(null);
+    const [newCategory, setNewCategory] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('');
+    const [searchParams] = useSearchParams();
+    const userId = searchParams.get('id');
     const [expense, setExpense] = useState({
         expenseName: "",
         categoryId: "",
@@ -36,7 +39,7 @@ const AddExpense = ({ userId }) => {
 
     const hostUrl = 'http://localhost:5050'
     const savedTemplatesUrl = `${hostUrl}/savedTemplates`;
-    const userBadgesUrl = `${hostUrl}/userBadges`;
+    const userBadgesUrl = `${hostUrl}/userBadges?userId=${userId}`;
     const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
     // load user badges
@@ -62,7 +65,8 @@ const AddExpense = ({ userId }) => {
                 const res = await fetch(expenseCategoriesUrl);
                 if (!res.ok) throw new Error('Failed to fetch expense categories');
                 const data = await res.json();
-                setExpenseCategories(data)
+                const filteredExpenseCategories = data.filter((category) => category.userId === null || category.userId === userId)
+                setExpenseCategories(filteredExpenseCategories)
             } catch (e) {
                 console.error('Error fetching expense categories:', e)
                 toast.error('Error fetching expense categories')
@@ -86,6 +90,7 @@ const AddExpense = ({ userId }) => {
             })
             : DeleteCategory({
                 value: selectedCategory,
+                userId: userId,
                 expenseCategories: expenseCategories,
                 retrievedData: expense,
                 setExpenseCategories: setExpenseCategories,
@@ -103,10 +108,12 @@ const AddExpense = ({ userId }) => {
     const handleChange = (e) => {
         switch (e.target.value) {
             case 'create-category':
+                setNewCategory('')
                 setShowCreateDialog(true)
                 setShowDeleteDialog(false)
                 break
             case 'delete-category':
+                setSelectedCategory('')
                 setShowDeleteDialog(true)
                 setShowCreateDialog(false)
                 break;
@@ -190,7 +197,7 @@ const AddExpense = ({ userId }) => {
                 templateName: expenseName,
                 defaultAmount: (amountPaid).toFixed(2),
                 categoryId: categoryId,
-                userId: "40H5LOCVJI0",
+                userId: userId,
                 createdAt: timeStamp,
                 lastModified: timeStamp,
             };
@@ -206,7 +213,7 @@ const AddExpense = ({ userId }) => {
             }
         }
         await checkAchievementCollectorBadge(userId, setUserBadges);
-        navigate("/expenses")
+        navigate(`/expenses?id=${userId}`)
     }
 
     return (
@@ -228,11 +235,11 @@ const AddExpense = ({ userId }) => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasData={hasData} navPage={'/expenses'} />
+                        <BackButton hasData={hasData} navPage={`/expenses?id=${userId}`} />
                         <PageHeading heading='Add Expense' />
                     </div>
                     <div className="header-container">
-                        <button type="button">Little Angel</button>
+                        <UsernameButton />
                         <SignOutButton />
                     </div>
                 </div>

@@ -23,7 +23,7 @@ const CategoryDialog = ({
                             <input
                                 className='confirmation-prompt-input'
                                 type="text"
-                                onChange={(e) => setNewCategory(e.target.value.trim())}
+                                onChange={(e) => setNewCategory(e.target.value)}
                                 placeholder='(e.g. Gaming, Shopping)' />
                         </>
                     }

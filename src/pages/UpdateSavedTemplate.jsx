@@ -1,6 +1,6 @@
 import toast from 'react-hot-toast';
 import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import PageHeading from '../components/PageHeading';
 import QuickAddSideBar from '../components/QuickAddSideBar';
 import BackButton from '../components/BackButton';
@@ -13,7 +13,7 @@ import SavedTemplateForm from '../components/SavedTemplateForm';
 import SignOutButton from '../components/SignOutButton';
 
 
-const UpdateSavedTemplate = ({ userId }) => {
+const UpdateSavedTemplate = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const [hasData, setHasData] = useState(true);
@@ -23,20 +23,25 @@ const UpdateSavedTemplate = ({ userId }) => {
     const [showWarningDialog, setShowWarningDialog] = useState(false)
     const [newCategory, setNewCategory] = useState(null);
     const [selectedCategory, setSelectedCategory] = useState('')
-    const [expenseCategories, setExpenseCategories] = useState([])
+    const [expenseCategories, setExpenseCategories] = useState([]);
+    const [searchParams] = useSearchParams()
+    const userId = searchParams.get('id');
     const [savedTemplate, setSavedTemplate] = useState({
         templateName: "",
         categoryId: "",
         defaultAmount: 0,
-        userId: userId
+        userId: ''
     });
+
 
     const hostUrl = 'http://localhost:5050';
     const savedTemplateByIdUrl = `${hostUrl}/savedTemplates/${id}`
     const expenseCategoriesUrl = `${hostUrl}/expenseCategories`;
 
+
     // load save template by id
     useEffect(() => {
+        if (!id || id === 'null' || id === null) return navigate(`/saved-templates?id=${userId}`)
         const loadSavedTemplateById = async () => {
             try {
                 const res = await fetch(savedTemplateByIdUrl);
@@ -59,7 +64,8 @@ const UpdateSavedTemplate = ({ userId }) => {
                 const res = await fetch(expenseCategoriesUrl);
                 if (!res.ok) throw new Error('Failed to fetch expense categories');
                 const data = await res.json();
-                setExpenseCategories(data)
+                const filteredExpenseCategories = data.filter((category) => category.userId === null || category.userId === userId)
+                setExpenseCategories(filteredExpenseCategories)
             } catch (e) {
                 console.error('Error fetching expense categories:', e);
                 toast.error('Error fetching expense categories')
@@ -83,6 +89,7 @@ const UpdateSavedTemplate = ({ userId }) => {
             })
             : DeleteCategory({
                 value: selectedCategory,
+                userId: userId,
                 expenseCategories: expenseCategories,
                 retrievedData: savedTemplate,
                 setExpenseCategories: setExpenseCategories,
@@ -96,10 +103,12 @@ const UpdateSavedTemplate = ({ userId }) => {
     const handleChange = (e) => {
         switch (e.target.value) {
             case 'create-category':
+                setNewCategory('')
                 setShowCreateDialog(true)
                 setShowDeleteDialog(false)
                 break
             case 'delete-category':
+                setSelectedCategory('')
                 setShowDeleteDialog(true)
                 setShowCreateDialog(false)
                 break;
@@ -149,7 +158,7 @@ const UpdateSavedTemplate = ({ userId }) => {
 
             if (!res.ok) throw new Error("Failed to update saved template!")
             toast.success('Updated saved template successfully!')
-            navigate("/saved-templates")
+            navigate(`/saved-templates?id=${userId}`)
         } catch (e) {
             console.error('Error updating savedTemplate:', e)
             toast.error('UNable to update the saved template')
@@ -175,7 +184,7 @@ const UpdateSavedTemplate = ({ userId }) => {
                 <div className="main-content-header-container">
                     {/* back button + page heading */}
                     <div className='main-content-header-backbtn'>
-                        <BackButton hasData={hasData} navPage={'/saved-templates'} />
+                        <BackButton hasData={hasData} navPage={`/saved-templates?id=${userId}`} />
                         <PageHeading heading='Update Saved Template' />
                     </div>
                     <div className="header-container">
