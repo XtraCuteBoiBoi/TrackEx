@@ -1,5 +1,4 @@
 import './App.css'
-import { Navigate } from 'react-router'
 import { Routes, Route } from "react-router"
 import SignUp from './pages/SignUp'
 import Login from './pages/Login'
@@ -10,13 +9,10 @@ import UpdateExpense from "./pages/UpdateExpense"
 import SavedTemplates from "./pages/SavedTemplates"
 import UpdateSavedTemplate from "./pages/UpdateSavedTemplate"
 import Badges from "./pages/Badges"
-
+import NotFound from './pages/NotFound'
 
 
 function App() {
-  // fixed userId for testing
-  // const userId = "40H5LOCVJI0";
-
 
   return (
     <>
@@ -31,7 +27,7 @@ function App() {
         <Route path="/saved-templates" element={<SavedTemplates />} />
         <Route path="/edit-save-template/:id" element={<UpdateSavedTemplate />} />
         <Route path="/badges" element={<Badges />} />
-        {/* <Route path="/*" element={<NotFound />} /> */}
+        <Route path="/*" element={<NotFound />} />
       </Routes>
     </>
   )
@@ -40,7 +36,6 @@ function App() {
 export default App;
 
 // Summary of Test Cases including positive/basic error handling cases https://ellipsus.com/read/nhJiH7eE0pMEzswtVTres/TrackEx-Test-Cases
-
 
 // 1. Toast tutorial: https://youtu.be/-ol2fideNwU
 // 2. Donut Plugins (Text): https://youtu.be/c2mzQKpd_DI
