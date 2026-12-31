@@ -13,9 +13,9 @@ const SideBar = () => {
     // if got time, check for if user tries to alter to other id value
 
     useEffect(() => {
-        if (!userId || userId === '' || userId === null) {
+        if (!userId) {
             toast.error('Invalid user ID. Please login again.')
-            navigate('/login')
+            return navigate('/login')
         }
     }, [userId])
 
